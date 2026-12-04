@@ -54,22 +54,14 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
           <ul className="mt-4 space-y-2.5 text-xs">
             {config.navigation.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   className="text-ivory/65 transition-colors hover:text-gold-champagne"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
-            <li>
-              <a
-                href="#contact"
-                className="text-ivory/65 transition-colors hover:text-gold-champagne"
-              >
-                Contact
-              </a>
-            </li>
           </ul>
         </nav>
 
@@ -81,12 +73,12 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
           <ul className="mt-4 space-y-2.5 text-xs">
             {courses.map((course) => (
               <li key={course.id}>
-                <a
-                  href="#courses"
+                <Link
+                  href={`/courses#${course.id}`}
                   className="text-ivory/65 transition-colors hover:text-gold-champagne"
                 >
                   {course.title}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

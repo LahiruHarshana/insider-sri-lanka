@@ -39,6 +39,22 @@ export interface InstituteIntroContent {
   media: MediaAsset;
 }
 
+export interface CurriculumModule {
+  number: string;
+  title: string;
+  summary: string;
+}
+
+export interface CourseLevel {
+  levelCode: string;
+  title: string;
+  duration: string;
+  liveHours?: string;
+  practicalCamp: string;
+  feeLabel: string;
+  summary: string;
+}
+
 export interface CourseProgram {
   id: string;
   number: string;
@@ -54,11 +70,45 @@ export interface CourseProgram {
   ctaHref: string;
 }
 
+export interface DetailedCourseProgram extends CourseProgram {
+  schedule: string;
+  lectureHours?: string;
+  deliveryFormat: string;
+  targetAudience?: string;
+  facultyNames?: string[];
+  curriculum: CurriculumModule[];
+  levels?: CourseLevel[];
+  intakeNote: string;
+}
+
 export interface FeaturedCoursesContent {
   eyebrow: string;
   headline: string;
   intro: string;
   programs: CourseProgram[];
+}
+
+export interface CoursesPageContent {
+  hero: {
+    eyebrow: string;
+    headline: string;
+    highlightWord: string;
+    intro: string;
+    primaryCta: ActionLink;
+    secondaryCta: ActionLink;
+  };
+  overview: {
+    eyebrow: string;
+    headline: string;
+    intro: string;
+  };
+  programs: DetailedCourseProgram[];
+  scheduleSection: {
+    eyebrow: string;
+    headline: string;
+    intro: string;
+    verificationNote: string;
+  };
 }
 
 export interface EcosystemStage {
@@ -95,6 +145,43 @@ export interface FacultySpotlightContent {
   cmsNote: string;
 }
 
+export interface AboutPageContent {
+  hero: {
+    eyebrow: string;
+    headline: string;
+    highlightWord: string;
+    intro: string;
+    primaryCta: ActionLink;
+  };
+  institute: InstituteIntroContent & {
+    focusAreas: {
+      title: string;
+      description: string;
+    }[];
+    pendingStatementNote: string;
+  };
+  educationAndIndustry: {
+    eyebrow: string;
+    headline: string;
+    highlightWord: string;
+    paragraphs: string[];
+    pillars: {
+      label: string;
+      detail: string;
+    }[];
+    media: MediaAsset;
+  };
+  ecosystem: EcosystemContent;
+  faculty: FacultySpotlightContent;
+  contactCta: {
+    eyebrow: string;
+    headline: string;
+    intro: string;
+    primaryCta: ActionLink;
+    secondaryCta: ActionLink;
+  };
+}
+
 export interface CampusContactContent {
   eyebrow: string;
   headline: string;
@@ -110,6 +197,38 @@ export interface CampusContactContent {
   }[];
   primaryCta: ActionLink;
   secondaryCta: ActionLink;
+}
+
+export interface ContactPageContent {
+  hero: {
+    eyebrow: string;
+    headline: string;
+    highlightWord: string;
+    intro: string;
+  };
+  formSection: {
+    eyebrow: string;
+    headline: string;
+    intro: string;
+    whatsappNotice: string;
+  };
+  directContact: CampusContactContent;
+  campusLocation: {
+    eyebrow: string;
+    headline: string;
+    address: string;
+    postalCode: string;
+    mapsSearchUrl: string;
+    mapsLabel: string;
+    visitNote: string;
+  };
+  closingCta: {
+    eyebrow: string;
+    headline: string;
+    intro: string;
+    primaryCta: ActionLink;
+    secondaryCta: ActionLink;
+  };
 }
 
 export interface SiteNavigationItem {

@@ -50,18 +50,18 @@ export function HeroSection({ content }: HeroSectionProps) {
         </h1>
 
         <motion.p
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          initial={shouldReduceMotion ? false : { opacity: 0.85, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="mt-6 max-w-md text-sm leading-relaxed text-ivory/72 sm:text-[15px]"
         >
           {content.supportingCopy}
         </motion.p>
 
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+          initial={shouldReduceMotion ? false : { opacity: 0.9, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8 flex flex-wrap items-center gap-3.5"
         >
           <MagneticButton strength={0.22}>

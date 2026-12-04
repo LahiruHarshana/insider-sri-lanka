@@ -1,15 +1,37 @@
 import { z } from "zod";
 
+export const INQUIRY_TYPES = [
+  "Eco-Tourism Course",
+  "OTA Management Course",
+  "Hospitality English Pathway",
+  "Hotel Partner Early Interest",
+] as const;
+
 export const enquirySchema = z.object({
-  fullName: z.string().trim().min(2, "Please enter your full name").max(120),
-  phone: z
+  fullName: z
     .string()
     .trim()
-    .min(7, "Please enter a valid contact number")
-    .max(24),
-  email: z.string().trim().email("Please enter a valid email").optional().or(z.literal("")),
-  programSlug: z.string().trim().optional(),
-  message: z.string().trim().min(10, "Please share a brief enquiry").max(1500),
+    .min(2, "Please enter your full name")
+    .max(120, "Name is too long"),
+  whatsappNumber: z
+    .string()
+    .trim()
+    .min(7, "Please enter a valid WhatsApp number")
+    .max(24, "Phone number is too long"),
+  cityDistrict: z
+    .string()
+    .trim()
+    .min(2, "Please enter your city or district")
+    .max(80, "City / district is too long"),
+  inquiryType: z.enum(INQUIRY_TYPES, {
+    message: "Please select an inquiry type",
+  }),
+  message: z
+    .string()
+    .trim()
+    .max(1000, "Message must be under 1000 characters")
+    .optional()
+    .or(z.literal("")),
 });
 
 export type EnquiryInput = z.infer<typeof enquirySchema>;

@@ -20,6 +20,12 @@
   4. `EcosystemTimeline`: Signature GSAP `ScrollTrigger`-scrubbed vertical gold progress line, live stage counter, and distinct hierarchy separating Active Now (Education) from Launching Soon (Hotel Booking Platform & Travel Management).
   5. `FacultySpotlight`: Typography-first editorial directory with compact CMS-ready portrait slots for Emeritus Prof. Sarath Kotagama, Prof. Wasantha Liyanage, and Lec. Thashila Yohani.
   6. `CampusContactSection` & `SiteFooter`: Bandarawela campus address, official phone/WhatsApp links, and static mandatory regulatory disclaimer.
+- **Phase 02 Complete Public Website (`src/app/(website)/`)**:
+  - Unified shared rounded dark-green shell in `src/app/(website)/layout.tsx` and updated `SiteHeader`, `MobileNavigation`, and `SiteFooter` to use real Next.js `<Link>` routes (`/`, `/courses`, `/about`, `/contact`) with `usePathname()` active indicators.
+  - Built `/courses` with full programme details, interactive `CurriculumAccordion`, 4-level Hospitality English breakdown, and schedule/WhatsApp links.
+  - Built `/about` with institutional narrative, focus areas, Education & Industry section, 3-stage Ecosystem roadmap, and Faculty directory.
+  - Built `/contact` with React Hook Form + Zod `EnquiryForm` (WhatsApp-assisted flow with explicit non-persistence notice), direct contact desks, and Bandarawela Maps search link.
+  - Added `docs/PHASE_02_PUBLIC_WEBSITE_REPORT.md`.
 - **Audit, Refinement & Template Transformation Reports**: Added `docs/VISUAL_MOTION_AUDIT.md`, `docs/PHASE_01_1_REFINEMENT_REPORT.md`, and `docs/TEMPLATE_DESIGN_TRANSFORMATION.md`.
 - **Phase 01.2 Template Transformation**: Adapted the supplied CoinCompass reference template's rounded dark-green shell, WebGL aurora light-ray shader (`LuxuryAuroraBackground.tsx`), compact pill navigation (`SiteHeader.tsx`), 6 floating translucent glass hero panels (`HeroSection.tsx`), glassmorphism course/faculty/contact cards, and GSAP `RevealWords` / `MagneticButton` micro-interactions to Insider Sri Lanka's `#1B3B2B` / `#C8A24B` / `#F8F7F4` identity with 100% content preservation.
 - **CMS-Ready Contracts & Future Module Boundaries**:

@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { X, ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { cn } from "@/lib/cn";
 import type { SiteConfig } from "@/types/cms";
 
 interface MobileNavigationProps {
@@ -16,6 +19,7 @@ export function MobileNavigation({
   onClose,
   config,
 }: MobileNavigationProps) {
+  const pathname = usePathname();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -49,8 +53,8 @@ export function MobileNavigation({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0b1e14] text-ivory px-6 py-6 md:hidden"
+          transition={{ duration: 0.25 }}
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0b1e14] px-6 py-6 text-ivory md:hidden"
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between border-b border-ivory/10 pb-5">
@@ -67,7 +71,7 @@ export function MobileNavigation({
               type="button"
               onClick={onClose}
               aria-label="Close navigation menu"
-              className="flex h-11 w-11 items-center justify-center border border-ivory/20 text-ivory transition-colors hover:border-gold hover:text-gold"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-ivory/20 text-ivory transition-colors hover:border-gold hover:text-gold"
             >
               <X className="h-5 w-5" />
             </button>
@@ -76,25 +80,36 @@ export function MobileNavigation({
           {/* Primary Links */}
           <nav aria-label="Primary Mobile Navigation" className="my-auto py-8">
             <ul className="space-y-2">
-              {config.navigation.map((item, idx) => (
-                <motion.li
-                  key={item.href}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.08 + idx * 0.06, duration: 0.4 }}
-                >
-                  <a
-                    href={item.href}
-                    onClick={onClose}
-                    className="group flex items-baseline justify-between border-b border-ivory/10 py-4 font-serif text-3xl text-ivory transition-colors hover:text-gold-champagne"
+              {config.navigation.map((item, idx) => {
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
+
+                return (
+                  <motion.li
+                    key={item.href}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.06 + idx * 0.05, duration: 0.35 }}
                   >
-                    <span>{item.label}</span>
-                    <span className="font-sans text-xs tracking-[0.2em] text-gold/70">
-                      0{idx + 1}
-                    </span>
-                  </a>
-                </motion.li>
-              ))}
+                    <Link
+                      href={item.href}
+                      onClick={onClose}
+                      aria-current={isActive ? "page" : undefined}
+                      className={cn(
+                        "group flex items-baseline justify-between border-b border-ivory/10 py-4 font-serif text-2xl transition-colors hover:text-gold-champagne",
+                        isActive ? "text-gold-champagne" : "text-ivory"
+                      )}
+                    >
+                      <span>{item.label}</span>
+                      <span className="font-sans text-xs tracking-[0.2em] text-gold/70">
+                        0{idx + 1}
+                      </span>
+                    </Link>
+                  </motion.li>
+                );
+              })}
             </ul>
           </nav>
 
@@ -115,7 +130,7 @@ export function MobileNavigation({
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className="flex w-full items-center justify-between bg-gold px-5 py-4 text-xs font-medium uppercase tracking-[0.16em] text-forest-night"
+              className="flex w-full items-center justify-between rounded-full bg-gold px-5 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-forest-night"
             >
               <span>WhatsApp Enrolment Desk</span>
               <ArrowUpRight className="h-4 w-4" />

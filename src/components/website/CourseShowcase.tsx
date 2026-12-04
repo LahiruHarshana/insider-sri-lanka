@@ -42,12 +42,12 @@ export function CourseShowcase({ content }: CourseShowcaseProps) {
         {content.programs.map((program, idx) => (
           <motion.div
             key={program.id}
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 1, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{
-              duration: 0.7,
-              delay: idx * 0.1,
+              duration: 0.55,
+              delay: idx * 0.08,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="flex min-w-0"

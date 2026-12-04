@@ -47,23 +47,25 @@ export function RevealWords({
           yPercent: 0,
           opacity: 1,
           filter: "blur(0px)",
-          duration: 0.95,
+          duration: immediate ? 0.65 : 0.85,
           ease: "power4.out",
-          stagger: 0.042,
+          stagger: immediate ? 0.025 : 0.04,
           delay: immediate ? delay : 0,
         };
 
         if (!immediate) {
           animVars.scrollTrigger = {
             trigger: el,
-            start: "top 88%",
+            start: "top 92%",
             once: true,
           };
         }
 
         gsap.fromTo(
           words,
-          { yPercent: 112, opacity: 0, filter: "blur(8px)" },
+          immediate
+            ? { yPercent: 60, opacity: 1, filter: "blur(0px)" }
+            : { yPercent: 100, opacity: 0, filter: "blur(6px)" },
           animVars
         );
       },

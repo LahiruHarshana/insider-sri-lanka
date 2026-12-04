@@ -1,0 +1,287 @@
+"use client";
+
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowUpRight, MessageCircle, RotateCcw, Info } from "lucide-react";
+import {
+  enquirySchema,
+  INQUIRY_TYPES,
+  type EnquiryInput,
+} from "@/lib/validation/enquiry";
+import { buildWhatsAppUrl } from "@/content/site";
+import { cn } from "@/lib/cn";
+
+interface EnquiryFormProps {
+  whatsappNotice: string;
+}
+
+export function EnquiryForm({ whatsappNotice }: EnquiryFormProps) {
+  const [preparedEnquiry, setPreparedEnquiry] = useState<{
+    data: EnquiryInput;
+    whatsappUrl: string;
+    previewText: string;
+  } | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<EnquiryInput>({
+    resolver: zodResolver(enquirySchema),
+    defaultValues: {
+      fullName: "",
+      whatsappNumber: "",
+      cityDistrict: "",
+      inquiryType: "Eco-Tourism Course",
+      message: "",
+    },
+  });
+
+  function onSubmit(data: EnquiryInput) {
+    const lines = [
+      `Hello Insider Sri Lanka Hotel Management Institute,`,
+      ``,
+      `Enquiry Type: ${data.inquiryType}`,
+      `Full Name: ${data.fullName}`,
+      `WhatsApp Number: ${data.whatsappNumber}`,
+      `City / District: ${data.cityDistrict}`,
+    ];
+    if (data.message && data.message.trim().length > 0) {
+      lines.push(`Message: ${data.message.trim()}`);
+    }
+
+    const previewText = lines.join("\n");
+    const whatsappUrl = buildWhatsAppUrl(previewText);
+    setPreparedEnquiry({ data, whatsappUrl, previewText });
+  }
+
+  if (preparedEnquiry) {
+    return (
+      <div className="glass-panel-gold rounded-2xl p-6 sm:p-8">
+        <div className="flex items-start gap-3">
+          <MessageCircle className="mt-1 h-5 w-5 shrink-0 text-gold" />
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
+              Ready to Send via WhatsApp
+            </p>
+            <h3 className="mt-1 font-serif text-2xl text-ivory">
+              Your enquiry message is prepared
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-ivory/75">
+              {whatsappNotice}
+            </p>
+          </div>
+        </div>
+
+        <pre className="mt-5 whitespace-pre-wrap rounded-xl border border-white/12 bg-forest-night/70 p-4 font-sans text-xs leading-relaxed text-ivory/85">
+          {preparedEnquiry.previewText}
+        </pre>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3.5">
+          <a
+            href={preparedEnquiry.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+          >
+            <span>Continue to WhatsApp</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+
+          <button
+            type="button"
+            onClick={() => setPreparedEnquiry(null)}
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-xs font-medium text-ivory/85 transition-colors hover:bg-white/10"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>Edit Details</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const inputBase =
+    "w-full rounded-xl border bg-forest-night/60 px-4 py-3 text-sm text-ivory placeholder:text-ivory/35 transition-colors focus:outline-none focus:ring-2 focus:ring-gold/70";
+
+  return (
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+      className="glass-panel rounded-2xl p-6 sm:p-8 space-y-5"
+    >
+      <div className="grid gap-5 sm:grid-cols-2">
+        {/* Full Name */}
+        <div>
+          <label
+            htmlFor="fullName"
+            className="mb-1.5 block text-xs font-medium text-ivory/90"
+          >
+            Full Name <span className="text-gold">*</span>
+          </label>
+          <input
+            id="fullName"
+            type="text"
+            autoComplete="name"
+            placeholder="e.g., Kavinda Perera"
+            aria-invalid={Boolean(errors.fullName)}
+            aria-describedby={errors.fullName ? "fullName-error" : undefined}
+            className={cn(
+              inputBase,
+              errors.fullName ? "border-red-400/70" : "border-white/15"
+            )}
+            {...register("fullName")}
+          />
+          {errors.fullName && (
+            <p id="fullName-error" className="mt-1.5 text-xs text-red-300">
+              {errors.fullName.message}
+            </p>
+          )}
+        </div>
+
+        {/* WhatsApp Number */}
+        <div>
+          <label
+            htmlFor="whatsappNumber"
+            className="mb-1.5 block text-xs font-medium text-ivory/90"
+          >
+            WhatsApp Number <span className="text-gold">*</span>
+          </label>
+          <input
+            id="whatsappNumber"
+            type="tel"
+            autoComplete="tel"
+            placeholder="e.g., +94 71 234 5678"
+            aria-invalid={Boolean(errors.whatsappNumber)}
+            aria-describedby={
+              errors.whatsappNumber ? "whatsappNumber-error" : undefined
+            }
+            className={cn(
+              inputBase,
+              errors.whatsappNumber ? "border-red-400/70" : "border-white/15"
+            )}
+            {...register("whatsappNumber")}
+          />
+          {errors.whatsappNumber && (
+            <p
+              id="whatsappNumber-error"
+              className="mt-1.5 text-xs text-red-300"
+            >
+              {errors.whatsappNumber.message}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        {/* City / District */}
+        <div>
+          <label
+            htmlFor="cityDistrict"
+            className="mb-1.5 block text-xs font-medium text-ivory/90"
+          >
+            City / District <span className="text-gold">*</span>
+          </label>
+          <input
+            id="cityDistrict"
+            type="text"
+            placeholder="e.g., Bandarawela / Badulla"
+            aria-invalid={Boolean(errors.cityDistrict)}
+            aria-describedby={
+              errors.cityDistrict ? "cityDistrict-error" : undefined
+            }
+            className={cn(
+              inputBase,
+              errors.cityDistrict ? "border-red-400/70" : "border-white/15"
+            )}
+            {...register("cityDistrict")}
+          />
+          {errors.cityDistrict && (
+            <p id="cityDistrict-error" className="mt-1.5 text-xs text-red-300">
+              {errors.cityDistrict.message}
+            </p>
+          )}
+        </div>
+
+        {/* Inquiry Type */}
+        <div>
+          <label
+            htmlFor="inquiryType"
+            className="mb-1.5 block text-xs font-medium text-ivory/90"
+          >
+            Inquiry Type <span className="text-gold">*</span>
+          </label>
+          <select
+            id="inquiryType"
+            aria-invalid={Boolean(errors.inquiryType)}
+            aria-describedby={
+              errors.inquiryType ? "inquiryType-error" : undefined
+            }
+            className={cn(
+              inputBase,
+              errors.inquiryType ? "border-red-400/70" : "border-white/15"
+            )}
+            {...register("inquiryType")}
+          >
+            {INQUIRY_TYPES.map((option) => (
+              <option
+                key={option}
+                value={option}
+                className="bg-forest-night text-ivory"
+              >
+                {option}
+              </option>
+            ))}
+          </select>
+          {errors.inquiryType && (
+            <p id="inquiryType-error" className="mt-1.5 text-xs text-red-300">
+              {errors.inquiryType.message}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Optional Message */}
+      <div>
+        <label
+          htmlFor="message"
+          className="mb-1.5 block text-xs font-medium text-ivory/90"
+        >
+          Message <span className="text-ivory/45">(Optional)</span>
+        </label>
+        <textarea
+          id="message"
+          rows={3}
+          placeholder="Share any questions regarding schedule, fees, or campus visits..."
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? "message-error" : undefined}
+          className={cn(
+            inputBase,
+            errors.message ? "border-red-400/70" : "border-white/15"
+          )}
+          {...register("message")}
+        />
+        {errors.message && (
+          <p id="message-error" className="mt-1.5 text-xs text-red-300">
+            {errors.message.message}
+          </p>
+        )}
+      </div>
+
+      <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-xs text-ivory/65">
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+        <p>{whatsappNotice}</p>
+      </div>
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.4)] transition-all hover:bg-gold-champagne disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
+      >
+        <MessageCircle className="h-4 w-4" />
+        <span>Prepare WhatsApp Enquiry</span>
+      </button>
+    </form>
+  );
+}

@@ -1,16 +1,15 @@
+import type { ReactNode } from "react";
 import { getHomePageContent, getSiteConfig } from "@/features/cms/repository";
 import { LuxuryAuroraBackground } from "@/components/motion/LuxuryAuroraBackground";
 import { SiteHeader } from "@/components/website/SiteHeader";
-import { HeroSection } from "@/components/website/HeroSection";
-import { InstituteIntroSection } from "@/components/website/InstituteIntroSection";
-import { CourseShowcase } from "@/components/website/CourseShowcase";
-import { EcosystemTimeline } from "@/components/website/EcosystemTimeline";
-import { FacultySpotlight } from "@/components/website/FacultySpotlight";
-import { CampusContactSection } from "@/components/website/CampusContactSection";
 import { SiteFooter } from "@/components/website/SiteFooter";
 import { WhatsAppButton } from "@/components/website/WhatsAppButton";
 
-export default async function HomePage() {
+export default async function WebsiteLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
   const [siteConfig, homeContent] = await Promise.all([
     getSiteConfig(),
     getHomePageContent(),
@@ -25,10 +24,8 @@ export default async function HomePage() {
             "linear-gradient(160deg, #0b1e14 0%, #1b3b2b 45%, #0e2418 100%)",
         }}
       >
-        {/* WebGL Aurora Light-Ray Backdrop */}
         <LuxuryAuroraBackground />
 
-        {/* Subtle Architectural Diagonal Hatch Overlay */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -40,14 +37,7 @@ export default async function HomePage() {
 
         <SiteHeader config={siteConfig} />
 
-        <main className="relative z-10">
-          <HeroSection content={homeContent.hero} />
-          <InstituteIntroSection content={homeContent.introduction} />
-          <CourseShowcase content={homeContent.courses} />
-          <EcosystemTimeline content={homeContent.ecosystem} />
-          <FacultySpotlight content={homeContent.faculty} />
-          <CampusContactSection content={homeContent.contact} />
-        </main>
+        <main className="relative z-10">{children}</main>
 
         <SiteFooter
           config={siteConfig}

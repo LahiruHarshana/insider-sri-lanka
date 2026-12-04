@@ -3,8 +3,11 @@ import type { SiteConfig } from "@/types/cms";
 export const WHATSAPP_PRIMARY_NUMBER = "94712366797";
 export const WHATSAPP_SECONDARY_NUMBER = "94706269669";
 
-export function buildWhatsAppUrl(message?: string): string {
-  const base = `https://wa.me/${WHATSAPP_PRIMARY_NUMBER}`;
+export function buildWhatsAppUrl(
+  message?: string,
+  phoneNumber: string = WHATSAPP_PRIMARY_NUMBER
+): string {
+  const base = `https://wa.me/${phoneNumber}`;
   if (!message) return base;
   return `${base}?text=${encodeURIComponent(message)}`;
 }
@@ -14,14 +17,14 @@ export const siteConfig: SiteConfig = {
   instituteName: "Insider Sri Lanka Hotel Management Institute",
   academicCenterName: "Center for Tourism, Hospitality & Environmental Studies",
   navigation: [
-    { label: "Institute", href: "#institute" },
-    { label: "Courses", href: "#courses" },
-    { label: "Ecosystem", href: "#ecosystem" },
-    { label: "Faculty", href: "#faculty" },
+    { label: "Home", href: "/" },
+    { label: "Courses & Programs", href: "/courses" },
+    { label: "About & Ecosystem", href: "/about" },
+    { label: "Enroll & Contact", href: "/contact" },
   ],
   headerCta: {
     label: "Enrolment Desk",
-    href: "#contact",
+    href: "/contact",
   },
   whatsappPrimaryHref: buildWhatsAppUrl(
     "Hello Insider Sri Lanka Hotel Management Institute, I would like to enquire about your upcoming courses."

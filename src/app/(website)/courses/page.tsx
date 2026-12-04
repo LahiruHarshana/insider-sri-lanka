@@ -1,0 +1,381 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import {
+  BookOpen,
+  Clock,
+  Calendar,
+  Banknote,
+  ArrowUpRight,
+  ArrowDown,
+  Users,
+  Sparkles,
+} from "lucide-react";
+import { getCoursesPageContent } from "@/features/cms/repository";
+import { RevealWords } from "@/components/motion/RevealWords";
+import { MagneticButton } from "@/components/motion/MagneticButton";
+import { TiltCard } from "@/components/motion/TiltCard";
+import { CurriculumAccordion } from "@/components/website/CurriculumAccordion";
+
+export const metadata: Metadata = {
+  title:
+    "Courses & Programs | Insider Sri Lanka Hotel Management Institute",
+  description:
+    "Explore Professional Foundation in Eco-Tourism, OTA Management for Hoteliers, and Hospitality English Pathway at Insider Sri Lanka Hotel Management Institute.",
+};
+
+export default async function CoursesPage() {
+  const content = await getCoursesPageContent();
+
+  return (
+    <>
+      {/* SECTION 01 — CINEMATIC COURSES HERO */}
+      <section className="relative z-10 grid items-center gap-10 px-5 pt-12 pb-16 sm:px-8 lg:min-h-[72vh] lg:grid-cols-12 lg:px-12 lg:pt-16 lg:pb-16">
+        <div className="min-w-0 lg:col-span-7 max-w-2xl">
+          <span className="mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-ivory/92">
+            <BookOpen className="h-3.5 w-3.5 shrink-0 text-gold" />
+            <span className="break-words">{content.hero.eyebrow}</span>
+          </span>
+
+          <h1 className="font-serif text-[2.3rem] font-normal leading-[1.08] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-[3.5rem]">
+            <RevealWords
+              text={content.hero.headline}
+              highlight={content.hero.highlightWord}
+              highlightClassName="text-gold-champagne"
+              immediate
+              delay={0.15}
+            />
+          </h1>
+
+          <p className="mt-6 max-w-xl text-sm leading-relaxed text-ivory/74 sm:text-[15px]">
+            {content.hero.intro}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <MagneticButton strength={0.22}>
+              <a
+                href={content.hero.primaryCta.href}
+                className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.45)] transition-all duration-150 hover:scale-[1.03] hover:bg-gold-champagne"
+              >
+                <ArrowDown className="h-4 w-4" />
+                <span>{content.hero.primaryCta.label}</span>
+              </a>
+            </MagneticButton>
+
+            <MagneticButton strength={0.2}>
+              <a
+                href={content.hero.secondaryCta.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-ivory/22 bg-white/5 px-5 py-2.5 text-sm font-medium text-ivory/90 transition-colors hover:bg-white/10"
+              >
+                <span>{content.hero.secondaryCta.label}</span>
+                <ArrowUpRight className="h-4 w-4 text-gold" />
+              </a>
+            </MagneticButton>
+          </div>
+        </div>
+
+        {/* Right Floating Course Summary Panels */}
+        <div className="min-w-0 lg:col-span-5 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-1">
+          {content.programs.map((program, idx) => (
+            <a
+              key={program.id}
+              href={`#${program.id}`}
+              style={{ animationDelay: `${idx * 0.35}s` }}
+              className="glass-panel animate-float-slow group flex flex-col gap-2.5 rounded-2xl p-4 transition-all duration-300 hover:bg-white/[0.12] sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+            >
+              <div className="min-w-0">
+                <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
+                  Programme {program.number} · {program.duration}
+                </p>
+                <p className="mt-1 font-serif text-lg leading-snug text-ivory group-hover:text-gold-champagne">
+                  {program.title}
+                </p>
+              </div>
+              <span className="self-start shrink-0 rounded-full border border-gold/40 bg-gold/12 px-3 py-1 text-[11px] font-medium text-gold-champagne sm:self-center">
+                {program.feeLabel}
+              </span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 02 — PROGRAM OVERVIEW */}
+      <section
+        id="program-overview"
+        className="relative z-10 border-t border-white/10 px-5 py-16 sm:px-8 lg:px-12 lg:py-20"
+      >
+        <div className="max-w-2xl">
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-ivory/90">
+            <Sparkles className="h-3.5 w-3.5 text-gold" />
+            <span>{content.overview.eyebrow}</span>
+          </span>
+          <h2 className="font-serif text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl">
+            <RevealWords text={content.overview.headline} />
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-ivory/70 sm:text-[15px]">
+            {content.overview.intro}
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {content.programs.map((program) => (
+            <TiltCard key={program.id} maxTilt={3} className="flex min-w-0">
+              <article className="glass-panel flex w-full flex-col justify-between rounded-2xl p-6">
+                <div>
+                  <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
+                    {program.category}
+                  </p>
+                  <h3 className="mt-2 font-serif text-2xl text-ivory">
+                    {program.title}
+                  </h3>
+                  <p className="mt-3 text-xs leading-relaxed text-ivory/70 sm:text-sm">
+                    {program.summary}
+                  </p>
+                </div>
+
+                <div className="mt-6 space-y-2 border-t border-white/10 pt-4 text-xs text-ivory/80">
+                  <p className="flex items-center gap-2">
+                    <Clock className="h-3.5 w-3.5 text-gold" />
+                    <span>{program.duration}</span>
+                  </p>
+                  <p className="flex items-center gap-2">
+                    <Calendar className="h-3.5 w-3.5 text-gold" />
+                    <span>{program.schedule}</span>
+                  </p>
+                  <p className="flex items-center gap-2 font-medium text-gold-champagne">
+                    <Banknote className="h-3.5 w-3.5 text-gold" />
+                    <span>{program.feeLabel}</span>
+                  </p>
+                </div>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href={`#${program.id}`}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-ivory px-4 py-2 text-xs font-medium text-forest-night transition-transform hover:scale-[1.03]"
+                  >
+                    <span>View Curriculum</span>
+                    <ArrowDown className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={program.ctaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-champagne hover:text-gold"
+                  >
+                    <span>Enquire</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </article>
+            </TiltCard>
+          ))}
+        </div>
+      </section>
+
+      {/* SECTION 03 & 04 — COMPLETE COURSE DETAILS & CURRICULUM ACCORDIONS */}
+      <section className="relative z-10 divide-y divide-white/10 border-t border-white/10 px-5 sm:px-8 lg:px-12">
+        {content.programs.map((program) => (
+          <article
+            key={program.id}
+            id={program.id}
+            className="scroll-mt-24 py-16 lg:py-24"
+          >
+            <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+              {/* Left: Programme Metadata & Image */}
+              <div className="lg:col-span-5 space-y-6">
+                <div className="flex items-center gap-3">
+                  <span className="font-serif text-4xl text-gold">
+                    {program.number}
+                  </span>
+                  <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
+                    {program.category}
+                  </span>
+                </div>
+
+                <h2 className="font-serif text-3xl leading-[1.1] text-ivory sm:text-4xl">
+                  {program.title}
+                </h2>
+
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/14 bg-forest-night">
+                  <Image
+                    src={program.media.src}
+                    alt={program.media.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                </div>
+
+                {/* Fact Sheet */}
+                <div className="glass-panel rounded-2xl p-5 space-y-3 text-xs sm:text-sm">
+                  <div className="flex justify-between gap-4 border-b border-white/10 pb-2.5">
+                    <span className="text-ivory/60">Duration</span>
+                    <span className="text-right font-medium text-ivory">
+                      {program.deliveryFormat}
+                    </span>
+                  </div>
+                  {program.lectureHours && (
+                    <div className="flex justify-between gap-4 border-b border-white/10 pb-2.5">
+                      <span className="text-ivory/60">Lecture Hours</span>
+                      <span className="text-right font-medium text-ivory">
+                        {program.lectureHours}
+                      </span>
+                    </div>
+                  )}
+                  <div className="flex justify-between gap-4 border-b border-white/10 pb-2.5">
+                    <span className="text-ivory/60">Schedule</span>
+                    <span className="text-right font-medium text-ivory">
+                      {program.schedule}
+                    </span>
+                  </div>
+                  {program.targetAudience && (
+                    <div className="flex justify-between gap-4 border-b border-white/10 pb-2.5">
+                      <span className="text-ivory/60">Target Audience</span>
+                      <span className="text-right font-medium text-ivory">
+                        {program.targetAudience}
+                      </span>
+                    </div>
+                  )}
+                  <div className="flex justify-between gap-4">
+                    <span className="text-ivory/60">Course Fee</span>
+                    <span className="text-right font-medium text-gold-champagne">
+                      {program.feeLabel}
+                    </span>
+                  </div>
+                </div>
+
+                {program.facultyNames && (
+                  <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-4">
+                    <p className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
+                      <Users className="h-3.5 w-3.5 text-gold" />
+                      <span>Named Academic Faculty</span>
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-ivory/80">
+                      {program.facultyNames.join(" · ")}
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              {/* Right: Curriculum Accordion & Levels */}
+              <div className="lg:col-span-7 space-y-8">
+                <div>
+                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold-champagne">
+                    Curriculum Structure
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-ivory/75">
+                    {program.summary}
+                  </p>
+                </div>
+
+                <CurriculumAccordion
+                  modules={program.curriculum}
+                  programId={program.id}
+                />
+
+                {/* Hospitality English 4-Level Breakdown */}
+                {program.levels && (
+                  <div className="space-y-4">
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-gold-champagne">
+                      Four-Level Progression (A1 – B2)
+                    </p>
+                    <div className="grid gap-3.5 sm:grid-cols-2">
+                      {program.levels.map((lvl) => (
+                        <div
+                          key={lvl.levelCode}
+                          className="rounded-2xl border border-white/12 bg-white/[0.05] p-4"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-gold-champagne">
+                              {lvl.levelCode}
+                            </span>
+                            <span className="rounded-full border border-gold/35 bg-gold/10 px-2.5 py-0.5 text-[10px] font-medium text-gold-champagne">
+                              {lvl.feeLabel}
+                            </span>
+                          </div>
+                          <h3 className="mt-2 font-serif text-xl text-ivory">
+                            {lvl.title}
+                          </h3>
+                          <p className="mt-1.5 text-xs leading-relaxed text-ivory/70">
+                            {lvl.summary}
+                          </p>
+                          <p className="mt-3 border-t border-white/10 pt-2.5 text-[11px] text-ivory/80">
+                            {lvl.duration}
+                            {lvl.liveHours ? ` · ${lvl.liveHours}` : ""} ·{" "}
+                            {lvl.practicalCamp}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Intake Note & WhatsApp Action */}
+                <div className="glass-panel-gold flex flex-col justify-between gap-4 rounded-2xl p-5 sm:flex-row sm:items-center">
+                  <p className="text-xs leading-relaxed text-ivory/80">
+                    {program.intakeNote}
+                  </p>
+                  <a
+                    href={program.ctaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-medium text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne"
+                  >
+                    <span>{program.ctaLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      {/* SECTION 05 — SCHEDULE AND ENROLMENT */}
+      <section className="relative z-10 border-t border-white/10 px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+        <div className="glass-panel-gold rounded-[28px] p-7 sm:p-10 lg:p-12">
+          <div className="max-w-2xl">
+            <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
+              {content.scheduleSection.eyebrow}
+            </span>
+            <h2 className="mt-3 font-serif text-3xl text-ivory sm:text-4xl">
+              {content.scheduleSection.headline}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ivory/75">
+              {content.scheduleSection.intro}
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {content.programs.map((program) => (
+              <div
+                key={program.id}
+                className="rounded-2xl border border-white/12 bg-forest-night/55 p-5"
+              >
+                <p className="font-serif text-xl text-ivory">{program.title}</p>
+                <p className="mt-2 text-xs text-gold-champagne">
+                  {program.schedule}
+                </p>
+                <p className="mt-1 text-xs text-ivory/70">{program.feeLabel}</p>
+                <a
+                  href={program.ctaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-gold-champagne hover:text-gold"
+                >
+                  <span>Enquire via WhatsApp</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-6 border-t border-white/10 pt-4 text-xs text-ivory/65">
+            {content.scheduleSection.verificationNote}
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}

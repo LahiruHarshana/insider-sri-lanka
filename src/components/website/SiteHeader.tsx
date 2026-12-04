@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
-  Building2,
+  Home,
   BookOpen,
   Compass,
-  Users,
+  Mail,
   ArrowUpRight,
   Menu,
 } from "lucide-react";
@@ -20,42 +21,15 @@ interface SiteHeaderProps {
 }
 
 const navIcons = {
-  "#institute": Building2,
-  "#courses": BookOpen,
-  "#ecosystem": Compass,
-  "#faculty": Users,
+  "/": Home,
+  "/courses": BookOpen,
+  "/about": Compass,
+  "/contact": Mail,
 } as const;
 
 export function SiteHeader({ config }: SiteHeaderProps) {
-  const [activeHref, setActiveHref] = useState<string>("#institute");
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    const sectionIds = config.navigation
-      .map((item) => item.href)
-      .filter((href) => href.startsWith("#"));
-
-    const elements = sectionIds
-      .map((href) => document.querySelector(href))
-      .filter((el): el is Element => Boolean(el));
-
-    if (elements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveHref(`#${visible[0].target.id}`);
-        }
-      },
-      { rootMargin: "-35% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, [config.navigation]);
 
   return (
     <>
@@ -99,15 +73,18 @@ export function SiteHeader({ config }: SiteHeaderProps) {
           className="hidden md:flex items-center gap-2"
         >
           {config.navigation.map((item) => {
-            const isActive = activeHref === item.href;
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
             const Icon =
               navIcons[item.href as keyof typeof navIcons] ?? Compass;
 
             return (
               <MagneticButton key={item.href} strength={0.2}>
-                <a
+                <Link
                   href={item.href}
-                  aria-current={isActive ? "location" : undefined}
+                  aria-current={isActive ? "page" : undefined}
                   className={cn(
                     "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
                     isActive
@@ -117,7 +94,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
                 >
                   <Icon className="h-3.5 w-3.5" />
                   <span>{item.label}</span>
-                </a>
+                </Link>
               </MagneticButton>
             );
           })}
@@ -126,13 +103,13 @@ export function SiteHeader({ config }: SiteHeaderProps) {
         {/* Enrolment CTA & Mobile Trigger */}
         <div className="flex items-center gap-2.5">
           <MagneticButton className="hidden sm:inline-block" strength={0.22}>
-            <a
+            <Link
               href={config.headerCta.href}
               className="flex items-center gap-1.5 rounded-full bg-gold px-4 py-2 text-xs font-medium text-forest-night transition-all duration-150 hover:scale-[1.03] hover:bg-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <ArrowUpRight className="h-3.5 w-3.5" />
               <span>{config.headerCta.label}</span>
-            </a>
+            </Link>
           </MagneticButton>
 
           <button
