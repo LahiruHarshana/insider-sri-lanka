@@ -1,69 +1,61 @@
-import Image from "next/image";
+import { getHomePageContent, getSiteConfig } from "@/features/cms/repository";
+import { LuxuryAuroraBackground } from "@/components/motion/LuxuryAuroraBackground";
+import { SiteHeader } from "@/components/website/SiteHeader";
+import { HeroSection } from "@/components/website/HeroSection";
+import { InstituteIntroSection } from "@/components/website/InstituteIntroSection";
+import { CourseShowcase } from "@/components/website/CourseShowcase";
+import { EcosystemTimeline } from "@/components/website/EcosystemTimeline";
+import { FacultySpotlight } from "@/components/website/FacultySpotlight";
+import { CampusContactSection } from "@/components/website/CampusContactSection";
+import { SiteFooter } from "@/components/website/SiteFooter";
+import { WhatsAppButton } from "@/components/website/WhatsAppButton";
 
-export default function Home() {
+export default async function HomePage() {
+  const [siteConfig, homeContent] = await Promise.all([
+    getSiteConfig(),
+    getHomePageContent(),
+  ]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="min-h-screen bg-limestone p-3 sm:p-6 lg:p-10">
+      <div
+        className="relative w-full overflow-hidden rounded-[28px] shadow-[0_40px_80px_-20px_rgba(11,30,20,0.48)]"
+        style={{
+          background:
+            "linear-gradient(160deg, #0b1e14 0%, #1b3b2b 45%, #0e2418 100%)",
+        }}
+      >
+        {/* WebGL Aurora Light-Ray Backdrop */}
+        <LuxuryAuroraBackground />
+
+        {/* Subtle Architectural Diagonal Hatch Overlay */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 56px)",
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+        <SiteHeader config={siteConfig} />
+
+        <main className="relative z-10">
+          <HeroSection content={homeContent.hero} />
+          <InstituteIntroSection content={homeContent.introduction} />
+          <CourseShowcase content={homeContent.courses} />
+          <EcosystemTimeline content={homeContent.ecosystem} />
+          <FacultySpotlight content={homeContent.faculty} />
+          <CampusContactSection content={homeContent.contact} />
+        </main>
+
+        <SiteFooter
+          config={siteConfig}
+          courses={homeContent.courses.programs}
+        />
+      </div>
+
+      <WhatsAppButton href={siteConfig.whatsappPrimaryHref} />
     </div>
   );
 }

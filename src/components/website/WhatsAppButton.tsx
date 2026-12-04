@@ -1,0 +1,53 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { MessageCircle } from "lucide-react";
+
+interface WhatsAppButtonProps {
+  href: string;
+}
+
+export function WhatsAppButton({ href }: WhatsAppButtonProps) {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const pastHero = window.scrollY > 420;
+      const nearBottom =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 900;
+      setVisible(pastHero && !nearBottom);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp Enrolment Desk"
+          initial={{ opacity: 0, y: 16, scale: 0.94 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 16, scale: 0.94 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed bottom-5 right-5 z-30 flex items-center gap-2.5 border border-gold/50 bg-forest-deep/95 px-4 py-3 text-ivory shadow-[0_12px_32px_rgba(9,22,15,0.28)] backdrop-blur-md transition-colors hover:bg-forest hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:bottom-7 sm:right-7"
+        >
+          <MessageCircle className="h-4 w-4 text-gold" />
+          <span className="hidden text-[11px] font-medium uppercase tracking-[0.16em] sm:inline">
+            Enrolment Desk
+          </span>
+        </motion.a>
+      )}
+    </AnimatePresence>
+  );
+}

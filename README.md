@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Insider Sri Lanka Hotel Management Institute
+
+Full-stack Next.js (App Router) application for **Insider Sri Lanka Hotel Management Institute** and the **Center for Tourism, Hospitality & Environmental Studies** (Bandarawela, Sri Lanka).
+
+## Technology Stack
+
+- **Framework**: Next.js 16.5 (App Router, Turbopack, TypeScript strict mode)
+- **Styling**: Tailwind CSS v4 with custom luxury design tokens (`#1B3B2B` Deep Forest Green, `#C8A24B` Warm Antique Gold, `#F8F7F4` Warm Ivory)
+- **Typography**: `Cormorant Garamond` (editorial serif) & `Plus Jakarta Sans` (interface & body sans) via `next/font/google`
+- **Motion & Interaction**: `motion` (`motion/react`), `gsap` (ScrollTrigger), `lenis` smooth scroll (with automatic `prefers-reduced-motion` support)
+- **Icons**: `lucide-react`
+- **Validation & Forms**: `zod`, `react-hook-form`, `@hookform/resolvers`
+- **Future Backend Contracts**: Prepared architecture for MongoDB Atlas / Mongoose (`src/lib/db`), Cloudinary (`src/lib/cloudinary`), and protected Super Admin (`src/lib/auth`)
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```text
+src/
+  app/                  # App Router pages, layout, global styles, API health route
+  components/
+    motion/             # SmoothScrollProvider, ScrollProgress, RevealText, RevealImage, ParallaxMedia, TiltCard
+    shared/             # SectionEyebrow, EditorialHeading, LuxuryButton
+    website/            # SiteHeader, MobileNavigation, HeroSection, InstituteIntroSection, CourseShowcase, EcosystemTimeline, FacultySpotlight, CampusContactSection, SiteFooter, WhatsAppButton
+  content/              # Typed CMS-ready seed content (site config & home page)
+  features/cms/         # Repository abstraction ready to swap seed data for MongoDB
+  lib/                  # Utilities, Zod schemas, DB/Cloudinary/Auth contract stubs
+  types/                # Strict TypeScript CMS contracts
+public/images/editorial/ # Bespoke editorial concept visuals
+docs/                   # Implementation progress log
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Regulatory & Truthfulness Policy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Hotel booking and travel & destination management initiatives are presented strictly as **Launching Soon** pending statutory and SLTDA registrations.
+- No unverified awards, university affiliations, campus photographs, or faculty portraits are fabricated.

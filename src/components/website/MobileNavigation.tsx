@@ -1,0 +1,128 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { X, ArrowUpRight, MapPin, Phone } from "lucide-react";
+import type { SiteConfig } from "@/types/cms";
+
+interface MobileNavigationProps {
+  isOpen: boolean;
+  onClose: () => void;
+  config: SiteConfig;
+}
+
+export function MobileNavigation({
+  isOpen,
+  onClose,
+  config,
+}: MobileNavigationProps) {
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0b1e14] text-ivory px-6 py-6 md:hidden"
+        >
+          {/* Top Bar */}
+          <div className="flex items-center justify-between border-b border-ivory/10 pb-5">
+            <div>
+              <p className="font-serif text-lg tracking-wide text-ivory">
+                {config.brandName}
+              </p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-gold-champagne">
+                Hotel Management Institute
+              </p>
+            </div>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={onClose}
+              aria-label="Close navigation menu"
+              className="flex h-11 w-11 items-center justify-center border border-ivory/20 text-ivory transition-colors hover:border-gold hover:text-gold"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Primary Links */}
+          <nav aria-label="Primary Mobile Navigation" className="my-auto py-8">
+            <ul className="space-y-2">
+              {config.navigation.map((item, idx) => (
+                <motion.li
+                  key={item.href}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.08 + idx * 0.06, duration: 0.4 }}
+                >
+                  <a
+                    href={item.href}
+                    onClick={onClose}
+                    className="group flex items-baseline justify-between border-b border-ivory/10 py-4 font-serif text-3xl text-ivory transition-colors hover:text-gold-champagne"
+                  >
+                    <span>{item.label}</span>
+                    <span className="font-sans text-xs tracking-[0.2em] text-gold/70">
+                      0{idx + 1}
+                    </span>
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Bottom Contact & CTA */}
+          <div className="space-y-5 border-t border-ivory/10 pt-6">
+            <div className="space-y-2 text-xs text-ivory/75">
+              <p className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
+                <span>{config.address}</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <Phone className="h-3.5 w-3.5 shrink-0 text-gold" />
+                <span>{config.whatsappDisplayNumber}</span>
+              </p>
+            </div>
+            <a
+              href={config.whatsappPrimaryHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={onClose}
+              className="flex w-full items-center justify-between bg-gold px-5 py-4 text-xs font-medium uppercase tracking-[0.16em] text-forest-night"
+            >
+              <span>WhatsApp Enrolment Desk</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
