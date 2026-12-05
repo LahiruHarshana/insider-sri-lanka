@@ -20,7 +20,10 @@ export default async function HomePage() {
           description: DEFAULT_DESCRIPTION,
         })}
       />
-      <HeroSection content={homeContent.hero} />
+      <HeroSection
+        content={homeContent.hero}
+        programs={homeContent.courses.programs}
+      />
       <InstituteIntroSection content={homeContent.introduction} />
       <CourseShowcase content={homeContent.courses} />
       <EcosystemTimeline content={homeContent.ecosystem} />

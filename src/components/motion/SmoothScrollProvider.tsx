@@ -47,7 +47,9 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       const destination = document.querySelector(hash);
       if (destination instanceof HTMLElement) {
         event.preventDefault();
-        lenis.scrollTo(destination, { offset: -72, duration: 1.1 });
+        const top =
+          destination.getBoundingClientRect().top + window.scrollY - 72;
+        lenis.scrollTo(top, { duration: 1.1, force: true });
         window.history.replaceState(null, "", hash);
       }
     };
