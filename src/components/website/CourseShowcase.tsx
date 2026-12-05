@@ -116,7 +116,7 @@ export function CourseShowcase({ content }: CourseShowcaseProps) {
                     href={program.ctaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-gold/10 px-4 py-2 text-xs font-medium text-gold-champagne transition-all duration-150 hover:bg-gold hover:text-forest-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-gold/45 bg-gold/10 px-4 py-2.5 text-xs font-medium text-gold-champagne transition-all duration-150 hover:bg-gold hover:text-forest-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
                   >
                     <span>{program.ctaLabel}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />

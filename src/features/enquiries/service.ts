@@ -112,7 +112,7 @@ export async function submitPublicEnquiry(
     message: input.message,
     status: "NEW",
     internalNotes: "",
-    idempotencyKey: input.idempotencyKey ?? null,
+    ...(input.idempotencyKey ? { idempotencyKey: input.idempotencyKey } : {}),
     statusHistory: [
       {
         fromStatus: null,

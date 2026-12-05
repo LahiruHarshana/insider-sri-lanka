@@ -115,7 +115,7 @@ export function AdminLoginForm({
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "admin-email-error" : undefined}
           className={cn(
-            "w-full rounded-xl border bg-forest-night/75 px-4 py-3 text-sm text-ivory placeholder:text-ivory/35 transition-colors focus:outline-none focus:ring-2 focus:ring-gold/70",
+            "min-h-12 w-full rounded-xl border bg-forest-night/75 px-4 py-3 text-base text-ivory placeholder:text-ivory/35 transition-colors focus:outline-none focus:ring-2 focus:ring-gold/70",
             errors.email ? "border-red-400/70" : "border-white/15"
           )}
           {...register("email")}
@@ -145,7 +145,7 @@ export function AdminLoginForm({
               errors.password ? "admin-password-error" : undefined
             }
             className={cn(
-              "w-full rounded-xl border bg-forest-night/75 px-4 py-3 pr-11 text-sm text-ivory placeholder:text-ivory/35 transition-colors focus:outline-none focus:ring-2 focus:ring-gold/70",
+              "min-h-12 w-full rounded-xl border bg-forest-night/75 px-4 py-3 pr-12 text-base text-ivory placeholder:text-ivory/35 transition-colors focus:outline-none focus:ring-2 focus:ring-gold/70",
               errors.password ? "border-red-400/70" : "border-white/15"
             )}
             {...register("password")}

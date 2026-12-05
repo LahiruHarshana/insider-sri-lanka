@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import { connectToDatabase } from "../src/lib/db/connection";
+import { loadLocalEnv } from "./load-env";
 import {
   assertWritableDatabaseTarget,
   resolveDatabaseName,
@@ -54,6 +55,7 @@ function deriveCourseFee(course: DetailedCourseProgram): {
 }
 
 async function main() {
+  loadLocalEnv();
   const dryRun = isDryRun();
   const targetEnv = getExplicitEnv() ?? (dryRun ? "dry-run" : null);
 

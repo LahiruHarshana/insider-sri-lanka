@@ -113,9 +113,9 @@ export function CourseListClient({
       )}
 
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#46266e]/15 bg-white p-4">
+      <div className="admin-filters flex flex-col gap-3 rounded-2xl border border-[#46266e]/15 bg-white p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="relative">
+          <div className="relative w-full sm:w-56">
             <Search className="absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#5a4875]" />
             <input
               type="search"
@@ -180,7 +180,7 @@ export function CourseListClient({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="data-table-cards w-full text-left text-xs">
               <thead className="border-b border-[#46266e]/12 bg-[#eee8f3]/70 text-[10px] uppercase tracking-[0.16em] text-[#46266e]">
                 <tr>
                   <th className="px-5 py-3.5">Course</th>
@@ -193,7 +193,7 @@ export function CourseListClient({
               <tbody className="divide-y divide-[#46266e]/10">
                 {paginated.map((course) => (
                   <tr key={course.id} className="hover:bg-[#f7f3fa]/50">
-                    <td className="px-5 py-4">
+                    <td className="px-5 py-4" data-label="Course">
                       <p className="font-geist font-medium text-[#1d1230]">
                         {course.title}
                       </p>
@@ -201,13 +201,13 @@ export function CourseListClient({
                         {course.academicDivision}
                       </p>
                     </td>
-                    <td className="px-5 py-4 text-[#1d1230]">
+                    <td className="px-5 py-4 text-[#1d1230]" data-label="Duration">
                       {course.duration}
                     </td>
-                    <td className="px-5 py-4 text-[#1d1230]">
+                    <td className="px-5 py-4 text-[#1d1230]" data-label="Fee">
                       {course.feeLabel}
                     </td>
-                    <td className="px-5 py-4">
+                    <td className="px-5 py-4" data-label="Status">
                       <span
                         className={cn(
                           "rounded-full px-2.5 py-1 text-[10px] font-medium uppercase",
@@ -221,7 +221,7 @@ export function CourseListClient({
                         {course.publicationStatus}
                       </span>
                     </td>
-                    <td className="px-5 py-4">
+                    <td className="px-5 py-4" data-label="Actions">
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           href={`/admin/courses/${course.id}`}

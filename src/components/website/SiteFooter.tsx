@@ -9,7 +9,7 @@ interface SiteFooterProps {
 
 export function SiteFooter({ config, courses }: SiteFooterProps) {
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-black/20 px-5 pt-14 pb-8 sm:px-8 lg:px-12">
+    <footer className="relative z-10 border-t border-white/10 bg-black/20 px-5 pt-14 pb-28 sm:px-8 sm:pb-24 lg:px-12 lg:pb-10">
       <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
         {/* Brand Column */}
         <div className="lg:col-span-2">
@@ -50,7 +50,7 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-ivory/65 transition-colors hover:text-gold-champagne"
+                  className="inline-flex min-h-10 items-center text-sm text-ivory/65 transition-colors hover:text-gold-champagne"
                 >
                   {item.label}
                 </Link>
@@ -69,7 +69,7 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
               <li key={course.id}>
                 <Link
                   href={`/courses#${course.id}`}
-                  className="text-ivory/65 transition-colors hover:text-gold-champagne"
+                  className="inline-flex min-h-10 items-center text-sm text-ivory/65 transition-colors hover:text-gold-champagne"
                 >
                   {course.title}
                 </Link>
@@ -87,7 +87,7 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
             <li>
               <a
                 href="tel:+94712366797"
-                className="text-ivory/65 transition-colors hover:text-gold-champagne"
+                className="inline-flex min-h-10 items-center text-sm text-ivory/65 transition-colors hover:text-gold-champagne"
               >
                 {config.whatsappDisplayNumber}
               </a>
@@ -95,7 +95,7 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
             <li>
               <a
                 href="tel:+94706269669"
-                className="text-ivory/65 transition-colors hover:text-gold-champagne"
+                className="inline-flex min-h-10 items-center text-sm text-ivory/65 transition-colors hover:text-gold-champagne"
               >
                 {config.secondaryPhoneDisplay}
               </a>
@@ -105,7 +105,7 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
                 href={config.whatsappPrimaryHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block border-b border-gold/50 pb-0.5 text-gold-champagne transition-colors hover:border-gold hover:text-gold"
+                className="inline-flex min-h-10 items-center border-b border-gold/50 text-sm text-gold-champagne transition-colors hover:border-gold hover:text-gold"
               >
                 WhatsApp Desk
               </a>

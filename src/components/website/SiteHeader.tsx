@@ -34,12 +34,12 @@ export function SiteHeader({ config }: SiteHeaderProps) {
 
   return (
     <>
-      <header className="relative z-20 flex items-center justify-between gap-4 px-5 pt-6 sm:px-8 lg:px-12 lg:pt-7">
+      <header className="relative z-20 flex items-center justify-between gap-3 px-4 pt-5 sm:gap-4 sm:px-8 sm:pt-6 lg:px-12 lg:pt-7">
         {/* Brand Logo & Institute Name */}
         <Link
           href="/"
           aria-label={config.instituteName}
-          className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          className="group flex min-w-0 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/40 bg-ivory p-1 shadow-xs transition-transform duration-300 group-hover:scale-105">
             <Image
@@ -51,11 +51,11 @@ export function SiteHeader({ config }: SiteHeaderProps) {
               priority
             />
           </span>
-          <div className="flex flex-col">
-            <span className="font-geist text-base sm:text-lg font-medium tracking-tight text-ivory leading-none">
+          <div className="flex min-w-0 flex-col">
+            <span className="truncate font-geist text-base font-medium leading-none tracking-tight text-ivory sm:text-lg">
               {config.brandName}
             </span>
-            <span className="mt-0.5 text-[9px] uppercase tracking-[0.2em] text-gold-champagne/85">
+            <span className="mt-0.5 truncate text-[8px] uppercase tracking-[0.12em] text-gold-champagne/85 sm:text-[9px] sm:tracking-[0.2em]">
               Hotel Management Institute
             </span>
           </div>
@@ -111,7 +111,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
             onClick={() => setMobileOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={mobileOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 bg-white/5 text-ivory transition-colors hover:border-gold lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-ivory/25 bg-white/5 text-ivory transition-colors hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold lg:hidden"
           >
             <Menu className="h-4 w-4" />
           </button>

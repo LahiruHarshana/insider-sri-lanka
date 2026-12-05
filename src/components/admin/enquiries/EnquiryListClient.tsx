@@ -86,7 +86,7 @@ export function EnquiryListClient({
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#1C1232]/90 p-5 sm:flex-row sm:items-center">
+      <div className="admin-filters flex flex-col gap-3 rounded-2xl border border-white/10 bg-[#1C1232]/90 p-4 sm:flex-row sm:items-center sm:p-5">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9E92BA]" />
           <input
@@ -138,7 +138,7 @@ export function EnquiryListClient({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="data-table-cards w-full text-left text-sm">
               <thead className="border-b border-white/10 bg-[#140D24]/60 text-xs uppercase tracking-wider text-[#9E92BA]">
                 <tr>
                   <th className="px-5 py-3.5">Reference &amp; Contact</th>
@@ -167,7 +167,7 @@ export function EnquiryListClient({
 
                   return (
                     <tr key={item.id} className="hover:bg-white/[0.02]">
-                      <td className="px-5 py-4">
+                      <td className="px-5 py-4" data-label="Contact">
                         <div className="font-mono text-xs font-semibold text-[#D8C39E]">
                           {item.enquiryReference}
                         </div>
@@ -178,7 +178,7 @@ export function EnquiryListClient({
                           {item.whatsappNumber} · {item.cityDistrict}
                         </div>
                       </td>
-                      <td className="px-5 py-4">
+                      <td className="px-5 py-4" data-label="Inquiry">
                         <div className="text-[#E4DCF7]">{item.inquiryLabel}</div>
                         {item.courseTitle ? (
                           <div className="mt-0.5 text-xs text-[#9E92BA]">
@@ -186,7 +186,7 @@ export function EnquiryListClient({
                           </div>
                         ) : null}
                       </td>
-                      <td className="px-5 py-4">
+                      <td className="px-5 py-4" data-label="Status">
                         <span
                           className={cn(
                             "inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium",
@@ -196,7 +196,7 @@ export function EnquiryListClient({
                           {item.status.replace("_", " ")}
                         </span>
                       </td>
-                      <td className="px-5 py-4 text-xs">
+                      <td className="px-5 py-4 text-xs" data-label="Follow-up">
                         {item.nextFollowUpAt ? (
                           <div
                             className={cn(
@@ -215,10 +215,10 @@ export function EnquiryListClient({
                           <span className="text-[#7F739D]">None scheduled</span>
                         )}
                       </td>
-                      <td className="px-5 py-4 text-xs text-[#B8AED0]">
+                      <td className="px-5 py-4 text-xs text-[#B8AED0]" data-label="Received">
                         {formatColomboDateTime(item.createdAt)}
                       </td>
-                      <td className="px-5 py-4 text-right">
+                      <td className="px-5 py-4 text-right" data-label="Actions">
                         <div className="inline-flex items-center gap-2">
                           <a
                             href={waUrl}

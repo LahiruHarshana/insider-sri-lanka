@@ -40,7 +40,7 @@ export function WhatsAppButton({ href }: WhatsAppButtonProps) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.94 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-5 right-5 z-30 flex items-center gap-2.5 rounded-full border border-gold/50 bg-[#140d24]/95 px-4 py-3 text-ivory shadow-[0_12px_32px_rgba(20,13,36,0.45)] backdrop-blur-md transition-colors hover:bg-[#46266e] hover:border-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:bottom-7 sm:right-7"
+          className="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-30 flex h-12 min-w-12 items-center justify-center gap-2.5 rounded-full border border-gold/50 bg-[#140d24]/95 px-3.5 text-ivory shadow-[0_12px_32px_rgba(20,13,36,0.45)] backdrop-blur-md transition-colors hover:border-gold hover:bg-[#46266e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:right-7 sm:bottom-7 sm:h-auto sm:px-4 sm:py-3"
         >
           <MessageCircle className="h-4 w-4 text-gold" />
           <span className="hidden text-[11px] font-medium uppercase tracking-[0.16em] sm:inline">

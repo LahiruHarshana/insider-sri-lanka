@@ -65,10 +65,10 @@ export default async function AboutPage() {
           </p>
 
           <div className="mt-8">
-            <MagneticButton strength={0.22}>
+            <MagneticButton strength={0.22} className="w-full sm:w-auto">
               <a
                 href={content.hero.primaryCta.href}
-                className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.45)] transition-all hover:scale-[1.03] hover:bg-gold-champagne"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.45)] transition-all hover:scale-[1.03] hover:bg-gold-champagne sm:w-auto"
               >
                 <ArrowDown className="h-4 w-4" />
                 <span>{content.hero.primaryCta.label}</span>
@@ -295,10 +295,10 @@ export default async function AboutPage() {
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ivory/75">
             {content.contactCta.intro}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <Link
               href={content.contactCta.primaryCta.href}
-              className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne sm:w-auto"
             >
               <span>{content.contactCta.primaryCta.label}</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -307,7 +307,7 @@ export default async function AboutPage() {
               href={content.contactCta.secondaryCta.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-ivory/22 bg-white/5 px-6 py-3 text-sm font-medium text-ivory/90 transition-colors hover:bg-white/10"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-ivory/22 bg-white/5 px-6 py-3 text-sm font-medium text-ivory/90 transition-colors hover:bg-white/10 sm:w-auto"
             >
               <span>{content.contactCta.secondaryCta.label}</span>
               <ArrowUpRight className="h-4 w-4 text-gold" />

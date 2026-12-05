@@ -146,6 +146,78 @@ body {
   animation: floatSlow 5.2s ease-in-out infinite;
 }
 
+@media (max-width: 1023px) {
+  .animate-float-slow {
+    animation: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .data-table-cards thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .data-table-cards,
+  .data-table-cards tbody,
+  .data-table-cards tr,
+  .data-table-cards td {
+    display: block;
+    width: 100%;
+  }
+
+  .data-table-cards tr {
+    margin: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    padding: 0.35rem 0;
+  }
+
+  .data-table-cards td {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.55rem 0.9rem;
+    text-align: right;
+  }
+
+  .data-table-cards td::before {
+    content: attr(data-label);
+    flex: 0 0 38%;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+    color: #9e92ba;
+  }
+
+  .data-table-cards td > * {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .data-table-cards td[data-label="Actions"] {
+    flex-wrap: wrap;
+  }
+
+  .data-table-cards td[data-label="Actions"] a,
+  .data-table-cards td[data-label="Actions"] button {
+    min-height: 2.75rem;
+  }
+
+  .admin-filters input:not([type="checkbox"]),
+  .admin-filters select {
+    width: 100%;
+    min-height: 3rem;
+    font-size: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow {
     animation: none;

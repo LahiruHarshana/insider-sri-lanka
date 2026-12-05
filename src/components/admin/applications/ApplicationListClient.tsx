@@ -117,7 +117,7 @@ export function ApplicationListClient({
         </div>
       ) : null}
 
-      <div className="grid gap-3 rounded-2xl border border-white/10 bg-[#1C1232]/90 p-5 md:grid-cols-6">
+      <div className="admin-filters grid gap-3 rounded-2xl border border-white/10 bg-[#1C1232]/90 p-4 sm:p-5 md:grid-cols-6">
         <div className="relative md:col-span-2">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9E92BA]" />
           <input
@@ -191,7 +191,7 @@ export function ApplicationListClient({
           <option value="oldest">Oldest First</option>
         </select>
 
-        <div className="flex items-center gap-2 md:col-span-3">
+        <div className="flex flex-wrap items-center gap-2 md:col-span-3">
           <span className="text-xs text-[#9E92BA]">Submitted from:</span>
           <input
             type="date"
@@ -222,7 +222,7 @@ export function ApplicationListClient({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="data-table-cards w-full text-left text-sm">
               <thead className="border-b border-white/10 bg-[#140D24]/60 text-xs uppercase tracking-wider text-[#9E92BA]">
                 <tr>
                   <th className="px-5 py-3.5">Reference &amp; Applicant</th>
@@ -248,7 +248,7 @@ export function ApplicationListClient({
 
                   return (
                     <tr key={item.id} className="hover:bg-white/[0.02]">
-                      <td className="px-5 py-4">
+                      <td className="px-5 py-4" data-label="Applicant">
                         <div className="font-mono text-xs font-semibold text-[#D8C39E]">
                           {item.referenceCode}
                         </div>
@@ -259,16 +259,16 @@ export function ApplicationListClient({
                           {item.cityDistrict}
                         </div>
                       </td>
-                      <td className="px-5 py-4 font-mono text-xs text-[#D2C9E8]">
+                      <td className="px-5 py-4 font-mono text-xs text-[#D2C9E8]" data-label="WhatsApp">
                         {item.whatsappNumber}
                       </td>
-                      <td className="px-5 py-4">
+                      <td className="px-5 py-4" data-label="Programme">
                         <div className="text-[#E4DCF7]">{item.courseTitle}</div>
                         <div className="mt-0.5 text-xs text-[#9E92BA]">
                           {item.batchLabel ?? "Course-level intake"}
                         </div>
                       </td>
-                      <td className="px-5 py-4">
+                      <td className="px-5 py-4" data-label="Status">
                         <span
                           className={cn(
                             "inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium",
@@ -278,10 +278,10 @@ export function ApplicationListClient({
                           {item.status.replace("_", " ")}
                         </span>
                       </td>
-                      <td className="px-5 py-4 text-xs text-[#B8AED0]">
+                      <td className="px-5 py-4 text-xs text-[#B8AED0]" data-label="Submitted">
                         {formatColomboDateTime(item.submittedAt)}
                       </td>
-                      <td className="px-5 py-4 text-right">
+                      <td className="px-5 py-4 text-right" data-label="Actions">
                         <div className="inline-flex items-center gap-2">
                           <a
                             href={waUrl}

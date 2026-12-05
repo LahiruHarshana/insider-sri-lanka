@@ -103,9 +103,9 @@ export function FacultyListClient({
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#1C1232]/85 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="admin-filters flex flex-col gap-4 rounded-2xl border border-white/10 bg-[#1C1232]/85 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="flex flex-1 flex-wrap items-center gap-3">
-          <div className="relative min-w-[220px] flex-1">
+          <div className="relative min-w-0 w-full flex-1 sm:min-w-[220px]">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9E92BA]" />
             <input
               type="search"
@@ -144,7 +144,7 @@ export function FacultyListClient({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="data-table-cards w-full text-left text-sm">
               <thead className="border-b border-white/10 bg-[#140D24]/60 text-xs uppercase tracking-wider text-[#9E92BA]">
                 <tr>
                   <th className="px-5 py-3.5">Faculty Member</th>
@@ -157,7 +157,7 @@ export function FacultyListClient({
               <tbody className="divide-y divide-white/10">
                 {filtered.map((item) => (
                   <tr key={item.id} className="hover:bg-white/[0.02]">
-                    <td className="px-5 py-4">
+                    <td className="px-5 py-4" data-label="Faculty">
                       <div className="font-medium text-white">{item.name}</div>
                       <div className="mt-0.5 text-xs text-[#D8C39E]">
                         {item.academicTitle}
@@ -168,15 +168,15 @@ export function FacultyListClient({
                         </div>
                       ) : null}
                     </td>
-                    <td className="px-5 py-4 text-[#D2C9E8]">
+                    <td className="px-5 py-4 text-[#D2C9E8]" data-label="Specialization">
                       {item.specialization}
                     </td>
-                    <td className="px-5 py-4 text-xs text-[#B8AED0]">
+                    <td className="px-5 py-4 text-xs text-[#B8AED0]" data-label="Courses">
                       {item.assignedCourseTitles.length > 0
                         ? item.assignedCourseTitles.join(", ")
                         : "Unassigned"}
                     </td>
-                    <td className="px-5 py-4">
+                    <td className="px-5 py-4" data-label="Status">
                       <span
                         className={cn(
                           "inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium",
@@ -186,7 +186,7 @@ export function FacultyListClient({
                         {item.publicationStatus}
                       </span>
                     </td>
-                    <td className="px-5 py-4 text-right">
+                    <td className="px-5 py-4 text-right" data-label="Actions">
                       <div className="inline-flex items-center justify-end gap-2">
                         {item.publicationStatus !== "PUBLISHED" ? (
                           <button

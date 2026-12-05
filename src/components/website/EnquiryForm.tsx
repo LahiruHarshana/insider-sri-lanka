@@ -180,7 +180,7 @@ export function EnquiryForm({ whatsappNotice }: EnquiryFormProps) {
   }
 
   const inputBase =
-    "w-full rounded-xl border bg-forest-night/60 px-4 py-3 text-sm text-ivory placeholder:text-ivory/35 transition-colors focus:outline-none focus:ring-2 focus:ring-gold/70";
+    "min-h-12 w-full rounded-xl border bg-forest-night/60 px-4 py-3 text-base text-ivory placeholder:text-ivory/35 transition-colors focus:outline-none focus:ring-2 focus:ring-gold/70";
 
   return (
     <form
@@ -381,7 +381,7 @@ export function EnquiryForm({ whatsappNotice }: EnquiryFormProps) {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.4)] transition-all hover:bg-gold-champagne disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
+        className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.4)] transition-all hover:bg-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold disabled:opacity-60 sm:w-auto"
       >
         <MessageCircle className="h-4 w-4" />
         <span>{isSubmitting ? "Submitting..." : "Submit Enquiry"}</span>

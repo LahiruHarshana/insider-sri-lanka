@@ -1,6 +1,7 @@
 import readline from "node:readline";
 import mongoose from "mongoose";
 import { connectToDatabase } from "../src/lib/db/connection";
+import { loadLocalEnv } from "./load-env";
 import {
   assertWritableDatabaseTarget,
   resolveDatabaseName,
@@ -69,6 +70,7 @@ function promptHidden(question: string): Promise<string> {
 }
 
 async function main() {
+  loadLocalEnv();
   const targetEnv = getExplicitEnv();
   if (!targetEnv) {
     console.error(

@@ -243,7 +243,7 @@ export function ApplicationForm({
   }
 
   const inputBase =
-    "w-full rounded-xl border border-white/15 bg-forest-night/65 px-4 py-3 text-sm text-ivory placeholder:text-ivory/35 focus:border-gold/70 focus:outline-none focus:ring-2 focus:ring-gold/50";
+    "min-h-12 w-full rounded-xl border border-white/15 bg-forest-night/65 px-4 py-3 text-base text-ivory placeholder:text-ivory/35 focus:border-gold/70 focus:outline-none focus:ring-2 focus:ring-gold/50";
 
   return (
     <div className="grid gap-8 lg:grid-cols-12">
@@ -461,7 +461,7 @@ export function ApplicationForm({
                 type="checkbox"
                 checked={privacyAcknowledged}
                 onChange={(e) => setPrivacyAcknowledged(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-white/25 bg-forest-night text-gold"
+                className="mt-0.5 h-5 w-5 shrink-0 rounded border-white/25 bg-forest-night text-gold"
               />
               <span>
                 I understand my contact details are collected solely to review
@@ -475,7 +475,7 @@ export function ApplicationForm({
                 type="checkbox"
                 checked={accuracyConfirmed}
                 onChange={(e) => setAccuracyConfirmed(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-white/25 bg-forest-night text-gold"
+                className="mt-0.5 h-5 w-5 shrink-0 rounded border-white/25 bg-forest-night text-gold"
               />
               <span>
                 I confirm the information provided is accurate and understand
@@ -488,7 +488,7 @@ export function ApplicationForm({
         <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
           <Link
             href="/contact"
-            className="text-xs text-ivory/70 underline hover:text-gold-champagne"
+            className="inline-flex min-h-11 items-center text-sm text-ivory/70 underline hover:text-gold-champagne"
           >
             Have a question first? Submit a general enquiry
           </Link>
@@ -497,7 +497,7 @@ export function ApplicationForm({
             type="submit"
             disabled={submitting || !dbConfigured || courses.length === 0}
             className={cn(
-              "inline-flex items-center gap-2 rounded-full bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest-night transition-all hover:bg-gold-champagne disabled:opacity-50"
+              "inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest-night transition-all hover:bg-gold-champagne disabled:opacity-50 sm:w-auto"
             )}
           >
             <GraduationCap className="h-4 w-4" />

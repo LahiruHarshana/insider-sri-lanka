@@ -101,7 +101,7 @@ export function AdminWorkspaceShell({
               type="button"
               onClick={() => setSidebarOpen(false)}
               aria-label="Close sidebar"
-              className="text-[#c6b4e3] hover:text-[#f7f3fa] lg:hidden"
+              className="flex h-11 w-11 items-center justify-center text-[#c6b4e3] hover:text-[#f7f3fa] lg:hidden"
             >
               <X className="h-5 w-5" />
             </button>
@@ -121,7 +121,7 @@ export function AdminWorkspaceShell({
                   onClick={() => setSidebarOpen(false)}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "font-geist flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-xs font-medium transition-colors",
+                    "font-geist flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-medium transition-colors",
                     isActive
                       ? "bg-[#46266e] text-[#d8b875] border border-[#d8b875]/35"
                       : "text-[#c6b4e3] hover:bg-[#211330] hover:text-[#f7f3fa]"
@@ -162,7 +162,7 @@ export function AdminWorkspaceShell({
         <div className="border-t border-[#c6b4e3]/15 p-4 space-y-2">
           <Link
             href="/"
-            className="flex items-center justify-between rounded-xl border border-[#c6b4e3]/20 px-3.5 py-2.5 text-xs text-[#c6b4e3] transition-colors hover:border-[#d8b875]/50 hover:text-[#d8b875]"
+            className="flex min-h-11 items-center justify-between rounded-xl border border-[#c6b4e3]/20 px-3.5 py-3 text-sm text-[#c6b4e3] transition-colors hover:border-[#d8b875]/50 hover:text-[#d8b875]"
           >
             <span>Public Website</span>
             <ExternalLink className="h-3.5 w-3.5" />
@@ -170,7 +170,7 @@ export function AdminWorkspaceShell({
           <button
             type="button"
             onClick={handleSignOut}
-            className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-medium text-red-200/90 transition-colors hover:bg-red-950/50"
+            className="flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3.5 py-3 text-sm font-medium text-red-200/90 transition-colors hover:bg-red-950/50"
           >
             <LogOut className="h-4 w-4" />
             <span>Sign Out</span>
@@ -180,18 +180,18 @@ export function AdminWorkspaceShell({
 
       {/* Main Content */}
       <div className="flex flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-[#46266e]/12 bg-white px-5 py-4 sm:px-8">
-          <div className="flex items-center gap-3">
+        <header className="flex items-center justify-between gap-3 border-b border-[#46266e]/12 bg-white px-4 py-3 sm:px-8 sm:py-4">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open sidebar"
-              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#46266e]/20 text-[#1d1230] lg:hidden"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#46266e]/20 text-[#1d1230] lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div>
-              <h1 className="font-geist text-2xl font-medium tracking-tight text-[#1d1230]">
+            <div className="min-w-0">
+              <h1 className="font-geist text-lg font-medium tracking-tight text-[#1d1230] sm:text-2xl">
                 {title}
               </h1>
               <p className="text-xs text-[#5a4875]">{subtitle}</p>

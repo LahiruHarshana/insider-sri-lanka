@@ -149,7 +149,6 @@ const enquirySchema = new Schema<IEnquiry>(
     internalNotes: { type: String, default: "", trim: true, maxlength: 4000 },
     idempotencyKey: {
       type: String,
-      default: null,
       trim: true,
       maxlength: 120,
     },
@@ -176,7 +175,13 @@ const enquirySchema = new Schema<IEnquiry>(
   }
 );
 
-enquirySchema.index({ idempotencyKey: 1 }, { unique: true, sparse: true });
+enquirySchema.index(
+  { idempotencyKey: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { idempotencyKey: { $type: "string" } },
+  }
+);
 enquirySchema.index({ status: 1, createdAt: -1 });
 enquirySchema.index({ inquiryType: 1 });
 enquirySchema.index({ nextFollowUpAt: 1 });

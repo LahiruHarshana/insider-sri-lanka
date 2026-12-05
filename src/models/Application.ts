@@ -103,7 +103,6 @@ const applicationSchema = new Schema<IApplication>(
     internalNotes: { type: String, default: "", trim: true, maxlength: 4000 },
     idempotencyKey: {
       type: String,
-      default: null,
       trim: true,
       maxlength: 120,
     },
@@ -139,7 +138,13 @@ const applicationSchema = new Schema<IApplication>(
   }
 );
 
-applicationSchema.index({ idempotencyKey: 1 }, { unique: true, sparse: true });
+applicationSchema.index(
+  { idempotencyKey: 1 },
+  {
+    unique: true,
+    partialFilterExpression: { idempotencyKey: { $type: "string" } },
+  }
+);
 applicationSchema.index({ status: 1, submittedAt: -1 });
 applicationSchema.index({ courseId: 1, batchId: 1, status: 1 });
 applicationSchema.index({ batchId: 1, status: 1 });

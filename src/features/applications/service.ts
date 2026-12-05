@@ -223,7 +223,7 @@ export async function submitPublicApplication(
     message: input.message,
     status: "NEW",
     internalNotes: "",
-    idempotencyKey: input.idempotencyKey ?? null,
+    ...(input.idempotencyKey ? { idempotencyKey: input.idempotencyKey } : {}),
     privacyAcknowledged: true,
     accuracyConfirmed: true,
     submittedAt: now,

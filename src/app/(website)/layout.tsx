@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { getHomePageContent, getSiteConfig } from "@/features/cms/repository";
 import { LuxuryAuroraBackground } from "@/components/motion/LuxuryAuroraBackground";
 import { SiteHeader } from "@/components/website/SiteHeader";
@@ -6,17 +6,13 @@ import { SiteFooter } from "@/components/website/SiteFooter";
 import { WhatsAppButton } from "@/components/website/WhatsAppButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildOrganizationJsonLd } from "@/lib/seo/site";
+import { siteConfig as staticSiteConfig } from "@/content/site";
 
-export default async function WebsiteLayout({
+export default function WebsiteLayout({
   children,
 }: {
   children: ReactNode;
 }) {
-  const [siteConfig, homeContent] = await Promise.all([
-    getSiteConfig(),
-    getHomePageContent(),
-  ]);
-
   return (
     <div
       className="relative min-h-screen w-full overflow-hidden"
@@ -37,16 +33,48 @@ export default async function WebsiteLayout({
       />
 
       <JsonLd data={buildOrganizationJsonLd()} />
-      <SiteHeader config={siteConfig} />
 
-      <main className="relative z-10">{children}</main>
-
-      <SiteFooter
-        config={siteConfig}
-        courses={homeContent.courses.programs}
-      />
-
-      <WhatsAppButton href={siteConfig.whatsappPrimaryHref} />
+      <Suspense fallback={<PublicChromeFallback />}>
+        <PublishedChrome>
+          <Suspense
+            fallback={
+              <div className="min-h-[50vh]" aria-busy="true" aria-live="polite" />
+            }
+          >
+            {children}
+          </Suspense>
+        </PublishedChrome>
+      </Suspense>
     </div>
+  );
+}
+
+async function PublishedChrome({ children }: { children: ReactNode }) {
+  const [siteConfig, homeContent] = await Promise.all([
+    getSiteConfig(),
+    getHomePageContent(),
+  ]);
+
+  return (
+    <>
+      <SiteHeader config={siteConfig} />
+      <main className="relative z-10">{children}</main>
+      <SiteFooter config={siteConfig} courses={homeContent.courses.programs} />
+      <WhatsAppButton href={siteConfig.whatsappPrimaryHref} />
+    </>
+  );
+}
+
+function PublicChromeFallback() {
+  return (
+    <>
+      <header className="relative z-20 flex items-center justify-between gap-3 px-4 pt-5 sm:px-8 lg:px-12">
+        <span className="font-geist text-base font-medium text-ivory">
+          {staticSiteConfig.brandName}
+        </span>
+        <span className="h-11 w-11 rounded-full border border-ivory/25" />
+      </header>
+      <div className="min-h-[50vh]" aria-busy="true" aria-live="polite" />
+    </>
   );
 }

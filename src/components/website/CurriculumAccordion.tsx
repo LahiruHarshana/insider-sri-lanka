@@ -37,15 +37,15 @@ export function CurriculumAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(index)}
-                className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:py-5"
+                className="flex min-h-14 w-full items-start justify-between gap-4 py-4 text-left transition-colors hover:text-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:py-5"
               >
-                <div className="flex items-baseline gap-3.5 sm:gap-4">
-                  <span className="font-geist text-lg text-gold sm:text-xl">
+                <div className="flex min-w-0 items-baseline gap-3.5 sm:gap-4">
+                  <span className="shrink-0 font-geist text-lg text-gold sm:text-xl">
                     {mod.number}
                   </span>
                   <span
                     className={cn(
-                      "text-sm font-medium transition-colors sm:text-base",
+                      "min-w-0 text-sm font-medium transition-colors sm:text-base",
                       isOpen ? "text-gold-champagne" : "text-ivory"
                     )}
                   >

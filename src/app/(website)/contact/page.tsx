@@ -95,10 +95,10 @@ export default async function ContactPage() {
                   <p className="mt-1.5 font-geist text-2xl text-ivory">
                     {phone.display}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-3">
+                  <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
                     <a
                       href={phone.telHref}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-medium text-ivory transition-colors hover:bg-white/10"
+                      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-medium text-ivory transition-colors hover:bg-white/10 sm:w-auto"
                     >
                       <Phone className="h-3.5 w-3.5 text-gold" />
                       <span>Call Desk</span>
@@ -107,7 +107,7 @@ export default async function ContactPage() {
                       href={phone.whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-xs font-medium text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne"
+                      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gold px-4 py-2 text-xs font-medium text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne sm:w-auto"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       <span>WhatsApp</span>
@@ -139,7 +139,7 @@ export default async function ContactPage() {
                 href={content.campusLocation.mapsSearchUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/45 bg-gold/10 px-4 py-2 text-xs font-medium text-gold-champagne transition-colors hover:bg-gold hover:text-forest-night"
+                className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-gold/45 bg-gold/10 px-4 py-2 text-xs font-medium text-gold-champagne transition-colors hover:bg-gold hover:text-forest-night sm:w-auto"
               >
                 <span>{content.campusLocation.mapsLabel}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -161,17 +161,17 @@ export default async function ContactPage() {
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ivory/75">
             {content.closingCta.intro}
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
             <Link
               href={content.closingCta.primaryCta.href}
-              className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3 text-sm font-medium text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne sm:w-auto"
             >
               <span>{content.closingCta.primaryCta.label}</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
               href={content.closingCta.secondaryCta.href}
-              className="inline-flex items-center gap-2 rounded-full border border-ivory/22 bg-white/5 px-6 py-3 text-sm font-medium text-ivory/90 transition-colors hover:bg-white/10"
+              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-ivory/22 bg-white/5 px-6 py-3 text-sm font-medium text-ivory/90 transition-colors hover:bg-white/10 sm:w-auto"
             >
               <span>{content.closingCta.secondaryCta.label}</span>
               <ArrowUpRight className="h-4 w-4 text-gold" />

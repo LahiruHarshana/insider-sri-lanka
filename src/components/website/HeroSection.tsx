@@ -62,12 +62,12 @@ export function HeroSection({ content }: HeroSectionProps) {
           initial={shouldReduceMotion ? false : { opacity: 0.9, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-8 flex flex-wrap items-center gap-3.5"
+          className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
         >
-          <MagneticButton strength={0.22}>
+          <MagneticButton strength={0.22} className="w-full sm:w-auto">
             <a
               href={content.primaryCta.href}
-              className="font-geist inline-flex items-center gap-2.5 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.45)] transition-all duration-150 hover:scale-[1.03] hover:bg-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="font-geist inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.45)] transition-all duration-150 hover:scale-[1.03] hover:bg-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
             >
               <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-forest-night/15">
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -76,12 +76,12 @@ export function HeroSection({ content }: HeroSectionProps) {
             </a>
           </MagneticButton>
 
-          <MagneticButton strength={0.2}>
+          <MagneticButton strength={0.2} className="w-full sm:w-auto">
             <a
               href={content.secondaryCta.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-geist inline-flex items-center gap-2 rounded-full border border-ivory/22 bg-white/5 px-5 py-2.5 text-sm font-medium text-ivory/90 transition-all duration-150 hover:bg-white/10 hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="font-geist inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-ivory/22 bg-white/5 px-5 py-2.5 text-sm font-medium text-ivory/90 transition-all duration-150 hover:bg-white/10 hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
             >
               <MessageCircle className="h-4 w-4 text-gold" />
               <span>{content.secondaryCta.label}</span>

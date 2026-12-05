@@ -67,23 +67,23 @@ export default async function CoursesPage() {
             {content.hero.intro}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
-            <MagneticButton strength={0.22}>
+          <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
+            <MagneticButton strength={0.22} className="w-full sm:w-auto">
               <a
                 href={content.hero.primaryCta.href}
-                className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.45)] transition-all duration-150 hover:scale-[1.03] hover:bg-gold-champagne"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.45)] transition-all duration-150 hover:scale-[1.03] hover:bg-gold-champagne sm:w-auto"
               >
                 <ArrowDown className="h-4 w-4" />
                 <span>{content.hero.primaryCta.label}</span>
               </a>
             </MagneticButton>
 
-            <MagneticButton strength={0.2}>
+            <MagneticButton strength={0.2} className="w-full sm:w-auto">
               <a
                 href={content.hero.secondaryCta.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-ivory/22 bg-white/5 px-5 py-2.5 text-sm font-medium text-ivory/90 transition-colors hover:bg-white/10"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-ivory/22 bg-white/5 px-5 py-2.5 text-sm font-medium text-ivory/90 transition-colors hover:bg-white/10 sm:w-auto"
               >
                 <span>{content.hero.secondaryCta.label}</span>
                 <ArrowUpRight className="h-4 w-4 text-gold" />
@@ -166,10 +166,10 @@ export default async function CoursesPage() {
                   </p>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-3">
+                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                   <a
                     href={`#${program.id}`}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-ivory px-4 py-2 text-xs font-medium text-forest-night transition-transform hover:scale-[1.03]"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-ivory px-4 py-2.5 text-xs font-medium text-forest-night transition-transform hover:scale-[1.03] sm:w-auto"
                   >
                     <span>View Curriculum</span>
                     <ArrowDown className="h-3.5 w-3.5" />
@@ -178,7 +178,7 @@ export default async function CoursesPage() {
                     href={program.ctaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-champagne hover:text-gold"
+                    className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-gold/40 px-4 py-2.5 text-xs font-medium text-gold-champagne hover:border-gold hover:text-gold sm:w-auto"
                   >
                     <span>Enquire</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -346,10 +346,10 @@ export default async function CoursesPage() {
                   <p className="text-xs leading-relaxed text-ivory/80">
                     {program.intakeNote}
                   </p>
-                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
                     <Link
                       href={`/apply?course=${encodeURIComponent(program.slug)}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-gold/15 px-5 py-2.5 text-xs font-medium text-gold-champagne transition-colors hover:bg-gold/25"
+                      className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-gold/45 bg-gold/15 px-5 py-2.5 text-xs font-medium text-gold-champagne transition-colors hover:bg-gold/25 sm:w-auto"
                     >
                       <span>Apply Online</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -358,7 +358,7 @@ export default async function CoursesPage() {
                       href={program.ctaHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-medium text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne"
+                      className="inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-medium text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne sm:w-auto"
                     >
                       <span>{program.ctaLabel}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -401,7 +401,7 @@ export default async function CoursesPage() {
                   href={program.ctaHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-gold-champagne hover:text-gold"
+                  className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full border border-gold/40 px-4 text-xs font-medium text-gold-champagne hover:border-gold hover:text-gold"
                 >
                   <span>Enquire via WhatsApp</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
