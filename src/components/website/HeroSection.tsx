@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Compass, MessageCircle } from "lucide-react";
@@ -31,10 +30,10 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
     mm.add(
       "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
       () => {
-        const image = pin.querySelector<HTMLElement>("[data-hero-image]");
         const copy = pin.querySelector<HTMLElement>("[data-hero-copy]");
         const line = pin.querySelector<HTMLElement>("[data-hero-line]");
         const cue = pin.querySelector<HTMLElement>("[data-hero-cue]");
+        const stage = pin.querySelector<HTMLElement>("[data-hero-stage]");
         const cards = pin.querySelectorAll<HTMLElement>("[data-hero-card]");
 
         const timeline = gsap.timeline({
@@ -42,33 +41,28 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
           scrollTrigger: {
             trigger: root,
             start: "top top",
-            end: "+=120%",
+            end: "+=110%",
             pin: pin,
-            scrub: 0.7,
+            scrub: 0.65,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
 
-        if (image) {
-          timeline.fromTo(
-            image,
-            { scale: 1.16, yPercent: 7 },
-            { scale: 1, yPercent: -5 },
-            0
-          );
-        }
         if (copy) {
-          timeline.fromTo(copy, { y: 28 }, { y: -18 }, 0);
+          timeline.fromTo(copy, { y: 24 }, { y: -12 }, 0);
+        }
+        if (stage) {
+          timeline.fromTo(stage, { y: 36 }, { y: 0 }, 0);
         }
         if (line) {
-          timeline.fromTo(line, { scaleX: 0.18 }, { scaleX: 1 }, 0);
+          timeline.fromTo(line, { scaleX: 0.16 }, { scaleX: 1 }, 0);
         }
         if (cards.length > 0) {
-          timeline.fromTo(cards, { y: 32 }, { y: 0, stagger: 0.05 }, 0.08);
+          timeline.fromTo(cards, { y: 28 }, { y: 0, stagger: 0.06 }, 0.04);
         }
         if (cue) {
-          timeline.to(cue, { autoAlpha: 0, y: -10, duration: 0.22 }, 0);
+          timeline.to(cue, { autoAlpha: 0, y: -8, duration: 0.2 }, 0);
         }
 
         return () => {
@@ -81,21 +75,20 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
     mm.add(
       "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
       () => {
-        const image = pin.querySelector<HTMLElement>("[data-hero-image]");
-        if (!image) return;
+        const stage = pin.querySelector<HTMLElement>("[data-hero-stage]");
+        if (!stage) return;
 
         const tween = gsap.fromTo(
-          image,
-          { yPercent: 4, scale: 1.08 },
+          stage,
+          { y: 18 },
           {
-            yPercent: -8,
-            scale: 1,
+            y: 0,
             ease: "none",
             scrollTrigger: {
               trigger: root,
               start: "top bottom",
               end: "bottom top",
-              scrub: 0.55,
+              scrub: 0.5,
             },
           }
         );
@@ -119,16 +112,21 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
     >
       <div
         ref={pinRef}
-        className="flex flex-col justify-between gap-6 px-5 pt-6 pb-8 sm:px-8 lg:h-[calc(100svh-6.75rem)] lg:px-12 lg:pt-4 lg:pb-5"
+        className="flex flex-col justify-center gap-8 px-5 pt-8 pb-8 sm:px-8 lg:h-[calc(100svh-6.75rem)] lg:justify-between lg:px-12 lg:pt-8 lg:pb-5"
       >
-        <div className="grid items-center gap-8 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:gap-12">
+        <div className="grid items-center gap-10 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-ivory/92">
-              <Compass className="h-3.5 w-3.5 text-gold" />
-              <span>{content.eyebrow}</span>
-            </p>
+            <div className="mb-6 flex flex-wrap items-center gap-3">
+              <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-ivory/92">
+                <Compass className="h-3.5 w-3.5 text-gold" />
+                <span>{content.eyebrow}</span>
+              </p>
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
+                {content.locationTag}
+              </p>
+            </div>
 
-            <h1 className="max-w-3xl font-geist text-[2.15rem] font-medium leading-[1.08] tracking-tighter text-ivory sm:text-5xl lg:text-[3.15rem]">
+            <h1 className="max-w-3xl font-geist text-[2.35rem] font-medium leading-[1.04] tracking-tighter text-ivory sm:text-5xl lg:text-[3.55rem]">
               <RevealWords
                 text={content.headline}
                 highlight="Hospitality & Tourism Leaders"
@@ -139,11 +137,11 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
             </h1>
 
             <div data-hero-copy>
-              <p className="mt-5 max-w-xl text-sm leading-relaxed text-ivory/75 sm:text-[15px]">
+              <p className="mt-6 max-w-xl text-sm leading-relaxed text-ivory/75 sm:text-[15px]">
                 {content.supportingCopy}
               </p>
 
-              <div className="mt-7 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <MagneticButton strength={0.22} className="w-full sm:w-auto">
                   <a
                     href={content.primaryCta.href}
@@ -171,47 +169,45 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
             </div>
           </div>
 
-          <figure className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-gold/35 shadow-[0_28px_60px_-24px_rgba(0,0,0,0.55)] sm:aspect-[16/11] lg:col-span-5 lg:aspect-auto lg:h-full lg:max-h-[40vh]">
-            <div data-hero-image className="absolute inset-0 origin-center">
-              <Image
-                src={content.backgroundMedia.src}
-                alt={content.backgroundMedia.alt}
-                fill
-                priority
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover"
-              />
-            </div>
+          {featured.length > 0 ? (
             <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#140d24]/80 via-[#140d24]/10 to-transparent"
-            />
-            <figcaption className="absolute right-4 bottom-4 left-4 text-[11px] font-medium uppercase tracking-[0.18em] text-gold-champagne">
-              {content.locationTag}
-            </figcaption>
-          </figure>
+              data-hero-stage
+              className="relative lg:col-span-5 lg:pl-8"
+            >
+              <div
+                data-hero-rule
+                aria-hidden="true"
+                className="absolute top-0 bottom-0 left-0 hidden w-px origin-top bg-gold/80 lg:block"
+              />
+              <ol className="grid gap-3">
+                {featured.map((program) => (
+                  <li key={program.id}>
+                    <a
+                      href="#courses"
+                      data-hero-card
+                      className="group grid grid-cols-[auto_1fr] items-start gap-4 rounded-2xl border border-ivory/10 bg-white/[0.03] px-4 py-4 transition-colors hover:border-gold/40 hover:bg-white/[0.06]"
+                    >
+                      <span className="font-geist text-3xl leading-none tracking-tighter text-gold-champagne tabular-nums">
+                        {program.number}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-ivory/55">
+                          {program.duration}
+                        </span>
+                        <span className="mt-1 block font-geist text-lg leading-snug text-ivory">
+                          {program.title}
+                        </span>
+                        <span className="mt-2 block text-xs text-gold-champagne">
+                          {program.feeLabel}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
         </div>
-
-        {featured.length > 0 ? (
-          <div className="grid gap-3 sm:grid-cols-3">
-            {featured.map((program) => (
-              <a
-                key={program.id}
-                href="#courses"
-                data-hero-card
-                className="glass-panel flex min-h-16 flex-col justify-center rounded-2xl px-4 py-3 transition-colors hover:bg-white/[0.08]"
-              >
-                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-gold-champagne">
-                  {program.number} · {program.duration}
-                </p>
-                <p className="mt-1 font-geist text-base leading-snug text-ivory">
-                  {program.title}
-                </p>
-                <p className="mt-1 text-xs text-ivory/70">{program.feeLabel}</p>
-              </a>
-            ))}
-          </div>
-        ) : null}
 
         <div className="hidden items-center gap-4 lg:flex">
           <div
