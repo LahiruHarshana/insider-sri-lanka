@@ -1,4 +1,6 @@
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getHomePageContent } from "@/features/cms/repository";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, buildPageJsonLd } from "@/lib/seo/site";
 import { HeroSection } from "@/components/website/HeroSection";
 import { InstituteIntroSection } from "@/components/website/InstituteIntroSection";
 import { CourseShowcase } from "@/components/website/CourseShowcase";
@@ -11,6 +13,13 @@ export default async function HomePage() {
 
   return (
     <>
+      <JsonLd
+        data={buildPageJsonLd({
+          path: "/",
+          title: DEFAULT_TITLE,
+          description: DEFAULT_DESCRIPTION,
+        })}
+      />
       <HeroSection content={homeContent.hero} />
       <InstituteIntroSection content={homeContent.introduction} />
       <CourseShowcase content={homeContent.courses} />

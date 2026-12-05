@@ -1,22 +1,33 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { MapPin, Phone, MessageCircle, ArrowUpRight } from "lucide-react";
 import { getContactPageContent } from "@/features/cms/repository";
 import { RevealWords } from "@/components/motion/RevealWords";
 import { EnquiryForm } from "@/components/website/EnquiryForm";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageJsonLd, publicPageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title:
-    "Enroll & Contact | Insider Sri Lanka Hotel Management Institute",
-  description:
-    "Enquire about Eco-Tourism, OTA Management, and Hospitality English courses or contact the Bandarawela Enrolment Desk at +94 71 236 6797.",
-};
+const contactDescription =
+  "Enquire about Eco-Tourism, OTA Management, and Hospitality English courses or contact the Bandarawela Enrolment Desk at +94 71 236 6797.";
+
+export const metadata = publicPageMetadata({
+  title: "Enroll & Contact",
+  description: contactDescription,
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   const content = await getContactPageContent();
 
   return (
     <>
+      <JsonLd
+        data={buildPageJsonLd({
+          path: "/contact",
+          title: "Enroll & Contact",
+          description: contactDescription,
+          pageType: "ContactPage",
+        })}
+      />
       {/* SECTION 01 — CONTACT HERO */}
       <section className="relative z-10 px-5 pt-12 pb-12 sm:px-8 lg:px-12 lg:pt-16">
         <div className="max-w-3xl">

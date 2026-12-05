@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -17,13 +16,17 @@ import { RevealWords } from "@/components/motion/RevealWords";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { CurriculumAccordion } from "@/components/website/CurriculumAccordion";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildCoursesJsonLd, buildPageJsonLd, publicPageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title:
-    "Courses & Programs | Insider Sri Lanka Hotel Management Institute",
-  description:
-    "Explore Professional Foundation in Eco-Tourism, OTA Management for Hoteliers, and Hospitality English Pathway at Insider Sri Lanka Hotel Management Institute.",
-};
+const coursesDescription =
+  "Explore Professional Foundation in Eco-Tourism, OTA Management for Hoteliers, and Hospitality English Pathway at Insider Sri Lanka Hotel Management Institute.";
+
+export const metadata = publicPageMetadata({
+  title: "Courses & Programs",
+  description: coursesDescription,
+  path: "/courses",
+});
 
 export default async function CoursesPage() {
   const [content, publicBatches] = await Promise.all([
@@ -33,6 +36,15 @@ export default async function CoursesPage() {
 
   return (
     <>
+      <JsonLd
+        data={buildPageJsonLd({
+          path: "/courses",
+          title: "Courses & Programs",
+          description: coursesDescription,
+          pageType: "CollectionPage",
+        })}
+      />
+      <JsonLd data={buildCoursesJsonLd()} />
       {/* SECTION 01 — CINEMATIC COURSES HERO */}
       <section className="relative z-10 grid items-center gap-10 px-5 pt-12 pb-16 sm:px-8 lg:min-h-[72vh] lg:grid-cols-12 lg:px-12 lg:pt-16 lg:pb-16">
         <div className="min-w-0 lg:col-span-7 max-w-2xl">

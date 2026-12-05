@@ -4,6 +4,8 @@ import { LuxuryAuroraBackground } from "@/components/motion/LuxuryAuroraBackgrou
 import { SiteHeader } from "@/components/website/SiteHeader";
 import { SiteFooter } from "@/components/website/SiteFooter";
 import { WhatsAppButton } from "@/components/website/WhatsAppButton";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildOrganizationJsonLd } from "@/lib/seo/site";
 
 export default async function WebsiteLayout({
   children,
@@ -34,6 +36,7 @@ export default async function WebsiteLayout({
         }}
       />
 
+      <JsonLd data={buildOrganizationJsonLd()} />
       <SiteHeader config={siteConfig} />
 
       <main className="relative z-10">{children}</main>

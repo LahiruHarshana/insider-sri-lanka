@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -18,19 +17,31 @@ import { TiltCard } from "@/components/motion/TiltCard";
 import { FacultySpotlight } from "@/components/website/FacultySpotlight";
 import { TrainingGallery } from "@/components/website/TrainingGallery";
 import { cn } from "@/lib/cn";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageJsonLd, publicPageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title:
-    "About & Ecosystem | Insider Sri Lanka Hotel Management Institute",
-  description:
-    "Learn about Insider Sri Lanka Hotel Management Institute, the Center for Tourism, Hospitality & Environmental Studies, our three-stage ecosystem, and our academic faculty.",
-};
+const aboutDescription =
+  "Learn about Insider Sri Lanka Hotel Management Institute, the Center for Tourism, Hospitality & Environmental Studies, our three-stage ecosystem, and our academic faculty.";
+
+export const metadata = publicPageMetadata({
+  title: "About & Ecosystem",
+  description: aboutDescription,
+  path: "/about",
+});
 
 export default async function AboutPage() {
   const content = await getAboutPageContent();
 
   return (
     <>
+      <JsonLd
+        data={buildPageJsonLd({
+          path: "/about",
+          title: "About & Ecosystem",
+          description: aboutDescription,
+          pageType: "AboutPage",
+        })}
+      />
       {/* SECTION 01 — ABOUT HERO */}
       <section className="relative z-10 grid items-center gap-10 px-5 pt-12 pb-16 sm:px-8 lg:min-h-[68vh] lg:grid-cols-12 lg:px-12 lg:pt-16">
         <div className="lg:col-span-7 max-w-2xl">

@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import { Geist, Inter } from "next/font/google";
 import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  SITE_NAME,
+  getSiteOrigin,
+} from "@/lib/seo/site";
 import "./globals.css";
 
 const geist = Geist({
@@ -19,21 +25,26 @@ const inter = Inter({
 });
 
 function resolveMetadataBase(): URL | undefined {
-  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-  if (!raw) return undefined;
-  try {
-    return new URL(raw);
-  } catch {
-    return undefined;
-  }
+  const origin = getSiteOrigin();
+  return origin ? new URL(origin) : undefined;
 }
 
 export const metadata: Metadata = {
   metadataBase: resolveMetadataBase(),
-  title:
-    "Insider Sri Lanka Hotel Management Institute | Hospitality & Tourism Education",
-  description:
-    "Building Sri Lanka's next generation of hospitality and tourism leaders from Bandarawela. Offering specialised programmes in Eco-Tourism, OTA Management, and Hospitality English.",
+  title: {
+    default: DEFAULT_TITLE,
+    template: "%s | Insider Sri Lanka",
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [
+    getSiteOrigin()
+      ? { name: SITE_NAME, url: getSiteOrigin() }
+      : { name: SITE_NAME },
+  ],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "education",
   keywords: [
     "Insider Sri Lanka",
     "Insider Sri Lanka Hotel Management Institute",
@@ -42,19 +53,41 @@ export const metadata: Metadata = {
     "OTA management for hoteliers",
     "Hospitality English Sri Lanka",
   ],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Insider Sri Lanka Hotel Management Institute",
-    description:
-      "Building Sri Lanka's next generation of hospitality and tourism leaders.",
     type: "website",
     locale: "en_LK",
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  icons: {
+    icon: "/images1/logo%20crop%20isl.png",
+    apple: "/images1/logo%20crop%20isl.png",
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="en"
+      lang="en-LK"
       className={`${geist.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-ivory text-ink">

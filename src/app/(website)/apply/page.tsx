@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import type { Metadata } from "next";
 import { GraduationCap } from "lucide-react";
 import { connectToDatabase, isDatabaseConfigured } from "@/lib/db/connection";
 import { CourseModel } from "@/models/Course";
@@ -12,13 +11,17 @@ import {
   type PublicApplyBatch,
   type PublicApplyCourse,
 } from "@/components/website/ApplicationForm";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildPageJsonLd, publicPageMetadata } from "@/lib/seo/site";
 
-export const metadata: Metadata = {
-  title:
-    "Apply Online | Insider Sri Lanka Hotel Management Institute",
-  description:
-    "Submit a formal student application for Eco-Tourism, OTA Management for Hoteliers, or Hospitality English Pathway at Insider Sri Lanka.",
-};
+const applyDescription =
+  "Submit a formal student application for Eco-Tourism, OTA Management for Hoteliers, or Hospitality English Pathway at Insider Sri Lanka.";
+
+export const metadata = publicPageMetadata({
+  title: "Apply Online",
+  description: applyDescription,
+  path: "/apply",
+});
 
 async function ApplyFormLoader({
   searchParams,
@@ -148,6 +151,13 @@ export default function ApplyPage({
 }) {
   return (
     <>
+      <JsonLd
+        data={buildPageJsonLd({
+          path: "/apply",
+          title: "Apply Online",
+          description: applyDescription,
+        })}
+      />
       <section className="relative z-10 px-5 pt-12 pb-10 sm:px-8 lg:px-12 lg:pt-16">
         <div className="max-w-3xl">
           <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-ivory/92">
