@@ -24,7 +24,7 @@ export function CourseShowcase({ content }: CourseShowcaseProps) {
           <span>{content.eyebrow}</span>
         </span>
 
-        <h2 className="font-serif text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-5xl">
+        <h2 className="font-geist text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-5xl">
           <RevealWords
             text={content.headline}
             highlight="hospitality careers."
@@ -76,7 +76,7 @@ export function CourseShowcase({ content }: CourseShowcaseProps) {
                 <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
                   {program.category}
                 </p>
-                <h3 className="mt-1.5 font-serif text-2xl leading-snug text-ivory">
+                <h3 className="mt-1.5 font-geist text-2xl leading-snug text-ivory">
                   {program.title}
                 </h3>
 

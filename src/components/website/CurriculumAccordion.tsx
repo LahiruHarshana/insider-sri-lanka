@@ -40,7 +40,7 @@ export function CurriculumAccordion({
                 className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:py-5"
               >
                 <div className="flex items-baseline gap-3.5 sm:gap-4">
-                  <span className="font-serif text-lg text-gold sm:text-xl">
+                  <span className="font-geist text-lg text-gold sm:text-xl">
                     {mod.number}
                   </span>
                   <span
@@ -73,9 +73,23 @@ export function CurriculumAccordion({
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-5 pl-8 text-xs leading-relaxed text-ivory/72 sm:pl-9 sm:text-sm">
-                    {mod.summary}
-                  </p>
+                  <div className="pb-5 pl-8 sm:pl-9">
+                    <p className="text-xs leading-relaxed text-ivory/72 sm:text-sm">
+                      {mod.summary}
+                    </p>
+                    {mod.topics && mod.topics.length > 0 && (
+                      <ul className="mt-2.5 flex flex-wrap gap-2">
+                        {mod.topics.map((topic, tIdx) => (
+                          <li
+                            key={`${mod.number}-topic-${tIdx}`}
+                            className="rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-0.5 text-[11px] text-ivory/75"
+                          >
+                            {topic}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>

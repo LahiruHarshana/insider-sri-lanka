@@ -3,7 +3,14 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowUpRight, MessageCircle, RotateCcw, Info } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  MessageCircle,
+  RotateCcw,
+  Info,
+  AlertTriangle,
+} from "lucide-react";
 import {
   enquirySchema,
   INQUIRY_TYPES,
@@ -16,11 +23,24 @@ interface EnquiryFormProps {
   whatsappNotice: string;
 }
 
+function createIdempotencyKey(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return `enq-${crypto.randomUUID()}`;
+  }
+  return `enq-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export function EnquiryForm({ whatsappNotice }: EnquiryFormProps) {
-  const [preparedEnquiry, setPreparedEnquiry] = useState<{
-    data: EnquiryInput;
+  const [idempotencyKey, setIdempotencyKey] = useState<string>("");
+  const [savedEnquiry, setSavedEnquiry] = useState<{
+    enquiryReference: string;
+    inquiryLabel: string;
     whatsappUrl: string;
     previewText: string;
+  } | null>(null);
+  const [submitError, setSubmitError] = useState<{
+    message: string;
+    fallbackWhatsappUrl: string;
   } | null>(null);
 
   const {
@@ -38,64 +58,121 @@ export function EnquiryForm({ whatsappNotice }: EnquiryFormProps) {
     },
   });
 
-  function onSubmit(data: EnquiryInput) {
-    const lines = [
-      `Hello Insider Sri Lanka Hotel Management Institute,`,
-      ``,
+  async function onSubmit(data: EnquiryInput) {
+    setSubmitError(null);
+
+    const fallbackLines = [
+      "Hello Insider Sri Lanka Hotel Management Institute,",
+      "",
       `Enquiry Type: ${data.inquiryType}`,
       `Full Name: ${data.fullName}`,
       `WhatsApp Number: ${data.whatsappNumber}`,
       `City / District: ${data.cityDistrict}`,
     ];
     if (data.message && data.message.trim().length > 0) {
-      lines.push(`Message: ${data.message.trim()}`);
+      fallbackLines.push(`Message: ${data.message.trim()}`);
+    }
+    const fallbackWhatsappUrl = buildWhatsAppUrl(fallbackLines.join("\n"));
+
+    const activeKey = idempotencyKey || createIdempotencyKey();
+    if (!idempotencyKey) {
+      setIdempotencyKey(activeKey);
     }
 
-    const previewText = lines.join("\n");
-    const whatsappUrl = buildWhatsAppUrl(previewText);
-    setPreparedEnquiry({ data, whatsappUrl, previewText });
+    try {
+      const res = await fetch("/api/public/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...data,
+          idempotencyKey: activeKey,
+        }),
+      });
+
+      const json = (await res.json()) as {
+        enquiryReference?: string;
+        inquiryLabel?: string;
+        whatsapp?: { url: string; previewText: string };
+        error?: { message?: string };
+      };
+
+      if (!res.ok || !json.enquiryReference) {
+        setSubmitError({
+          message:
+            json.error?.message ??
+            "Your enquiry could not be saved right now. Please try again or contact our Enrolment Desk directly on WhatsApp.",
+          fallbackWhatsappUrl,
+        });
+        return;
+      }
+
+      setSavedEnquiry({
+        enquiryReference: json.enquiryReference,
+        inquiryLabel: json.inquiryLabel ?? data.inquiryType,
+        whatsappUrl: json.whatsapp?.url ?? fallbackWhatsappUrl,
+        previewText: json.whatsapp?.previewText ?? fallbackLines.join("\n"),
+      });
+    } catch {
+      setSubmitError({
+        message:
+          "Network error: your enquiry was NOT saved. Please retry or contact our Enrolment Desk directly via WhatsApp.",
+        fallbackWhatsappUrl,
+      });
+    }
   }
 
-  if (preparedEnquiry) {
+  function handleReset() {
+    setSavedEnquiry(null);
+    setSubmitError(null);
+    setIdempotencyKey("");
+  }
+
+  if (savedEnquiry) {
     return (
       <div className="glass-panel-gold rounded-2xl p-6 sm:p-8">
         <div className="flex items-start gap-3">
-          <MessageCircle className="mt-1 h-5 w-5 shrink-0 text-gold" />
+          <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-emerald-300" />
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
-              Ready to Send via WhatsApp
+              Enquiry Saved · {savedEnquiry.enquiryReference}
             </p>
-            <h3 className="mt-1 font-serif text-2xl text-ivory">
-              Your enquiry message is prepared
+            <h3 className="mt-1 font-geist text-2xl text-ivory">
+              Thank you — your enquiry is recorded
             </h3>
-            <p className="mt-2 text-xs leading-relaxed text-ivory/75">
-              {whatsappNotice}
+            <p className="mt-2 text-xs leading-relaxed text-ivory/78">
+              Reference{" "}
+              <span className="font-mono font-semibold text-gold-champagne">
+                {savedEnquiry.enquiryReference}
+              </span>{" "}
+              has been logged with our Enrolment Desk ({savedEnquiry.inquiryLabel}).
+              If you would also like to chat immediately, you may optionally open
+              WhatsApp below.
             </p>
           </div>
         </div>
 
         <pre className="mt-5 whitespace-pre-wrap rounded-xl border border-white/12 bg-forest-night/70 p-4 font-sans text-xs leading-relaxed text-ivory/85">
-          {preparedEnquiry.previewText}
+          {savedEnquiry.previewText}
         </pre>
 
         <div className="mt-6 flex flex-wrap items-center gap-3.5">
           <a
-            href={preparedEnquiry.whatsappUrl}
+            href={savedEnquiry.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 text-xs font-medium uppercase tracking-[0.14em] text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
-            <span>Continue to WhatsApp</span>
+            <span>Optional: Open WhatsApp</span>
             <ArrowUpRight className="h-4 w-4" />
           </a>
 
           <button
             type="button"
-            onClick={() => setPreparedEnquiry(null)}
+            onClick={handleReset}
             className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 py-3 text-xs font-medium text-ivory/85 transition-colors hover:bg-white/10"
           >
             <RotateCcw className="h-3.5 w-3.5" />
-            <span>Edit Details</span>
+            <span>Submit Another Enquiry</span>
           </button>
         </div>
       </div>
@@ -111,6 +188,30 @@ export function EnquiryForm({ whatsappNotice }: EnquiryFormProps) {
       noValidate
       className="glass-panel rounded-2xl p-6 sm:p-8 space-y-5"
     >
+      {submitError ? (
+        <div
+          role="alert"
+          className="rounded-xl border border-rose-400/35 bg-rose-500/10 p-4 text-xs leading-relaxed text-rose-100"
+        >
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-300" />
+            <div className="space-y-2.5">
+              <p className="font-medium text-white">Enquiry Not Saved</p>
+              <p>{submitError.message}</p>
+              <a
+                href={submitError.fallbackWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-gold/15 px-3.5 py-1.5 text-[11px] font-medium text-gold-champagne hover:bg-gold/25"
+              >
+                <span>Open WhatsApp as Alternative</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       <div className="grid gap-5 sm:grid-cols-2">
         {/* Full Name */}
         <div>
@@ -271,7 +372,10 @@ export function EnquiryForm({ whatsappNotice }: EnquiryFormProps) {
 
       <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-white/[0.03] p-3.5 text-xs text-ivory/65">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-        <p>{whatsappNotice}</p>
+        <p>
+          Your enquiry is submitted directly to our Admissions Desk. WhatsApp
+          continuation is optional after submission. ({whatsappNotice})
+        </p>
       </div>
 
       <button
@@ -280,7 +384,7 @@ export function EnquiryForm({ whatsappNotice }: EnquiryFormProps) {
         className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gold px-6 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.4)] transition-all hover:bg-gold-champagne disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:w-auto"
       >
         <MessageCircle className="h-4 w-4" />
-        <span>Prepare WhatsApp Enquiry</span>
+        <span>{isSubmitting ? "Submitting..." : "Submit Enquiry"}</span>
       </button>
     </form>
   );

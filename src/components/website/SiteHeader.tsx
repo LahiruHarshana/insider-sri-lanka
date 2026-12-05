@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   Home,
@@ -34,31 +35,24 @@ export function SiteHeader({ config }: SiteHeaderProps) {
   return (
     <>
       <header className="relative z-20 flex items-center justify-between gap-4 px-5 pt-6 sm:px-8 lg:px-12 lg:pt-7">
-        {/* Brand Emblem & Institute Name */}
+        {/* Brand Logo & Institute Name */}
         <Link
           href="/"
           aria-label={config.instituteName}
-          className="group flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          className="group flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
         >
-          <svg
-            width="30"
-            height="30"
-            viewBox="0 0 30 30"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-            className="shrink-0 transition-transform duration-300 group-hover:rotate-90"
-          >
-            <path
-              d="M25 10.5C23.3 7.2 19.9 5 16 5C10.5 5 6 9.5 6 15C6 20.5 10.5 25 16 25C19.9 25 23.3 22.8 25 19.5"
-              stroke="#C8A24B"
-              strokeWidth="2.8"
-              strokeLinecap="round"
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/40 bg-ivory p-1 shadow-xs transition-transform duration-300 group-hover:scale-105">
+            <Image
+              src="/images1/logo crop isl.png"
+              alt={config.instituteName}
+              width={40}
+              height={40}
+              className="h-full w-full object-contain"
+              priority
             />
-            <circle cx="16" cy="15" r="3.2" fill="#C8A24B" />
-          </svg>
+          </span>
           <div className="flex flex-col">
-            <span className="font-serif text-base sm:text-lg font-medium tracking-tight text-ivory leading-none">
+            <span className="font-geist text-base sm:text-lg font-medium tracking-tight text-ivory leading-none">
               {config.brandName}
             </span>
             <span className="mt-0.5 text-[9px] uppercase tracking-[0.2em] text-gold-champagne/85">
@@ -67,10 +61,10 @@ export function SiteHeader({ config }: SiteHeaderProps) {
           </div>
         </Link>
 
-        {/* Compact Pill Navigation (Desktop) */}
+        {/* Compact Pill Navigation (Desktop lg+) */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-2"
+          className="hidden lg:flex items-center gap-2"
         >
           {config.navigation.map((item) => {
             const isActive =
@@ -86,7 +80,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
                   href={item.href}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
+                    "font-geist flex items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold",
                     isActive
                       ? "bg-ivory text-forest-night hover:scale-[1.03]"
                       : "border border-ivory/20 text-ivory/82 hover:bg-white/5 hover:text-ivory"
@@ -102,10 +96,10 @@ export function SiteHeader({ config }: SiteHeaderProps) {
 
         {/* Enrolment CTA & Mobile Trigger */}
         <div className="flex items-center gap-2.5">
-          <MagneticButton className="hidden sm:inline-block" strength={0.22}>
+          <MagneticButton className="hidden lg:inline-block" strength={0.22}>
             <Link
               href={config.headerCta.href}
-              className="flex items-center gap-1.5 rounded-full bg-gold px-4 py-2 text-xs font-medium text-forest-night transition-all duration-150 hover:scale-[1.03] hover:bg-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="font-geist flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-4 py-2 text-xs font-medium text-forest-night transition-all duration-150 hover:scale-[1.03] hover:bg-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <ArrowUpRight className="h-3.5 w-3.5" />
               <span>{config.headerCta.label}</span>
@@ -117,7 +111,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
             onClick={() => setMobileOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={mobileOpen}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 bg-white/5 text-ivory transition-colors hover:border-gold md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-ivory/25 bg-white/5 text-ivory transition-colors hover:border-gold lg:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             <Menu className="h-4 w-4" />
           </button>

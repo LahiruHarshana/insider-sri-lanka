@@ -25,7 +25,7 @@ export default async function ContactPage() {
             <span>{content.hero.eyebrow}</span>
           </span>
 
-          <h1 className="font-serif text-[2.3rem] font-normal leading-[1.08] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-[3.5rem]">
+          <h1 className="font-geist text-[2.15rem] font-medium leading-[1.12] tracking-tighter text-ivory sm:text-5xl lg:text-[3.25rem]">
             <RevealWords
               text={content.hero.headline}
               highlight={content.hero.highlightWord}
@@ -50,7 +50,7 @@ export default async function ContactPage() {
               <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
                 {content.formSection.eyebrow}
               </p>
-              <h2 className="mt-2 font-serif text-3xl text-ivory sm:text-4xl">
+              <h2 className="mt-2 font-geist text-3xl text-ivory sm:text-4xl">
                 {content.formSection.headline}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-ivory/72">
@@ -67,7 +67,7 @@ export default async function ContactPage() {
               <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
                 02 — Direct Contact
               </p>
-              <h2 className="mt-2 font-serif text-3xl text-ivory">
+              <h2 className="mt-2 font-geist text-3xl text-ivory">
                 Direct Contact Desks
               </h2>
             </div>
@@ -81,7 +81,7 @@ export default async function ContactPage() {
                   <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
                     {phone.label}
                   </p>
-                  <p className="mt-1.5 font-serif text-2xl text-ivory">
+                  <p className="mt-1.5 font-geist text-2xl text-ivory">
                     {phone.display}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-3">
@@ -111,7 +111,7 @@ export default async function ContactPage() {
               <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
                 {content.campusLocation.eyebrow}
               </p>
-              <h3 className="mt-1.5 font-serif text-2xl text-ivory">
+              <h3 className="mt-1.5 font-geist text-2xl text-ivory">
                 {content.campusLocation.headline}
               </h3>
               <p className="mt-3 flex items-start gap-2.5 text-sm text-ivory/85">
@@ -144,7 +144,7 @@ export default async function ContactPage() {
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
             {content.closingCta.eyebrow}
           </p>
-          <h2 className="mx-auto mt-3 max-w-2xl font-serif text-3xl text-ivory sm:text-4xl">
+          <h2 className="mx-auto mt-3 max-w-2xl font-geist text-3xl text-ivory sm:text-4xl">
             {content.closingCta.headline}
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ivory/75">

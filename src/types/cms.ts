@@ -43,6 +43,7 @@ export interface CurriculumModule {
   number: string;
   title: string;
   summary: string;
+  topics?: string[];
 }
 
 export interface CourseLevel {

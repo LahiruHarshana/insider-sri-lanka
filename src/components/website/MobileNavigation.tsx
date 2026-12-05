@@ -50,16 +50,16 @@ export function MobileNavigation({
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#0b1e14] px-6 py-6 text-ivory md:hidden"
+          initial={{ opacity: 1, x: "100%" }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 1, x: "100%" }}
+          transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#140d24] px-6 py-6 text-ivory lg:hidden"
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between border-b border-ivory/10 pb-5">
             <div>
-              <p className="font-serif text-lg tracking-wide text-ivory">
+              <p className="font-geist text-lg tracking-wide text-ivory">
                 {config.brandName}
               </p>
               <p className="text-[10px] uppercase tracking-[0.2em] text-gold-champagne">
@@ -98,7 +98,7 @@ export function MobileNavigation({
                       onClick={onClose}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "group flex items-baseline justify-between border-b border-ivory/10 py-4 font-serif text-2xl transition-colors hover:text-gold-champagne",
+                        "group flex items-baseline justify-between border-b border-ivory/10 py-4 font-geist text-2xl transition-colors hover:text-gold-champagne",
                         isActive ? "text-gold-champagne" : "text-ivory"
                       )}
                     >

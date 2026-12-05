@@ -21,7 +21,7 @@ export function FacultySpotlight({ content }: FacultySpotlightProps) {
           <span>{content.eyebrow}</span>
         </span>
 
-        <h2 className="font-serif text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-5xl">
+        <h2 className="font-geist text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-5xl">
           <RevealWords
             text={content.headline}
             highlight="academic voices."
@@ -50,13 +50,13 @@ export function FacultySpotlight({ content }: FacultySpotlightProps) {
                     className="object-cover"
                   />
                 ) : (
-                  <span className="font-serif text-2xl tracking-wider text-gold-champagne">
+                  <span className="font-geist text-2xl tracking-wider text-gold-champagne">
                     {member.monogram}
                   </span>
                 )}
               </div>
 
-              <h3 className="mt-4 font-serif text-xl leading-snug text-ivory sm:text-2xl">
+              <h3 className="mt-4 font-geist text-xl leading-snug text-ivory sm:text-2xl">
                 {member.name}
               </h3>
               <p className="mt-1 text-xs font-medium text-gold-champagne">

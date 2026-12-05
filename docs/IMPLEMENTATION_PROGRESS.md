@@ -1,6 +1,22 @@
-# Implementation Progress — Milestone 01
+# Implementation Progress — Phases 01 through 07.1
 
 ## Completed Work
+
+- **Phase 07.1 Live Integration & Staging Verification**:
+  - Added `npm run env:check`, `npm run db:check`, `npm run db:reconcile-seats`, and `npm run db:capacity`. Checkers report CONFIGURED, MISSING, INVALID FORMAT, or UNVERIFIED and never print secrets.
+  - Seed and Super Admin bootstrap now refuse a write unless the database name matches the requested environment. Production writes also require `--confirm-production`.
+  - HSTS `preload` is no longer sent unless `HSTS_PRELOAD=true`. Development responses omit HSTS. Signed Cloudinary uploads are limited to the `insider-sri-lanka` folder tree.
+  - Live MongoDB, Auth.js session, Cloudinary upload, CMS publish, admissions, and capacity-concurrency tests are **BLOCKED**: no `.env.local` and no hosting secrets are configured in this workspace. Staging deployment was **NOT TESTED**. See `docs/PHASE_07_1_LIVE_INTEGRATION_REPORT.md`.
+- **Phase 07 Production Readiness, Concurrency & Security Hardening**:
+  - Fixed release-blocking batch capacity concurrency by adding `reservedSeats` to `CourseBatchModel` and atomic conditional `findOneAndUpdate` seat reservation + fail-closed transaction enforcement (`503`) in `src/features/applications/service.ts`.
+  - Added strict HTTP security headers & CSP (`src/lib/security/headers.ts`, `next.config.ts`), `res.cloudinary.com` image remotePatterns, `X-Robots-Tag: noindex` on `/admin/*` & `/api/*` & preview deployments, `src/app/robots.ts`, `src/app/sitemap.ts`, and `metadataBase` support in `src/app/layout.tsx`.
+  - Added `src/__tests__/production-readiness.test.ts` (31/31 total tests passing) and all Phase 07 audit, security, performance, deployment, checklist, and rollback docs.
+- **Phase 06 Student Application & Enquiry CRM (`src/app/(website)/apply/`, `src/features/applications/`, `src/features/enquiries/`, `src/app/(admin)/admin/`)**:
+  - Upgraded `ApplicationModel` and `EnquiryModel` with `INS-APP-...` / `INS-ENQ-...` collision-resistant references, `idempotencyKey` deduplication, `statusHistory`, `followUps[]`, `nextFollowUpAt`, `revision`, and compound indexes.
+  - Upgraded `/contact` (`EnquiryForm.tsx` + `POST /api/public/enquiries`) for real MongoDB persistence with fail-closed `503` handling and optional WhatsApp continuation.
+  - Built `/apply` (`ApplicationForm.tsx` + `POST /api/public/applications`) with published course & eligible batch validation, privacy/accuracy declarations, and `status: "NEW"` enforcement.
+  - Built `/admin/applications`, `/admin/applications/[id]` (manual approval state machine, MongoDB transaction capacity guard, internal notes), `/admin/enquiries`, `/admin/enquiries/[id]` (CRM follow-ups, `Asia/Colombo` scheduling, overdue tracking), and live admissions/CRM metrics on `/admin/dashboard`.
+  - Added `src/__tests__/admissions-and-crm.test.ts` (26/26 total tests passing) and Phase 06 specs (`docs/PHASE_06_APPLICATION_ENQUIRY_REPORT.md`, `STUDENT_APPLICATION_WORKFLOW.md`, `ENQUIRY_CRM_WORKFLOW.md`, `ADMISSION_APPROVAL_RULES.md`, `WHATSAPP_COMMUNICATION_FLOW.md`, `APPLICATION_DATA_PRIVACY.md`).
 
 - **Next.js Full-Stack Foundation**: Initialized Next.js 16.5 App Router with strict TypeScript (`tsconfig.json`), Tailwind CSS v4, and ESLint (`eslint-config-next`).
 - **Luxury Design System (`src/app/globals.css`, `src/app/layout.tsx`)**:
@@ -20,6 +36,25 @@
   4. `EcosystemTimeline`: Signature GSAP `ScrollTrigger`-scrubbed vertical gold progress line, live stage counter, and distinct hierarchy separating Active Now (Education) from Launching Soon (Hotel Booking Platform & Travel Management).
   5. `FacultySpotlight`: Typography-first editorial directory with compact CMS-ready portrait slots for Emeritus Prof. Sarath Kotagama, Prof. Wasantha Liyanage, and Lec. Thashila Yohani.
   6. `CampusContactSection` & `SiteFooter`: Bandarawela campus address, official phone/WhatsApp links, and static mandatory regulatory disclaimer.
+- **Phase 02.1 Typography Update (Geist + Inter)**:
+  - Replaced `Cormorant Garamond` + `Plus Jakarta Sans` with `Geist` (headings, navigation, buttons, labels) and `Inter` (body copy, descriptions, form inputs) via `next/font/google`.
+  - Updated `src/app/globals.css` tokens (`--font-heading`, `--font-body`, `.font-geist`) and tuned Hero/header responsive breakpoints (`lg:` for desktop pill bar).
+  - Added `docs/PHASE_02_1_TYPOGRAPHY_UPDATE.md`.
+- **Phase 05 Complete Academic Management System (`src/features/`, `src/app/(admin)/admin/`)**:
+  - Built full Course Management (`/admin/courses`, `CurriculumEditor` supporting `MODULES` + `TIERED_LEVELS` A1–B2, truthful fee modes, publish/unpublish/archive, optimistic concurrency `expectedRevision`).
+  - Built Batch & Intake Management (`/admin/batches`, lifecycle state machine `DRAFT` -> `UPCOMING` -> `OPEN` -> `CLOSED` -> `IN_PROGRESS` -> `COMPLETED`/`CANCELLED`, terminal locks, `Course` published guard).
+  - Built Faculty Management (`/admin/faculty`, assigned courses, qualifications, publish/archive).
+  - Connected `/`, `/courses`, and `/about` repositories (`src/features/cms/repository.ts`) to published `Course`, `CourseBatch`, and `Faculty` collections with typed seed fallback, targeted cache revalidation (`src/lib/cache/academic-revalidate.ts`), and media reference deletion guard (`409`).
+  - Added `scripts/seed-content.ts --dry-run`, `src/__tests__/academic-management.test.ts`, and `docs/PHASE_05_ACADEMIC_MANAGEMENT_REPORT.md` (+ specs).
+- **Phase 04 Luxury Purple Theme & Super Admin CMS Foundation**:
+  - Transformed the entire public website and Admin Panel to the **Royal Amethyst × Midnight Plum × Champagne Gold** palette (`#140D24`, `#46266E`, `#7145A0`, `#D8B875`, `#C6B4E3`, `#F7F3FA`) in `src/app/globals.css` and `LuxuryAuroraBackground.tsx`, preserving `Geist` + `Inter` and all content.
+  - Built `/admin/cms` (Draft/Preview/Publish + SEO), `/admin/media` (signed Cloudinary upload + asset registry), `/admin/settings` (Site Settings & SEO), `/admin/audit` (Audit Logs), and protected `/api/admin/*` routes.
+  - Added `src/__tests__/cms-and-cloudinary.test.ts` and `docs/LUXURY_PURPLE_THEME_MIGRATION.md`.
+- **Phase 03 MongoDB Atlas, Super Admin Auth & Backend Foundation**:
+  - Built cached Mongoose connection (`src/lib/db/connection.ts`) and 11 typed Mongoose models (`src/models/`).
+  - Implemented Auth.js v5 Credentials auth (`src/lib/auth/`), MongoDB TTL login rate limiting, database-backed session revocation (`isActive`, `passwordChangedAt`), and Next.js 16 `src/proxy.ts`.
+  - Built `/admin/login`, protected `/admin/dashboard`, `/api/admin/me`, `/api/admin/system/status`, `scripts/admin-bootstrap.ts`, `scripts/seed-content.ts`, and 9 automated `node:test` security/database tests.
+  - Added `docs/PHASE_03_BACKEND_AUTH_REPORT.md`, `docs/DATABASE_SCHEMA.md`, `docs/ADMIN_AUTH_SETUP.md`, and `docs/ENVIRONMENT_SETUP.md`.
 - **Phase 02 Complete Public Website (`src/app/(website)/`)**:
   - Unified shared rounded dark-green shell in `src/app/(website)/layout.tsx` and updated `SiteHeader`, `MobileNavigation`, and `SiteFooter` to use real Next.js `<Link>` routes (`/`, `/courses`, `/about`, `/contact`) with `usePathname()` active indicators.
   - Built `/courses` with full programme details, interactive `CurriculumAccordion`, 4-level Hospitality English breakdown, and schedule/WhatsApp links.
@@ -39,11 +74,10 @@
 - `zod`, `react-hook-form`, `@hookform/resolvers`
 - `clsx`, `tailwind-merge`, `class-variance-authority`
 
-## Known Limitations & Remaining Milestones
+## Environment Prerequisites & Remaining Live Checks
 
-- **Database & CMS Persistence**: Currently serves typed seed content; MongoDB Atlas / Mongoose models and admin CRUD will be implemented in subsequent milestones.
-- **Admin Dashboard & Auth**: Intentionally deferred (no insecure placeholder login added).
-- **Additional Public Pages**: `/courses`, `/about`, and `/contact` dedicated routes will expand upon the Home Page sections in Milestone 02.
+- **Environment Secrets (`.env.local`)**: `MONGODB_URI`, `AUTH_SECRET`, and Cloudinary credentials are not provisioned in this workspace. `npm run env:check` reports them MISSING. Live MongoDB Atlas CRUD, concurrent approval transactions, Cloudinary uploads, and authenticated Admin browser sessions remain blocked until the owner configures those secrets locally or in the hosting secret store. Do not paste them into chat or commit them.
+- **Future Phases**: Student Portal / Payment Gateway / Hotel Booking / Travel Operations are intentionally out of scope for Phase 06.
 
 ## Information & Assets Still Required
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { CourseProgram, SiteConfig } from "@/types/cms";
 
 interface SiteFooterProps {
@@ -14,25 +15,18 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
         <div className="lg:col-span-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            className="inline-flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
-            <svg
-              width="28"
-              height="28"
-              viewBox="0 0 30 30"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M25 10.5C23.3 7.2 19.9 5 16 5C10.5 5 6 9.5 6 15C6 20.5 10.5 25 16 25C19.9 25 23.3 22.8 25 19.5"
-                stroke="#C8A24B"
-                strokeWidth="2.8"
-                strokeLinecap="round"
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/40 bg-ivory p-1">
+              <Image
+                src="/images1/logo crop isl.png"
+                alt={config.instituteName}
+                width={44}
+                height={44}
+                className="h-full w-full object-contain"
               />
-              <circle cx="16" cy="15" r="3.2" fill="#C8A24B" />
-            </svg>
-            <span className="font-serif text-lg font-medium tracking-tight text-ivory">
+            </span>
+            <span className="font-geist text-lg font-medium tracking-tight text-ivory">
               {config.brandName}
             </span>
           </Link>

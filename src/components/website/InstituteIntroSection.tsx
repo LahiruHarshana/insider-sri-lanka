@@ -51,7 +51,7 @@ export function InstituteIntroSection({
             <span>{content.eyebrow}</span>
           </span>
 
-          <h2 className="font-serif text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-5xl">
+          <h2 className="font-geist text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-5xl">
             <RevealWords
               text={content.headline}
               highlight="hospitality scholarship."
@@ -59,7 +59,7 @@ export function InstituteIntroSection({
             />
           </h2>
 
-          <p className="mt-6 font-serif text-xl leading-snug text-gold-champagne/90">
+          <p className="mt-6 font-geist text-xl leading-snug text-gold-champagne/90">
             {content.leadStatement}
           </p>
 

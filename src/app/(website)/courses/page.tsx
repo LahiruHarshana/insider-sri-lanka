@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Image from "next/image";
 import {
   BookOpen,
@@ -11,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { getCoursesPageContent } from "@/features/cms/repository";
+import { listPublicBatches } from "@/features/batches/repository";
 import { RevealWords } from "@/components/motion/RevealWords";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { TiltCard } from "@/components/motion/TiltCard";
@@ -24,7 +26,10 @@ export const metadata: Metadata = {
 };
 
 export default async function CoursesPage() {
-  const content = await getCoursesPageContent();
+  const [content, publicBatches] = await Promise.all([
+    getCoursesPageContent(),
+    listPublicBatches(),
+  ]);
 
   return (
     <>
@@ -36,7 +41,7 @@ export default async function CoursesPage() {
             <span className="break-words">{content.hero.eyebrow}</span>
           </span>
 
-          <h1 className="font-serif text-[2.3rem] font-normal leading-[1.08] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-[3.5rem]">
+          <h1 className="font-geist text-[2.15rem] font-medium leading-[1.12] tracking-tighter text-ivory sm:text-5xl lg:text-[3.25rem]">
             <RevealWords
               text={content.hero.headline}
               highlight={content.hero.highlightWord}
@@ -88,7 +93,7 @@ export default async function CoursesPage() {
                 <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
                   Programme {program.number} · {program.duration}
                 </p>
-                <p className="mt-1 font-serif text-lg leading-snug text-ivory group-hover:text-gold-champagne">
+                <p className="mt-1 font-geist text-lg leading-snug text-ivory group-hover:text-gold-champagne">
                   {program.title}
                 </p>
               </div>
@@ -110,7 +115,7 @@ export default async function CoursesPage() {
             <Sparkles className="h-3.5 w-3.5 text-gold" />
             <span>{content.overview.eyebrow}</span>
           </span>
-          <h2 className="font-serif text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl">
+          <h2 className="font-geist text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl">
             <RevealWords text={content.overview.headline} />
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ivory/70 sm:text-[15px]">
@@ -126,7 +131,7 @@ export default async function CoursesPage() {
                   <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
                     {program.category}
                   </p>
-                  <h3 className="mt-2 font-serif text-2xl text-ivory">
+                  <h3 className="mt-2 font-geist text-2xl text-ivory">
                     {program.title}
                   </h3>
                   <p className="mt-3 text-xs leading-relaxed text-ivory/70 sm:text-sm">
@@ -184,16 +189,29 @@ export default async function CoursesPage() {
             <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
               {/* Left: Programme Metadata & Image */}
               <div className="lg:col-span-5 space-y-6">
-                <div className="flex items-center gap-3">
-                  <span className="font-serif text-4xl text-gold">
-                    {program.number}
-                  </span>
-                  <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
-                    {program.category}
-                  </span>
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="font-geist text-4xl text-gold">
+                      {program.number}
+                    </span>
+                    <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
+                      {program.category}
+                    </span>
+                  </div>
+                  {program.id === "eco-tourism" && (
+                    <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-gold/50">
+                      <Image
+                        src="/images1/eco-managment-cause/Gemini_Generated_Image_819sfh819sfh819s.jpg"
+                        alt="Professional Foundation in Eco-Tourism Seal"
+                        width={56}
+                        height={56}
+                        className="h-full w-full object-cover"
+                      />
+                    </span>
+                  )}
                 </div>
 
-                <h2 className="font-serif text-3xl leading-[1.1] text-ivory sm:text-4xl">
+                <h2 className="font-geist text-3xl leading-[1.1] text-ivory sm:text-4xl">
                   {program.title}
                 </h2>
 
@@ -294,7 +312,7 @@ export default async function CoursesPage() {
                               {lvl.feeLabel}
                             </span>
                           </div>
-                          <h3 className="mt-2 font-serif text-xl text-ivory">
+                          <h3 className="mt-2 font-geist text-xl text-ivory">
                             {lvl.title}
                           </h3>
                           <p className="mt-1.5 text-xs leading-relaxed text-ivory/70">
@@ -316,15 +334,24 @@ export default async function CoursesPage() {
                   <p className="text-xs leading-relaxed text-ivory/80">
                     {program.intakeNote}
                   </p>
-                  <a
-                    href={program.ctaHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-medium text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne"
-                  >
-                    <span>{program.ctaLabel}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-3 shrink-0">
+                    <Link
+                      href={`/apply?course=${encodeURIComponent(program.slug)}`}
+                      className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-gold/15 px-5 py-2.5 text-xs font-medium text-gold-champagne transition-colors hover:bg-gold/25"
+                    >
+                      <span>Apply Online</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </Link>
+                    <a
+                      href={program.ctaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex shrink-0 items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-medium text-forest-night transition-transform hover:scale-[1.03] hover:bg-gold-champagne"
+                    >
+                      <span>{program.ctaLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -339,7 +366,7 @@ export default async function CoursesPage() {
             <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
               {content.scheduleSection.eyebrow}
             </span>
-            <h2 className="mt-3 font-serif text-3xl text-ivory sm:text-4xl">
+            <h2 className="mt-3 font-geist text-3xl text-ivory sm:text-4xl">
               {content.scheduleSection.headline}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-ivory/75">
@@ -353,7 +380,7 @@ export default async function CoursesPage() {
                 key={program.id}
                 className="rounded-2xl border border-white/12 bg-forest-night/55 p-5"
               >
-                <p className="font-serif text-xl text-ivory">{program.title}</p>
+                <p className="font-geist text-xl text-ivory">{program.title}</p>
                 <p className="mt-2 text-xs text-gold-champagne">
                   {program.schedule}
                 </p>
@@ -370,6 +397,43 @@ export default async function CoursesPage() {
               </div>
             ))}
           </div>
+
+          {publicBatches.length > 0 ? (
+            <div className="mt-8 space-y-3 border-t border-white/10 pt-6">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-gold-champagne">
+                Active &amp; Upcoming Batches
+              </p>
+              <div className="grid gap-3 md:grid-cols-2">
+                {publicBatches.map((batch) => {
+                  const courseObj = batch.courseId as unknown as
+                    | { title?: string }
+                    | undefined;
+                  return (
+                    <div
+                      key={String(batch._id)}
+                      className="rounded-2xl border border-white/12 bg-forest-night/55 p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-geist text-base text-ivory">
+                          {batch.batchName}
+                        </span>
+                        <span className="rounded-full border border-gold/30 bg-gold/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-gold-champagne">
+                          {batch.status.replace("_", " ")}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-ivory/75">
+                        {courseObj?.title ? `${courseObj.title} · ` : ""}
+                        {batch.schedule}
+                      </p>
+                      <p className="mt-1 text-[11px] text-ivory/60">
+                        Ref: {batch.batchReference} · {batch.deliveryMode}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
 
           <p className="mt-6 border-t border-white/10 pt-4 text-xs text-ivory/65">
             {content.scheduleSection.verificationNote}

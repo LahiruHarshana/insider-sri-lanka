@@ -111,7 +111,7 @@ export function EcosystemTimeline({ content }: EcosystemTimelineProps) {
             <span>{content.eyebrow}</span>
           </span>
 
-          <h2 className="font-serif text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-5xl">
+          <h2 className="font-geist text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-5xl">
             <RevealWords
               text={content.headline}
               highlight="Sri Lankan hospitality."
@@ -191,7 +191,7 @@ export function EcosystemTimeline({ content }: EcosystemTimelineProps) {
                 >
                   <span
                     className={cn(
-                      "block font-serif text-5xl transition-colors duration-500 sm:text-6xl",
+                      "block font-geist text-5xl transition-colors duration-500 sm:text-6xl",
                       isActiveNow
                         ? "text-gold-champagne"
                         : isReached
@@ -236,7 +236,7 @@ export function EcosystemTimeline({ content }: EcosystemTimelineProps) {
                         isActiveNow ? "glass-panel-gold" : "glass-panel"
                       )}
                     >
-                      <h3 className="font-serif text-2xl text-ivory sm:text-3xl">
+                      <h3 className="font-geist text-2xl text-ivory sm:text-3xl">
                         {stage.title}
                       </h3>
                       <p className="mt-3 text-sm leading-relaxed text-ivory/78">

@@ -39,7 +39,7 @@ export function HeroSection({ content }: HeroSectionProps) {
           <span>{content.eyebrow}</span>
         </motion.span>
 
-        <h1 className="font-serif text-[2.35rem] font-normal leading-[1.08] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-[3.6rem]">
+        <h1 className="font-geist text-[2.2rem] font-medium leading-[1.12] tracking-tighter text-ivory sm:text-5xl lg:text-[3.35rem]">
           <RevealWords
             text={content.headline}
             highlight="Hospitality & Tourism Leaders"
@@ -67,7 +67,7 @@ export function HeroSection({ content }: HeroSectionProps) {
           <MagneticButton strength={0.22}>
             <a
               href={content.primaryCta.href}
-              className="inline-flex items-center gap-2.5 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.45)] transition-all duration-150 hover:scale-[1.03] hover:bg-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="font-geist inline-flex items-center gap-2.5 rounded-full bg-gold px-5 py-2.5 text-sm font-medium text-forest-night shadow-[0_8px_24px_-6px_rgba(200,162,75,0.45)] transition-all duration-150 hover:scale-[1.03] hover:bg-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-forest-night/15">
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -81,7 +81,7 @@ export function HeroSection({ content }: HeroSectionProps) {
               href={content.secondaryCta.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-ivory/22 bg-white/5 px-5 py-2.5 text-sm font-medium text-ivory/90 transition-all duration-150 hover:bg-white/10 hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="font-geist inline-flex items-center gap-2 rounded-full border border-ivory/22 bg-white/5 px-5 py-2.5 text-sm font-medium text-ivory/90 transition-all duration-150 hover:bg-white/10 hover:text-ivory focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               <MessageCircle className="h-4 w-4 text-gold" />
               <span>{content.secondaryCta.label}</span>

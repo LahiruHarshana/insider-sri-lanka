@@ -17,7 +17,7 @@ export function EditorialHeading({
   return (
     <Tag
       className={cn(
-        "font-serif font-normal tracking-[-0.02em] leading-[1.06]",
+        "font-geist font-normal tracking-[-0.02em] leading-[1.06]",
         tone === "light" ? "text-ivory" : "text-forest-deep",
         className
       )}

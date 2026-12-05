@@ -16,34 +16,32 @@ export default async function WebsiteLayout({
   ]);
 
   return (
-    <div className="min-h-screen bg-limestone p-3 sm:p-6 lg:p-10">
+    <div
+      className="relative min-h-screen w-full overflow-hidden"
+      style={{
+        background:
+          "linear-gradient(145deg, #140D24 0%, #211330 45%, #46266E 100%)",
+      }}
+    >
+      <LuxuryAuroraBackground />
+
       <div
-        className="relative w-full overflow-hidden rounded-[28px] shadow-[0_40px_80px_-20px_rgba(11,30,20,0.48)]"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "linear-gradient(160deg, #0b1e14 0%, #1b3b2b 45%, #0e2418 100%)",
+          backgroundImage:
+            "repeating-linear-gradient(115deg, rgba(198,180,227,0.03) 0px, rgba(198,180,227,0.03) 1px, transparent 1px, transparent 56px)",
         }}
-      >
-        <LuxuryAuroraBackground />
+      />
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 56px)",
-          }}
-        />
+      <SiteHeader config={siteConfig} />
 
-        <SiteHeader config={siteConfig} />
+      <main className="relative z-10">{children}</main>
 
-        <main className="relative z-10">{children}</main>
-
-        <SiteFooter
-          config={siteConfig}
-          courses={homeContent.courses.programs}
-        />
-      </div>
+      <SiteFooter
+        config={siteConfig}
+        courses={homeContent.courses.programs}
+      />
 
       <WhatsAppButton href={siteConfig.whatsappPrimaryHref} />
     </div>

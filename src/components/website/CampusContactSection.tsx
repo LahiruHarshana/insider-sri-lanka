@@ -28,7 +28,7 @@ export function CampusContactSection({ content }: CampusContactSectionProps) {
               <span>{content.eyebrow}</span>
             </span>
 
-            <h2 className="font-serif text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-5xl">
+            <h2 className="font-geist text-3xl font-normal leading-[1.1] tracking-[-0.02em] text-ivory sm:text-4xl lg:text-5xl">
               <RevealWords
                 text={content.headline}
                 highlight="Bandarawela campus."
@@ -74,7 +74,7 @@ export function CampusContactSection({ content }: CampusContactSectionProps) {
                   <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
                     Bandarawela Campus
                   </p>
-                  <p className="mt-1 font-serif text-lg text-ivory">
+                  <p className="mt-1 font-geist text-lg text-ivory">
                     {content.campusAddress}
                   </p>
                   <p className="text-xs text-ivory/65">
@@ -96,7 +96,7 @@ export function CampusContactSection({ content }: CampusContactSectionProps) {
                     <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
                       <a
                         href={phone.telHref}
-                        className="font-serif text-lg text-ivory transition-colors hover:text-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                        className="font-geist text-lg text-ivory transition-colors hover:text-gold-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                       >
                         {phone.display}
                       </a>

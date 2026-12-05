@@ -5,9 +5,10 @@ import { useEffect, useRef, useState } from "react";
 /**
  * LuxuryAuroraBackground
  *
- * Adapted from the reference WebGL aurora light-ray shader, re-tuned to
- * Insider Sri Lanka's Deep Forest Green (#1B3B2B) and Warm Antique Gold (#C8A24B)
- * hospitality palette. Automatically pauses when offscreen or hidden, honors
+ * WebGL aurora light-ray shader tuned to Insider Sri Lanka's Royal Amethyst
+ * palette: Midnight Plum (#140D24) base, Royal Amethyst (#46266E) & Soft
+ * Lavender (#C6B4E3) diagonal silk rays, and subtle Champagne Gold (#D8B875)
+ * reflections. Automatically pauses when offscreen or hidden, honors
  * prefers-reduced-motion, and falls back to a CSS gradient if WebGL is unavailable.
  */
 export function LuxuryAuroraBackground() {
@@ -50,15 +51,16 @@ export function LuxuryAuroraBackground() {
         vec2 uv = gl_FragCoord.xy / u_res;
         float t = u_time * 0.11;
 
-        // Deep Forest Green base (#0B1E14 to #1B3B2B)
-        vec3 base = mix(vec3(0.043, 0.118, 0.078), vec3(0.106, 0.231, 0.169), uv.y);
+        // Midnight Plum (#140D24) to Deep Aubergine (#211330) base
+        vec3 base = mix(vec3(0.078, 0.051, 0.141), vec3(0.145, 0.086, 0.224), uv.y);
 
         float x = uv.x + (1.0 - uv.y) * (-0.35);
         float topFade = pow(uv.y, 1.65);
 
-        // Warm Antique Gold (#C8A24B) and Warm Sage (#4E735A)
-        vec3 gold = vec3(0.784, 0.635, 0.294);
-        vec3 sageGlow = vec3(0.24, 0.45, 0.33);
+        // Royal Amethyst (#46266E), Soft Lavender (#C6B4E3), Champagne Gold (#D8B875)
+        vec3 amethyst = vec3(0.32, 0.17, 0.50);
+        vec3 lavender = vec3(0.68, 0.58, 0.84);
+        vec3 champagne = vec3(0.847, 0.722, 0.459);
 
         float r = 0.0;
         r += 0.80 * band(x, 0.30 + 0.05 * sin(t * 1.2), 0.065 + 0.015 * sin(t * 0.7));
@@ -69,10 +71,11 @@ export function LuxuryAuroraBackground() {
 
         float shimmer = 0.5 + 0.5 * sin(u_time * 0.35 + uv.x * 5.0);
         vec3 col = base
-          + sageGlow * r * topFade * 0.95
-          + gold * r * r * topFade * 0.42 * (0.75 + 0.25 * shimmer);
+          + amethyst * r * topFade * 1.15
+          + lavender * r * r * topFade * 0.36 * (0.78 + 0.22 * shimmer)
+          + champagne * r * r * topFade * 0.18 * shimmer;
 
-        col += gold * 0.06 * pow(max(0.0, uv.y - 0.72) * 3.6, 2.0) * band(x, 0.36 + 0.04 * sin(t), 0.26);
+        col += champagne * 0.05 * pow(max(0.0, uv.y - 0.72) * 3.6, 2.0) * band(x, 0.36 + 0.04 * sin(t), 0.26);
 
         float vg = smoothstep(1.35, 0.35, distance(uv, vec2(0.5, 0.55)));
         col *= mix(0.76, 1.0, vg);
@@ -212,7 +215,7 @@ export function LuxuryAuroraBackground() {
     return (
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[100vh] bg-[radial-gradient(ellipse_at_35%_15%,rgba(200,162,75,0.16),transparent_60%),linear-gradient(160deg,#0b1e14_0%,#1b3b2b_55%,#0e2418_100%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[100vh] bg-[radial-gradient(ellipse_at_35%_15%,rgba(198,180,227,0.16),transparent_60%),linear-gradient(145deg,#140d24_0%,#211330_45%,#46266e_100%)]"
       />
     );
   }

@@ -16,6 +16,7 @@ import { ParallaxMedia } from "@/components/motion/ParallaxMedia";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { FacultySpotlight } from "@/components/website/FacultySpotlight";
+import { TrainingGallery } from "@/components/website/TrainingGallery";
 import { cn } from "@/lib/cn";
 
 export const metadata: Metadata = {
@@ -38,7 +39,7 @@ export default async function AboutPage() {
             <span>{content.hero.eyebrow}</span>
           </span>
 
-          <h1 className="font-serif text-[2.3rem] font-normal leading-[1.08] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-[3.5rem]">
+          <h1 className="font-geist text-[2.15rem] font-medium leading-[1.12] tracking-tighter text-ivory sm:text-5xl lg:text-[3.25rem]">
             <RevealWords
               text={content.hero.headline}
               highlight={content.hero.highlightWord}
@@ -76,7 +77,7 @@ export default async function AboutPage() {
               <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
                 {item.label}
               </p>
-              <p className="mt-1.5 font-serif text-xl text-ivory">
+              <p className="mt-1.5 font-geist text-xl text-ivory">
                 {item.value}
               </p>
             </div>
@@ -92,10 +93,10 @@ export default async function AboutPage() {
               <Building2 className="h-3.5 w-3.5 text-gold" />
               <span>{content.institute.eyebrow}</span>
             </span>
-            <h2 className="font-serif text-3xl leading-[1.1] text-ivory sm:text-4xl">
+            <h2 className="font-geist text-3xl leading-[1.1] text-ivory sm:text-4xl">
               <RevealWords text={content.institute.headline} />
             </h2>
-            <p className="font-serif text-xl leading-snug text-gold-champagne/90">
+            <p className="font-geist text-xl leading-snug text-gold-champagne/90">
               {content.institute.leadStatement}
             </p>
             {content.institute.bodyParagraphs.map((p) => (
@@ -113,10 +114,10 @@ export default async function AboutPage() {
               <TiltCard key={area.title} maxTilt={3} className="flex min-w-0">
                 <div className="glass-panel flex w-full flex-col justify-between rounded-2xl p-6">
                   <div>
-                    <span className="font-serif text-3xl text-gold/70">
+                    <span className="font-geist text-3xl text-gold/70">
                       0{idx + 1}
                     </span>
-                    <h3 className="mt-3 font-serif text-2xl text-ivory">
+                    <h3 className="mt-3 font-geist text-2xl text-ivory">
                       {area.title}
                     </h3>
                     <p className="mt-2.5 text-xs leading-relaxed text-ivory/72 sm:text-sm">
@@ -159,7 +160,7 @@ export default async function AboutPage() {
               <span>{content.educationAndIndustry.eyebrow}</span>
             </span>
 
-            <h2 className="font-serif text-3xl leading-[1.1] text-ivory sm:text-4xl lg:text-5xl">
+            <h2 className="font-geist text-3xl leading-[1.1] text-ivory sm:text-4xl lg:text-5xl">
               <RevealWords
                 text={content.educationAndIndustry.headline}
                 highlight={content.educationAndIndustry.highlightWord}
@@ -192,6 +193,9 @@ export default async function AboutPage() {
         </div>
       </section>
 
+      {/* SECTION 03.5 — PRACTICAL TRAINING & COHORT GALLERY */}
+      <TrainingGallery />
+
       {/* SECTION 04 — THREE-STAGE ECOSYSTEM ROADMAP */}
       <section
         id="ecosystem-roadmap"
@@ -202,7 +206,7 @@ export default async function AboutPage() {
             <Layers className="h-3.5 w-3.5 text-gold" />
             <span>{content.ecosystem.eyebrow}</span>
           </span>
-          <h2 className="font-serif text-3xl leading-[1.1] text-ivory sm:text-4xl lg:text-5xl">
+          <h2 className="font-geist text-3xl leading-[1.1] text-ivory sm:text-4xl lg:text-5xl">
             <RevealWords text={content.ecosystem.headline} />
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-ivory/72 sm:text-[15px]">
@@ -224,7 +228,7 @@ export default async function AboutPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-serif text-4xl text-gold-champagne">
+                      <span className="font-geist text-4xl text-gold-champagne">
                         {stage.stageNumber}
                       </span>
                       <span
@@ -245,7 +249,7 @@ export default async function AboutPage() {
                       </span>
                     </div>
 
-                    <h3 className="mt-5 font-serif text-2xl text-ivory">
+                    <h3 className="mt-5 font-geist text-2xl text-ivory">
                       {stage.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-ivory/75">
@@ -274,7 +278,7 @@ export default async function AboutPage() {
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
             {content.contactCta.eyebrow}
           </p>
-          <h2 className="mx-auto mt-3 max-w-2xl font-serif text-3xl text-ivory sm:text-4xl lg:text-5xl">
+          <h2 className="mx-auto mt-3 max-w-2xl font-geist text-3xl text-ivory sm:text-4xl lg:text-5xl">
             {content.contactCta.headline}
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ivory/75">

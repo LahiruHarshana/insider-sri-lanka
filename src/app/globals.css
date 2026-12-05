@@ -1,21 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --ivory: #f8f7f4;
-  --limestone: #e6e4dc;
-  --forest: #1b3b2b;
-  --forest-deep: #0e2418;
-  --forest-night: #0b1e14;
-  --sage: #5e7366;
-  --sage-mist: #e7ece8;
-  --gold: #c8a24b;
-  --gold-champagne: #dec482;
-  --bronze: #9a782d;
-  --ink: #16211b;
-  --ink-muted: #4a5951;
+  /* Royal Amethyst × Midnight Plum × Champagne Gold Semantic System */
+  --color-background: #140d24;
+  --color-surface: #211330;
+  --color-surface-elevated: #2c1b42;
+  --color-primary: #46266e;
+  --color-primary-bright: #7145a0;
+  --color-accent: #d8b875;
+  --color-accent-secondary: #c6b4e3;
+  --color-accent-muted: #a998c7;
+  --color-text-primary: #f7f3fa;
+  --color-text-secondary: #c6b4e3;
+  --color-outer-frame: #eee8f3;
+  --color-border: rgba(198, 180, 227, 0.2);
+  --color-glass: rgba(113, 69, 160, 0.14);
+  --color-glass-light: rgba(247, 243, 250, 0.07);
+  --color-ink-dark: #1d1230;
+  --color-ink-muted: #5a4875;
+
+  /* Centralized theme aliases */
+  --ivory: var(--color-text-primary);
+  --limestone: var(--color-outer-frame);
+  --forest: var(--color-primary);
+  --forest-deep: var(--color-surface);
+  --forest-night: var(--color-background);
+  --sage: var(--color-accent-muted);
+  --sage-mist: var(--color-outer-frame);
+  --gold: var(--color-accent);
+  --gold-champagne: var(--color-accent);
+  --bronze: var(--color-primary-bright);
+  --ink: var(--color-ink-dark);
+  --ink-muted: var(--color-ink-muted);
 }
 
 @theme inline {
+  /* Explicit Luxury Purple Palette Tokens */
+  --color-plum: var(--color-background);
+  --color-aubergine: var(--color-surface);
+  --color-purple-surface: var(--color-surface-elevated);
+  --color-amethyst: var(--color-primary);
+  --color-imperial: var(--color-primary-bright);
+  --color-champagne: var(--color-accent);
+  --color-lavender: var(--color-accent-secondary);
+  --color-lavender-muted: var(--color-accent-muted);
+  --color-pearl: var(--color-text-primary);
+  --color-warm-pearl: var(--color-outer-frame);
+
+  /* Semantic Aliases */
   --color-ivory: var(--ivory);
   --color-limestone: var(--limestone);
   --color-forest: var(--forest);
@@ -29,14 +61,16 @@
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
 
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-geist), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-geist: var(--font-geist), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--limestone);
-  color: var(--ivory);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -46,17 +80,21 @@ html {
 }
 
 body {
-  background-color: var(--limestone);
-  color: var(--ivory);
-  font-family: var(--font-sans);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+.font-geist {
+  font-family: var(--font-heading);
+}
+
 ::selection {
-  background-color: #c8a24b;
-  color: #0b1e14;
+  background-color: #d8b875;
+  color: #140d24;
 }
 
 ::-webkit-scrollbar {
@@ -64,29 +102,33 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--limestone);
+  background: var(--color-outer-frame);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--sage);
+  background: var(--color-accent-muted);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--forest);
+  background: var(--color-primary);
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
+  background: rgba(113, 69, 160, 0.14);
+  border: 1px solid rgba(198, 180, 227, 0.2);
+  box-shadow: 0 20px 40px -12px rgba(20, 13, 36, 0.48);
   backdrop-filter: blur(12px);
 }
 
 .glass-panel-gold {
-  background: rgba(200, 162, 75, 0.08);
-  border: 1px solid rgba(200, 162, 75, 0.32);
-  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(
+    145deg,
+    rgba(216, 184, 117, 0.11) 0%,
+    rgba(113, 69, 160, 0.14) 100%
+  );
+  border: 1px solid rgba(216, 184, 117, 0.36);
+  box-shadow: 0 20px 40px -12px rgba(20, 13, 36, 0.52);
   backdrop-filter: blur(12px);
 }
 
