@@ -3,19 +3,19 @@ import { homePageContent } from "@/content/home";
 
 export const contactPageContent: ContactPageContent = {
   hero: {
-    eyebrow: "Enroll & Contact",
+    eyebrow: "Contact",
     headline: "Begin Your Enquiry with Insider Sri Lanka",
     highlightWord: "Insider Sri Lanka",
     intro:
-      "Reach our Bandarawela Enrolment Desk for course guidance, schedule confirmation, or early hotel-partner interest.",
+      "Send a general course enquiry or ask about schedules, fees, and campus visits. For enrollment with a payment slip, use the Enrolment Desk.",
   },
   formSection: {
     eyebrow: "01 — Pre-Registration & Enquiry",
-    headline: "Prepare your enquiry for WhatsApp.",
+    headline: "Send a general course enquiry.",
     intro:
-      "Complete the form below to prepare a structured enquiry message. Once validated, you can review your details and send them directly to our Enrolment Desk via WhatsApp.",
+      "Choose a programme or a general topic, complete the form, and send your message to our desk on WhatsApp. Payment slips and enrollment submissions belong on the Enrolment Desk.",
     whatsappNotice:
-      "Database persistence is scheduled for a future milestone. Your enquiry is not stored on a server and is sent only when you choose to send the prepared message in WhatsApp.",
+      "The enquiry is stored with the Enrolment Desk, then sent through WhatsApp before the thank-you confirmation appears.",
   },
   directContact: homePageContent.contact,
   campusLocation: {

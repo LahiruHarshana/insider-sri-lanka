@@ -34,7 +34,7 @@ export const homePageContent: HomePageContent = {
     locationTag: "Bandarawela · Sri Lanka",
   },
   introduction: {
-    eyebrow: "01 — The Institute",
+    eyebrow: "",
     headline: "Where Sri Lankan warmth meets disciplined hospitality scholarship.",
     leadStatement:
       "Insider Sri Lanka Hotel Management Institute is dedicated to elevating service, commercial literacy, and ecological awareness across the island's hospitality sector.",
@@ -229,9 +229,9 @@ export const homePageContent: HomePageContent = {
         monogram: "SK",
         roleLabel: "Senior Academic Advisor & Scholar",
         focusArea: "Environmental Studies & Eco-Tourism",
-        portraitUrl: null,
+        portraitUrl: "/images/faculty/sarath-kotagama.jpg",
         bioNote:
-          "Academic profile and verified portrait managed via the upcoming faculty directory.",
+          "Senior academic advisor for environmental studies and eco-tourism.",
       },
       {
         id: "wasantha-liyanage",
@@ -239,9 +239,8 @@ export const homePageContent: HomePageContent = {
         monogram: "WL",
         roleLabel: "Academic Faculty",
         focusArea: "Tourism & Hospitality Studies",
-        portraitUrl: null,
-        bioNote:
-          "Academic profile and verified portrait managed via the upcoming faculty directory.",
+        portraitUrl: "/images/faculty/wasantha-liyanage.jpg",
+        bioNote: "Academic faculty for tourism and hospitality studies.",
       },
       {
         id: "thashila-yohani",
@@ -249,13 +248,12 @@ export const homePageContent: HomePageContent = {
         monogram: "TY",
         roleLabel: "Lecturer",
         focusArea: "Hospitality & Communication",
-        portraitUrl: null,
-        bioNote:
-          "Academic profile and verified portrait managed via the upcoming faculty directory.",
+        portraitUrl: "/images/faculty/thashila-yohani.jpg",
+        bioNote: "Lecturer in hospitality and communication.",
       },
     ],
     cmsNote:
-      "Verified faculty portraits and full academic profiles will be published through our structured CMS directory.",
+      "Faculty portraits are shown with each academic profile.",
   },
   contact: {
     eyebrow: "05 — Campus & Enrolment Desk",

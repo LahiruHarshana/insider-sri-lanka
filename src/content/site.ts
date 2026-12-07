@@ -28,12 +28,12 @@ export const siteConfig: SiteConfig = {
   navigation: [
     { label: "Home", href: "/" },
     { label: "Courses & Programs", href: "/courses" },
-    { label: "Hotels Managed by Insider Sri Lanka", href: "/about" },
-    { label: "Enroll & Contact", href: "/contact" },
+    { label: "Hotels Managed by Insider Sri Lanka", href: "/about#managed-hotels" },
+    { label: "Contact", href: "/contact" },
   ],
   headerCta: {
     label: "Enrolment Desk",
-    href: "/contact",
+    href: "/enroll",
   },
   whatsappPrimaryHref: buildWhatsAppUrl(
     "Hello Insider Sri Lanka Hotel Management Institute, I would like to enquire about your upcoming courses."

@@ -18,7 +18,7 @@ export function buildRobotsConfig(
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/courses", "/about", "/contact", "/apply"],
+        allow: ["/", "/courses", "/about", "/contact", "/enroll", "/apply"],
         disallow: ["/admin/", "/api/"],
       },
     ],

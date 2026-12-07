@@ -44,7 +44,7 @@ const seedPages: CmsPageSummary[] = [
   },
   {
     slug: "contact",
-    title: "Enroll & Contact",
+    title: "Contact",
     status: "PUBLISHED",
     revision: 1,
     publishedAt: null,

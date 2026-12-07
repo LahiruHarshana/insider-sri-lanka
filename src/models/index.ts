@@ -9,3 +9,5 @@ export { CourseBatchModel } from "@/models/CourseBatch";
 export { FacultyModel } from "@/models/Faculty";
 export { ApplicationModel } from "@/models/Application";
 export { EnquiryModel } from "@/models/Enquiry";
+export { EnrollmentInquiryModel } from "@/models/EnrollmentInquiry";
+export { HotelModel } from "@/models/Hotel";

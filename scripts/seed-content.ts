@@ -13,6 +13,8 @@ import { contactPageContent } from "../src/content/contact";
 import { SiteSettingModel } from "../src/models/SiteSetting";
 import { CourseModel, type FeeDisplayMode } from "../src/models/Course";
 import { FacultyModel } from "../src/models/Faculty";
+import { HotelModel } from "../src/models/Hotel";
+import { managedHotelSeeds } from "../src/content/hotel-seeds";
 import { SitePageModel } from "../src/models/SitePage";
 import type { DetailedCourseProgram } from "../src/types/cms";
 
@@ -160,6 +162,10 @@ async function main() {
       }))
     );
     console.log(
+      `Would upsert ($setOnInsert only) ${managedHotelSeeds.length} Hotel records:`,
+      managedHotelSeeds.map((h) => h.slug)
+    );
+    console.log(
       "Would upsert ($setOnInsert only) 4 SitePage records: home, courses, about, contact"
     );
     return;
@@ -291,12 +297,59 @@ async function main() {
     );
   }
 
-  // 4. Site Pages (idempotent insert-only by slug)
+  // 4. Hotels (idempotent insert-only by slug)
+  for (const seed of managedHotelSeeds) {
+    const baseDoc = {
+      ...seed,
+      cardImageUrl: seed.cardImageUrl || seed.heroImageUrl,
+      publicationStatus: "PUBLISHED" as const,
+      revision: 1,
+      publishedAt: new Date(),
+      publishedSnapshot: null as Record<string, unknown> | null,
+    };
+    await HotelModel.updateOne(
+      { slug: seed.slug },
+      { $setOnInsert: baseDoc },
+      { upsert: true }
+    );
+    const row = await HotelModel.findOne({ slug: seed.slug });
+    if (!row) continue;
+  const snapshot = {
+      id: row._id.toString(),
+      slug: seed.slug,
+      name: seed.name,
+      propertyType: seed.propertyType,
+      shortDescription: seed.shortDescription,
+      description: seed.description,
+      city: seed.city,
+      locationLine: seed.locationLine,
+      address: seed.address,
+      phone: seed.phone,
+      websiteUrl: seed.websiteUrl,
+      mapsUrl: seed.mapsUrl,
+      ratingLabel: seed.ratingLabel,
+      reviewSummary: seed.reviewSummary,
+      highlights: [...seed.highlights],
+      heroImageUrl: seed.heroImageUrl,
+      cardImageUrl: seed.cardImageUrl || seed.heroImageUrl,
+      gallery: seed.gallery.map((g) => ({ ...g })),
+      featured: seed.featured,
+      displayOrder: seed.displayOrder,
+    };
+    if (!row.publishedSnapshot) {
+      row.publishedSnapshot = snapshot;
+      row.publicationStatus = "PUBLISHED";
+      row.publishedAt = row.publishedAt ?? new Date();
+      await row.save();
+    }
+  }
+
+  // 5. Site Pages (idempotent insert-only by slug)
   const pages = [
     { slug: "home", title: "Home", data: homePageContent },
     { slug: "courses", title: "Courses & Programs", data: coursesPageContent },
     { slug: "about", title: "About & Ecosystem", data: aboutPageContent },
-    { slug: "contact", title: "Enroll & Contact", data: contactPageContent },
+    { slug: "contact", title: "Contact", data: contactPageContent },
   ];
 
   for (const page of pages) {

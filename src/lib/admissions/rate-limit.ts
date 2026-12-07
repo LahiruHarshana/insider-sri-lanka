@@ -19,7 +19,7 @@ export function extractClientIp(req: Request): string {
  * Safe across serverless instances without relying on in-memory counters.
  */
 export async function enforcePublicSubmissionRateLimit(
-  scope: "enquiry" | "application",
+  scope: "enquiry" | "application" | "enrollment_inquiry",
   ipAddress: string
 ): Promise<void> {
   await connectToDatabase();

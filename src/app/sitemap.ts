@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const PUBLIC_PATHS = ["/", "/courses", "/about", "/contact", "/apply"] as const;
+const PUBLIC_PATHS = ["/", "/courses", "/about", "/contact", "/enroll", "/apply"] as const;
 
 export function buildSitemapEntries(
   siteUrl: string | undefined

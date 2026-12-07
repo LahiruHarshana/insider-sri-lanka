@@ -9,6 +9,9 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { getAboutPageContent } from "@/features/cms/repository";
+import { listPublishedHotels } from "@/features/hotels/repository";
+import { hotelShowcaseFallback } from "@/content/hotels";
+import { ManagedHotelsShowcase } from "@/components/website/ManagedHotelsShowcase";
 import { RevealWords } from "@/components/motion/RevealWords";
 import { RevealImage } from "@/components/motion/RevealImage";
 import { ParallaxMedia } from "@/components/motion/ParallaxMedia";
@@ -30,7 +33,14 @@ export const metadata = publicPageMetadata({
 });
 
 export default async function AboutPage() {
-  const content = await getAboutPageContent();
+  const [content, publishedHotels] = await Promise.all([
+    getAboutPageContent(),
+    listPublishedHotels(),
+  ]);
+  const hotelsShowcase = {
+    ...hotelShowcaseFallback,
+    hotels: publishedHotels,
+  };
 
   return (
     <>
@@ -279,6 +289,8 @@ export default async function AboutPage() {
           })}
         </div>
       </section>
+
+      <ManagedHotelsShowcase content={hotelsShowcase} />
 
       {/* SECTION 05 — FACULTY AND LEADERSHIP */}
       <FacultySpotlight content={content.faculty} />

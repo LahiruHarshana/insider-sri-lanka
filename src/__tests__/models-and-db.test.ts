@@ -12,13 +12,15 @@ import {
   FacultyModel,
   ApplicationModel,
   EnquiryModel,
+  EnrollmentInquiryModel,
+  HotelModel,
 } from "../models";
 import { connectToDatabase, isDatabaseConfigured } from "../lib/db/connection";
 import { coursesPageContent } from "../content/courses";
 import { siteConfig } from "../content/site";
 
 describe("Mongoose Models & Database Safety", () => {
-  it("compiles all 11 Mongoose models without duplicate model errors", () => {
+  it("compiles all 13 Mongoose models without duplicate model errors", () => {
     assert.equal(AdminUserModel.modelName, "AdminUser");
     assert.equal(LoginAttemptModel.modelName, "LoginAttempt");
     assert.equal(AdminAuditLogModel.modelName, "AdminAuditLog");
@@ -30,6 +32,8 @@ describe("Mongoose Models & Database Safety", () => {
     assert.equal(FacultyModel.modelName, "Faculty");
     assert.equal(ApplicationModel.modelName, "Application");
     assert.equal(EnquiryModel.modelName, "Enquiry");
+    assert.equal(EnrollmentInquiryModel.modelName, "EnrollmentInquiry");
+    assert.equal(HotelModel.modelName, "Hotel");
   });
 
   it("validates required fields and enums on AdminUser and Application schemas", () => {

@@ -113,7 +113,7 @@ test("robots and sitemap block preview indexing and never invent a production do
 
   assert.deepEqual(buildSitemapEntries(undefined), []);
   const entries = buildSitemapEntries("https://example.org/");
-  assert.equal(entries.length, 5);
+  assert.equal(entries.length, 6);
   assert.equal(entries[0]?.url, "https://example.org");
-  assert.equal(entries[4]?.url, "https://example.org/apply");
+  assert.equal(entries[5]?.url, "https://example.org/apply");
 });

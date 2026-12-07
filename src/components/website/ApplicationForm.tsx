@@ -263,7 +263,7 @@ export function ApplicationForm({
                   Live database persistence is not configured right now. Please
                   contact our Enrolment Desk via{" "}
                   <Link href="/contact" className="underline text-gold-champagne">
-                    Enroll &amp; Contact
+                    Contact
                   </Link>{" "}
                   or WhatsApp.
                 </p>

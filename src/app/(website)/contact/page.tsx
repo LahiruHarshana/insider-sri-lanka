@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MapPin, Phone, MessageCircle, ArrowUpRight } from "lucide-react";
 import { getContactPageContent } from "@/features/cms/repository";
+import { listPublishedCoursesForPublicForms } from "@/features/courses/public-forms";
 import { RevealWords } from "@/components/motion/RevealWords";
 import { EnquiryForm } from "@/components/website/EnquiryForm";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -10,20 +11,23 @@ const contactDescription =
   "Enquire about Ecotourism, OTA Management, Hotel Management, and Hospitality English courses or contact the Bandarawela Enrolment Desk at 071 150 0907.";
 
 export const metadata = publicPageMetadata({
-  title: "Enroll & Contact",
+  title: "Contact",
   description: contactDescription,
   path: "/contact",
 });
 
 export default async function ContactPage() {
-  const content = await getContactPageContent();
+  const [content, courses] = await Promise.all([
+    getContactPageContent(),
+    listPublishedCoursesForPublicForms(),
+  ]);
 
   return (
     <>
       <JsonLd
         data={buildPageJsonLd({
           path: "/contact",
-          title: "Enroll & Contact",
+          title: "Contact",
           description: contactDescription,
           pageType: "ContactPage",
         })}
@@ -69,7 +73,10 @@ export default async function ContactPage() {
               </p>
             </div>
 
-            <EnquiryForm whatsappNotice={content.formSection.whatsappNotice} />
+            <EnquiryForm
+              courses={courses}
+              whatsappNotice={content.formSection.whatsappNotice}
+            />
           </div>
 
           {/* Right: Direct Contact & Campus Location */}

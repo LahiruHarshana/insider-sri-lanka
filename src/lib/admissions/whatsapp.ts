@@ -48,6 +48,32 @@ export function buildApplicantApplicationMessage(params: {
   return lines.join("\n");
 }
 
+export function buildEnrollmentInquiryWhatsAppMessage(params: {
+  referenceCode?: string | null;
+  fullName: string;
+  age: number;
+  employment: string;
+  courseTitle: string;
+  notes?: string | null;
+  paymentSlipUrl: string;
+}): string {
+  const lines = ["New Enrollment Inquiry", ""];
+  if (params.referenceCode) {
+    lines.push(`Reference: ${params.referenceCode}`, "");
+  }
+  lines.push(
+    `Full Name: ${params.fullName}`,
+    `Age: ${params.age}`,
+    `Employment: ${params.employment}`,
+    `Course: ${params.courseTitle}`
+  );
+  if (params.notes && params.notes.trim().length > 0) {
+    lines.push(`Notes: ${params.notes.trim()}`);
+  }
+  lines.push("", `Payment Slip: ${params.paymentSlipUrl}`);
+  return lines.join("\n");
+}
+
 export function buildApplicantEnquiryMessage(params: {
   enquiryReference?: string | null;
   inquiryType: string;

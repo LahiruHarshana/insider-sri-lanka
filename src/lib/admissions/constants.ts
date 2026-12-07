@@ -62,14 +62,27 @@ export const PUBLIC_INQUIRY_LABELS = [
   "OTA Management Course",
   "Hospitality English Pathway",
   "Hotel Management Course",
+  "General Course Enquiry",
   "Hotel Partner Early Interest",
 ] as const;
 
 export type PublicInquiryLabel = (typeof PUBLIC_INQUIRY_LABELS)[number];
 
+export const COURSE_SLUG_TO_INQUIRY_LABEL: Partial<
+  Record<string, PublicInquiryLabel>
+> = {
+  "professional-foundation-in-eco-tourism": "Eco-Tourism Course",
+  "ota-management-for-hoteliers": "OTA Management Course",
+  "hospitality-english-pathway": "Hospitality English Pathway",
+  "hotel-management-for-hoteliers": "Hotel Management Course",
+};
+
 export function mapInquiryLabelToKind(label: PublicInquiryLabel): EnquiryKind {
   if (label === "Hotel Partner Early Interest") {
     return "HOTEL_PARTNER_INTEREST";
+  }
+  if (label === "General Course Enquiry") {
+    return "GENERAL_ENQUIRY";
   }
   return "STUDENT_COURSE_ENQUIRY";
 }

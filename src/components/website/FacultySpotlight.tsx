@@ -40,14 +40,14 @@ export function FacultySpotlight({ content }: FacultySpotlightProps) {
           <TiltCard key={member.id} maxTilt={3.5} className="flex">
             <article className="glass-panel group flex w-full flex-col items-center rounded-2xl p-6 text-center transition-all duration-300 hover:-translate-y-1.5 hover:bg-white/[0.12]">
               {/* Compact Circular Portrait / Monogram Seal */}
-              <div className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border-2 border-gold/45 bg-forest-night/80 transition-transform duration-300 group-hover:scale-105">
+              <div className="relative flex aspect-[3/4] w-full items-center justify-center overflow-hidden rounded-2xl border border-gold/35 bg-forest-night/80">
                 {member.portraitUrl ? (
                   <Image
                     src={member.portraitUrl}
                     alt={member.name}
                     fill
-                    sizes="80px"
-                    className="object-cover"
+                    sizes="(min-width: 640px) 240px, 80vw"
+                    className="object-cover object-top"
                   />
                 ) : (
                   <span className="font-geist text-2xl tracking-wider text-gold-champagne">

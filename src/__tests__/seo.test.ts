@@ -19,14 +19,14 @@ describe("public SEO", () => {
     assert.equal(courseOfferFromFeeLabel("Fee not confirmed — enquire"), null);
   });
 
-  it("publishes three courses and a price only for the confirmed programme fee", () => {
+  it("publishes four courses with structured offers for confirmed programme fees", () => {
     const graph = buildCoursesJsonLd()["@graph"] as Array<Record<string, unknown>>;
-    assert.equal(graph.length, 3);
+    assert.equal(graph.length, 4);
     const priced = graph.filter((course) => course.offers);
-    assert.equal(priced.length, 1);
-    assert.equal(
-      (priced[0]?.offers as { price: string }).price,
-      "7500"
+    assert.equal(priced.length, 4);
+    const ecoTourism = graph.find((course) =>
+      String(course.name).includes("Ecotourism")
     );
+    assert.equal((ecoTourism?.offers as { price: string }).price, "7500");
   });
 });

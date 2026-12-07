@@ -71,8 +71,8 @@ export const aboutPageContent: AboutPageContent = {
     intro:
       "Enquire about upcoming cohorts, programme suitability, or campus visits at 4th Floor, DFCC Building, Bandarawela.",
     primaryCta: {
-      label: "Go to Enroll & Contact",
-      href: "/contact",
+      label: "Enrolment Desk",
+      href: "/enroll",
     },
     secondaryCta: {
       label: "Message on WhatsApp",

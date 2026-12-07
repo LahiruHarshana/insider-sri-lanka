@@ -5,6 +5,7 @@ export const INQUIRY_TYPES = [
   "OTA Management Course",
   "Hospitality English Pathway",
   "Hotel Management Course",
+  "General Course Enquiry",
   "Hotel Partner Early Interest",
 ] as const;
 
@@ -24,9 +25,10 @@ export const enquirySchema = z.object({
     .trim()
     .min(2, "Please enter your city or district")
     .max(80, "City / district is too long"),
-  inquiryType: z.enum(INQUIRY_TYPES, {
-    message: "Please select an inquiry type",
-  }),
+  inquirySelection: z
+    .string()
+    .trim()
+    .min(1, "Please select an inquiry topic"),
   message: z
     .string()
     .trim()

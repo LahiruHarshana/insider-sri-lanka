@@ -21,3 +21,12 @@ export function revalidateAcademicPublicPages(
     // Safe no-op when invoked outside a Next.js request context (e.g. CLI/tests)
   }
 }
+
+export function revalidateHotelPublicPages() {
+  try {
+    revalidatePath("/");
+    revalidatePath("/about");
+  } catch {
+    // Safe no-op outside request context
+  }
+}

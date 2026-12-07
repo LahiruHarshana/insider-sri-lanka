@@ -19,6 +19,14 @@ export function generateEnquiryReference(): string {
 }
 
 /**
+ * Format: INS-ENR-<10 uppercase hex chars>
+ */
+export function generateEnrollmentInquiryReference(): string {
+  const token = crypto.randomBytes(5).toString("hex").toUpperCase();
+  return `INS-ENR-${token}`;
+}
+
+/**
  * Normalizes a WhatsApp / phone number while preserving international prefix.
  */
 export function normalizePhoneNumber(input: string): string {
