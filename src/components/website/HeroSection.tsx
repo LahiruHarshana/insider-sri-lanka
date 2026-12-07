@@ -18,7 +18,7 @@ interface HeroSectionProps {
 export function HeroSection({ content, programs }: HeroSectionProps) {
   const rootRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
-  const featured = programs.slice(0, 3);
+  const featured = programs.slice(0, 4);
 
   useEffect(() => {
     const root = rootRef.current;

@@ -33,7 +33,7 @@ export const contactPageContent: ContactPageContent = {
     eyebrow: "04 — Academic Pathways",
     headline: "Not sure which programme fits your goals?",
     intro:
-      "Review full curricula and schedules for Eco-Tourism, OTA Management, and Hospitality English, or message our desk directly.",
+      "Review Ecotourism, OTA Management, Hotel Management, and Hospitality English, or message our desk directly.",
     primaryCta: {
       label: "View Courses & Programs",
       href: "/courses",

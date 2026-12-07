@@ -9,7 +9,7 @@ export const DEFAULT_TITLE =
   "Insider Sri Lanka Hotel Management Institute | Hospitality & Tourism Education";
 
 export const DEFAULT_DESCRIPTION =
-  "Building Sri Lanka's next generation of hospitality and tourism leaders from Bandarawela. Offering specialised programmes in Eco-Tourism, OTA Management, and Hospitality English.";
+  "Building Sri Lanka's next generation of hospitality and tourism leaders from Bandarawela. Offering Ecotourism, OTA Management, Hotel Management, and Hospitality English.";
 
 export function getSiteOrigin(): string | undefined {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -85,7 +85,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
       siteConfig.academicCenterName,
     ],
     description: DEFAULT_DESCRIPTION,
-    telephone: "+94712366797",
+    telephone: "+94711500907",
     address: {
       "@type": "PostalAddress",
       streetAddress: "4th Floor, DFCC Building",
@@ -100,7 +100,7 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
     contactPoint: [
       {
         "@type": "ContactPoint",
-        telephone: "+94712366797",
+        telephone: "+94711500907",
         contactType: "admissions",
         availableLanguage: ["English"],
         areaServed: "LK",

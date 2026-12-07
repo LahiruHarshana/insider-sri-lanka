@@ -61,6 +61,7 @@ export const PUBLIC_INQUIRY_LABELS = [
   "Eco-Tourism Course",
   "OTA Management Course",
   "Hospitality English Pathway",
+  "Hotel Management Course",
   "Hotel Partner Early Interest",
 ] as const;
 

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { X, ArrowUpRight, MapPin, Phone } from "lucide-react";
+import { toTelHref } from "@/content/site";
 import { cn } from "@/lib/cn";
 import type { SiteConfig } from "@/types/cms";
 
@@ -59,7 +60,7 @@ export function MobileNavigation({
           {/* Top Bar */}
           <div className="flex items-center justify-between border-b border-ivory/10 pb-5">
             <div>
-              <p className="font-geist text-lg tracking-wide text-ivory">
+              <p className="font-geist text-lg tracking-[0.04em] text-ivory uppercase">
                 {config.brandName}
               </p>
               <p className="text-[10px] uppercase tracking-[0.2em] text-gold-champagne">
@@ -98,7 +99,7 @@ export function MobileNavigation({
                       onClick={onClose}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "group flex items-baseline justify-between border-b border-ivory/10 py-4 font-geist text-2xl transition-colors hover:text-gold-champagne",
+                        "group flex items-baseline justify-between gap-4 border-b border-ivory/10 py-4 font-geist text-2xl leading-tight transition-colors hover:text-gold-champagne",
                         isActive ? "text-gold-champagne" : "text-ivory"
                       )}
                     >
@@ -120,10 +121,18 @@ export function MobileNavigation({
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold" />
                 <span>{config.address}</span>
               </p>
-              <p className="flex items-center gap-2">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-gold" />
-                <span>{config.whatsappDisplayNumber}</span>
-              </p>
+              {[config.whatsappDisplayNumber, config.secondaryPhoneDisplay].map(
+                (phone) => (
+                  <a
+                    key={phone}
+                    href={toTelHref(phone)}
+                    className="flex min-h-10 items-center gap-2"
+                  >
+                    <Phone className="h-3.5 w-3.5 shrink-0 text-gold" />
+                    <span>{phone}</span>
+                  </a>
+                )
+              )}
             </div>
             <a
               href={config.whatsappPrimaryHref}

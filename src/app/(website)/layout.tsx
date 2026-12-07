@@ -69,7 +69,7 @@ function PublicChromeFallback() {
   return (
     <>
       <header className="relative z-20 flex items-center justify-between gap-3 px-4 pt-5 sm:px-8 lg:px-12">
-        <span className="font-geist text-base font-medium text-ivory">
+        <span className="font-geist text-base font-medium tracking-[0.04em] text-ivory uppercase">
           {staticSiteConfig.brandName}
         </span>
         <span className="h-11 w-11 rounded-full border border-ivory/25" />

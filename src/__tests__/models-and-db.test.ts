@@ -67,9 +67,17 @@ describe("Mongoose Models & Database Safety", () => {
       (p) => p.id === "hospitality-english"
     );
 
+    const hotel = coursesPageContent.programs.find(
+      (p) => p.id === "hotel-management"
+    );
+
     assert.equal(eco?.feeLabel, "Rs. 7,500");
-    assert.equal(ota?.feeLabel, "Fee not confirmed — enquire");
-    assert.equal(eng?.feeLabel, "Level 1: Rs. 6,000");
+    assert.equal(eco?.title, "Professional Foundation in Ecotourism");
+    assert.equal(ota?.feeLabel, "Rs. 5,000");
+    assert.equal(hotel?.feeLabel, "Rs. 15,000");
+    assert.equal(hotel?.title, "Hotel Management for Hoteliers");
+    assert.equal(eng?.feeLabel, "Rs. 6,000");
+    assert.equal(eng?.title, "HEP - Hospitality English Pathway");
     assert.ok(
       siteConfig.regulatoryDisclaimer.includes(
         "launching upon completion of statutory and SLTDA registrations."

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { toTelHref } from "@/content/site";
 import type { CourseProgram, SiteConfig } from "@/types/cms";
 
 interface SiteFooterProps {
@@ -26,7 +27,7 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
                 className="h-full w-full object-contain"
               />
             </span>
-            <span className="font-geist text-lg font-medium tracking-tight text-ivory">
+            <span className="font-geist text-lg font-medium tracking-[0.04em] text-ivory uppercase">
               {config.brandName}
             </span>
           </Link>
@@ -86,7 +87,7 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
           <ul className="mt-4 space-y-2.5 text-xs">
             <li>
               <a
-                href="tel:+94712366797"
+                href={toTelHref(config.whatsappDisplayNumber)}
                 className="inline-flex min-h-10 items-center text-sm text-ivory/65 transition-colors hover:text-gold-champagne"
               >
                 {config.whatsappDisplayNumber}
@@ -94,7 +95,7 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
             </li>
             <li>
               <a
-                href="tel:+94706269669"
+                href={toTelHref(config.secondaryPhoneDisplay)}
                 className="inline-flex min-h-10 items-center text-sm text-ivory/65 transition-colors hover:text-gold-champagne"
               >
                 {config.secondaryPhoneDisplay}

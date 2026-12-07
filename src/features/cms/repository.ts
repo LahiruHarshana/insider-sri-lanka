@@ -2,7 +2,8 @@ import { homePageContent } from "@/content/home";
 import { coursesPageContent } from "@/content/courses";
 import { aboutPageContent } from "@/content/about";
 import { contactPageContent } from "@/content/contact";
-import { siteConfig } from "@/content/site";
+import { buildWhatsAppUrl, siteConfig } from "@/content/site";
+import { toWaMeDigits } from "@/lib/admissions/whatsapp";
 import { connectToDatabase, isDatabaseConfigured } from "@/lib/db/connection";
 import { SitePageModel } from "@/models/SitePage";
 import { SiteSettingModel } from "@/models/SiteSetting";
@@ -270,6 +271,10 @@ export async function getSiteConfig(): Promise<SiteConfig> {
           doc.academicCenterName || siteConfig.academicCenterName,
         whatsappDisplayNumber:
           doc.whatsappPrimary || siteConfig.whatsappDisplayNumber,
+        whatsappPrimaryHref: buildWhatsAppUrl(
+          "Hello Insider Sri Lanka Hotel Management Institute, I would like to enquire about your upcoming courses.",
+          toWaMeDigits(doc.whatsappPrimary || siteConfig.whatsappDisplayNumber)
+        ),
         secondaryPhoneDisplay:
           doc.whatsappSecondary || siteConfig.secondaryPhoneDisplay,
         address: doc.address || siteConfig.address,

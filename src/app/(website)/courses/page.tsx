@@ -20,7 +20,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildCoursesJsonLd, buildPageJsonLd, publicPageMetadata } from "@/lib/seo/site";
 
 const coursesDescription =
-  "Explore Professional Foundation in Eco-Tourism, OTA Management for Hoteliers, and Hospitality English Pathway at Insider Sri Lanka Hotel Management Institute.";
+  "Explore Professional Foundation in Ecotourism, OTA Management for Hoteliers, Hotel Management for Hoteliers, and HEP - Hospitality English Pathway at Insider Sri Lanka Hotel Management Institute.";
 
 export const metadata = publicPageMetadata({
   title: "Courses & Programs",

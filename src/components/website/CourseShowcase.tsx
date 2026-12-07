@@ -38,7 +38,7 @@ export function CourseShowcase({ content }: CourseShowcaseProps) {
       </div>
 
       {/* Translucent Glass Course Cards (Template #features grid) */}
-      <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid gap-5 md:grid-cols-2">
         {content.programs.map((program, idx) => (
           <motion.div
             key={program.id}

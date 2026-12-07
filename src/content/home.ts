@@ -70,13 +70,13 @@ export const homePageContent: HomePageContent = {
     eyebrow: "02 — Academic Programmes",
     headline: "Focused pathways crafted for modern hospitality careers.",
     intro:
-      "Three specialized programmes designed for aspiring practitioners, working hoteliers, and emerging tourism leaders.",
+      "Four programmes for aspiring practitioners, working hoteliers, and emerging tourism leaders.",
     programs: [
       {
         id: "eco-tourism",
         number: "01",
         slug: "professional-foundation-in-eco-tourism",
-        title: "Professional Foundation in Eco-Tourism",
+        title: "Professional Foundation in Ecotourism",
         category: "Environmental & Destination Studies",
         duration: "6 Weeks",
         feeLabel: "Rs. 7,500",
@@ -96,7 +96,7 @@ export const homePageContent: HomePageContent = {
         },
         ctaLabel: "Enquire for Eco-Tourism",
         ctaHref: buildWhatsAppUrl(
-          "Hello, I would like details on the Professional Foundation in Eco-Tourism (6 weeks, Rs. 7,500)."
+          "Hello, I would like details on the Professional Foundation in Ecotourism (Rs. 7,500)."
         ),
       },
       {
@@ -106,7 +106,7 @@ export const homePageContent: HomePageContent = {
         title: "OTA Management for Hoteliers",
         category: "Hospitality Commerce & Distribution",
         duration: "4 Weeks",
-        feeLabel: "Fee not confirmed — enquire",
+        feeLabel: "Rs. 5,000",
         summary:
           "A practical four-week programme equipping hoteliers and property teams to manage Online Travel Agency channels, rate parity, inventory positioning, and direct-booking readiness.",
         outcomes: [
@@ -123,17 +123,44 @@ export const homePageContent: HomePageContent = {
         },
         ctaLabel: "Enquire for OTA Management",
         ctaHref: buildWhatsAppUrl(
-          "Hello, I would like fee and intake details for OTA Management for Hoteliers (4 weeks)."
+          "Hello, I would like details on OTA Management for Hoteliers (Rs. 5,000)."
+        ),
+      },
+      {
+        id: "hotel-management",
+        number: "03",
+        slug: "hotel-management-for-hoteliers",
+        title: "Hotel Management for Hoteliers",
+        category: "Hospitality Operations",
+        duration: "Schedule on enquiry",
+        feeLabel: "Rs. 15,000",
+        summary:
+          "A hotel management programme for hoteliers and property teams. The course fee is Rs. 15,000, and intake dates are confirmed by the Enrolment Desk.",
+        outcomes: [
+          "For hoteliers and property teams",
+          "Course fee Rs. 15,000",
+          "Intake dates confirmed by the Enrolment Desk",
+        ],
+        media: {
+          src: "/images1/hotel-management-cause/503606217_122125758560829722_6932149369640580734_n.jpg",
+          alt: "Hotel management practical training session",
+          width: 1500,
+          height: 1125,
+          isEditorialConcept: false,
+        },
+        ctaLabel: "Enquire for Hotel Management",
+        ctaHref: buildWhatsAppUrl(
+          "Hello, I would like details on Hotel Management for Hoteliers (Rs. 15,000)."
         ),
       },
       {
         id: "hospitality-english",
-        number: "03",
+        number: "04",
         slug: "hospitality-english-pathway",
-        title: "Hospitality English Pathway",
+        title: "HEP - Hospitality English Pathway",
         category: "Guest Communication & Service Etiquette",
         duration: "Four Levels",
-        feeLabel: "Level 1: Rs. 6,000",
+        feeLabel: "Rs. 6,000",
         summary:
           "A progressive four-level language and service-communication pathway tailored for front-of-house, food & beverage, and guest relations professionals.",
         outcomes: [
@@ -148,9 +175,9 @@ export const homePageContent: HomePageContent = {
           height: 1125,
           isEditorialConcept: false,
         },
-        ctaLabel: "Enquire for Level 1",
+        ctaLabel: "Enquire for HEP",
         ctaHref: buildWhatsAppUrl(
-          "Hello, I would like to enquire about the Hospitality English Pathway (Level 1: Rs. 6,000)."
+          "Hello, I would like to enquire about HEP - Hospitality English Pathway (Rs. 6,000)."
         ),
       },
     ],
@@ -241,15 +268,15 @@ export const homePageContent: HomePageContent = {
     phones: [
       {
         label: "Primary Enrolment & WhatsApp",
-        display: "+94 71 236 6797",
-        telHref: "tel:+94712366797",
+        display: "071 150 0907",
+        telHref: "tel:+94711500907",
         whatsappHref: buildWhatsAppUrl(
           "Hello Insider Sri Lanka Hotel Management Institute, I would like to speak with the Enrolment Desk."
         ),
       },
       {
         label: "Academic & General Enquiries",
-        display: "+94 70 626 9669",
+        display: "070 626 9669",
         telHref: "tel:+94706269669",
         whatsappHref: "https://wa.me/94706269669",
       },
@@ -262,8 +289,8 @@ export const homePageContent: HomePageContent = {
       external: true,
     },
     secondaryCta: {
-      label: "Call +94 71 236 6797",
-      href: "tel:+94712366797",
+      label: "Call 071 150 0907",
+      href: "tel:+94711500907",
     },
   },
 };

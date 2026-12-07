@@ -10,7 +10,7 @@ export const coursesPageContent: CoursesPageContent = {
     headline: "Academic Programmes Crafted for Sri Lankan Hospitality",
     highlightWord: "Sri Lankan Hospitality",
     intro:
-      "Three focused pathways combining environmental stewardship, digital hotel commerce, and practical guest communication—delivered with structured live instruction and hands-on workshops.",
+      "Four programmes in ecotourism, hotel distribution, hotel management, and hospitality English—delivered with structured live instruction and hands-on workshops.",
     primaryCta: {
       label: "Explore All Programmes",
       href: "#program-overview",
@@ -25,7 +25,7 @@ export const coursesPageContent: CoursesPageContent = {
   },
   overview: {
     eyebrow: "01 — Programme Overview",
-    headline: "Three specialized pathways, one disciplined standard.",
+    headline: "Four programmes, one disciplined standard.",
     intro:
       "Select a programme below to inspect its full curriculum, live lecture schedule, practical components, and verified fee details.",
   },
@@ -41,7 +41,7 @@ export const coursesPageContent: CoursesPageContent = {
         "Lec. Thashila Yohani",
       ],
       ctaHref: buildWhatsAppUrl(
-        "Hello Insider Sri Lanka, I would like to enquire about the Professional Foundation in Eco-Tourism course."
+        "Hello Insider Sri Lanka, I would like to enquire about the Professional Foundation in Ecotourism course."
       ),
       intakeNote:
         "Next cohort dates are confirmed directly through the Enrolment Desk.",
@@ -94,7 +94,7 @@ export const coursesPageContent: CoursesPageContent = {
         "Hello Insider Sri Lanka, I would like to enquire about the OTA Management for Hoteliers course."
       ),
       intakeNote:
-        "Course fee is not yet confirmed; enquire with the Enrolment Desk for current intake details.",
+        "Course fee is Rs. 5,000. Intake dates are confirmed through the Enrolment Desk.",
       curriculum: [
         {
           number: "01",
@@ -130,13 +130,24 @@ export const coursesPageContent: CoursesPageContent = {
     },
     {
       ...basePrograms[2],
+      schedule: "Confirmed with the Enrolment Desk",
+      deliveryFormat: "Details confirmed with the Enrolment Desk",
+      targetAudience: "Hoteliers and property teams",
+      ctaHref: buildWhatsAppUrl(
+        "Hello Insider Sri Lanka, I would like to enquire about the Hotel Management for Hoteliers course."
+      ),
+      intakeNote:
+        "Course fee is Rs. 15,000. Intake dates are confirmed through the Enrolment Desk.",
+      curriculum: [],
+    },
+    {
+      ...basePrograms[3],
       schedule: "Tuesday and Thursday, 8:00 PM–10:00 PM",
       deliveryFormat: "Live interactive sessions + progressive practical camps",
       ctaHref: buildWhatsAppUrl(
-        "Hello Insider Sri Lanka, I would like to enquire about the Hospitality English Pathway course."
+        "Hello Insider Sri Lanka, I would like to enquire about the HEP - Hospitality English Pathway course."
       ),
-      intakeNote:
-        "Level 1 fee is Rs. 6,000. Fees for Levels 2, 3, and 4 are not yet confirmed—enquire for details.",
+      intakeNote: "Course fee is Rs. 6,000.",
       curriculum: [
         {
           number: "01",
@@ -179,7 +190,7 @@ export const coursesPageContent: CoursesPageContent = {
           title: "Service Delivery (A2)",
           duration: "6 weeks",
           practicalCamp: "2-day practical camp",
-          feeLabel: "Fee not confirmed — enquire",
+          feeLabel: "Pathway fee",
           summary:
             "Handling routine guest requests, dining service dialogues, and clear situational responses.",
         },
@@ -188,7 +199,7 @@ export const coursesPageContent: CoursesPageContent = {
           title: "Professional Operations (B1)",
           duration: "8 weeks",
           practicalCamp: "3-day practical camp",
-          feeLabel: "Fee not confirmed — enquire",
+          feeLabel: "Pathway fee",
           summary:
             "Confident problem-solving, guest complaint resolution, and cross-department coordination.",
         },
@@ -197,7 +208,7 @@ export const coursesPageContent: CoursesPageContent = {
           title: "Hospitality Leadership (B2)",
           duration: "10 weeks",
           practicalCamp: "4-day practical camp",
-          feeLabel: "Fee not confirmed — enquire",
+          feeLabel: "Pathway fee",
           summary:
             "Executive guest communication, team briefings, and international hospitality leadership fluency.",
         },

@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildPageJsonLd, publicPageMetadata } from "@/lib/seo/site";
 
 const contactDescription =
-  "Enquire about Eco-Tourism, OTA Management, and Hospitality English courses or contact the Bandarawela Enrolment Desk at +94 71 236 6797.";
+  "Enquire about Ecotourism, OTA Management, Hotel Management, and Hospitality English courses or contact the Bandarawela Enrolment Desk at 071 150 0907.";
 
 export const metadata = publicPageMetadata({
   title: "Enroll & Contact",

@@ -52,7 +52,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
             />
           </span>
           <div className="flex min-w-0 flex-col">
-            <span className="truncate font-geist text-base font-medium leading-none tracking-tight text-ivory sm:text-lg">
+            <span className="truncate font-geist text-base font-medium leading-none tracking-[0.04em] text-ivory uppercase sm:text-lg">
               {config.brandName}
             </span>
             <span className="mt-0.5 truncate text-[8px] uppercase tracking-[0.12em] text-gold-champagne/85 sm:text-[9px] sm:tracking-[0.2em]">
