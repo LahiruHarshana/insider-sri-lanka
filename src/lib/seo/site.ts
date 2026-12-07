@@ -85,6 +85,9 @@ export function buildOrganizationJsonLd(): Record<string, unknown> {
       siteConfig.academicCenterName,
     ],
     description: DEFAULT_DESCRIPTION,
+    logo: origin
+      ? `${origin}/favicon_io/android-chrome-512x512.png`
+      : "/favicon_io/android-chrome-512x512.png",
     telephone: "+94711500907",
     address: {
       "@type": "PostalAddress",
