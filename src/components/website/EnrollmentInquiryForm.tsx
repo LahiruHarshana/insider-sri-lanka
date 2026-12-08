@@ -372,7 +372,6 @@ export function EnrollmentInquiryForm({
 
   return (
     <form
-      id="enquiry"
       onSubmit={handleSubmit}
       noValidate
       className="glass-panel rounded-2xl p-6 sm:p-8 space-y-5"

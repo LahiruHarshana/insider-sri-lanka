@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { getHomePageContent, getSiteConfig } from "@/features/cms/repository";
+import { LenisRouteSync } from "@/components/motion/LenisRouteSync";
 import { LuxuryAuroraBackground } from "@/components/motion/LuxuryAuroraBackground";
 import { SiteHeader } from "@/components/website/SiteHeader";
 import { SiteFooter } from "@/components/website/SiteFooter";
@@ -15,12 +16,13 @@ export default function WebsiteLayout({
 }) {
   return (
     <div
-      className="relative min-h-screen w-full overflow-hidden"
+      className="relative min-h-screen w-full overflow-x-clip"
       style={{
         background:
           "linear-gradient(145deg, #140D24 0%, #211330 45%, #46266E 100%)",
       }}
     >
+      <LenisRouteSync />
       <LuxuryAuroraBackground />
 
       <div

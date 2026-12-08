@@ -164,7 +164,10 @@ export default async function EnrollPage({
         </div>
       </section>
 
-      <section className="relative z-10 border-t border-white/10 px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+      <section
+        id="enquiry"
+        className="relative z-10 scroll-mt-28 border-t border-white/10 px-5 py-14 sm:px-8 lg:px-12 lg:py-20"
+      >
         <div className="mx-auto max-w-3xl space-y-6">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold-champagne">
