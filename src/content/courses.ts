@@ -32,7 +32,7 @@ export const coursesPageContent: CoursesPageContent = {
   programs: [
     {
       ...basePrograms[0],
-      schedule: "Saturday and Monday, 6:00 PM–8:00 PM",
+      schedule: "Saturday and Monday, 7:30 PM–9:30 PM",
       lectureHours: "20 hours",
       deliveryFormat: "5 online weeks + 1 practical field workshop day",
       facultyNames: [

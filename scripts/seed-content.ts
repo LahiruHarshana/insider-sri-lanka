@@ -68,23 +68,27 @@ async function main() {
     process.exit(1);
   }
 
-  const facultySeeds = homePageContent.faculty.members.map((member, i) => ({
-    name: member.name,
-    professionalTitle: member.roleLabel,
-    academicTitle: member.roleLabel,
-    shortBio: member.bioNote,
-    biography: member.bioNote,
-    specialization: member.focusArea,
-    specializations: [member.focusArea],
-    qualifications: [],
-    imageAssetId: null,
-    portraitUrl: member.portraitUrl ?? "",
-    assignedCourses: [],
-    displayOrder: i + 1,
-    publicationStatus: "PUBLISHED" as const,
-    revision: 1,
-    publishedAt: new Date(),
-  }));
+  const facultySeeds = homePageContent.faculty.members.map((member, i) => {
+    const profileKind = member.profileKind ?? "academic";
+    return {
+      name: member.name,
+      professionalTitle: member.roleLabel,
+      academicTitle: member.roleLabel,
+      shortBio: member.bioNote,
+      biography: member.bioNote,
+      specialization: member.focusArea,
+      specializations: [member.focusArea],
+      qualifications: [],
+      imageAssetId: null,
+      portraitUrl: member.portraitUrl ?? "",
+      assignedCourses: [],
+      displayOrder: i + 1,
+      profileKind,
+      publicationStatus: "PUBLISHED" as const,
+      revision: 1,
+      publishedAt: new Date(),
+    };
+  });
 
   const courseSeeds = coursesPageContent.programs.map((course, i) => {
     const fee = deriveCourseFee(course);
@@ -232,25 +236,47 @@ async function main() {
     { upsert: true }
   );
 
-  // 2. Faculty (idempotent insert-only by name)
+  // 2. Faculty (sync verified public roster by name)
   for (const faculty of facultySeeds) {
+    const publishedSnapshot = {
+      name: faculty.name,
+      professionalTitle: faculty.professionalTitle,
+      academicTitle: faculty.academicTitle,
+      shortBio: faculty.shortBio,
+      biography: faculty.biography,
+      specialization: faculty.specialization,
+      specializations: faculty.specializations,
+      qualifications: faculty.qualifications,
+      portraitUrl: faculty.portraitUrl,
+      displayOrder: faculty.displayOrder,
+      profileKind: faculty.profileKind,
+      portraitCrop:
+        homePageContent.faculty.members.find((m) => m.name === faculty.name)
+          ?.portraitCrop ?? undefined,
+    };
+
     await FacultyModel.updateOne(
       { name: faculty.name },
       {
+        $set: {
+          professionalTitle: faculty.professionalTitle,
+          academicTitle: faculty.academicTitle,
+          shortBio: faculty.shortBio,
+          biography: faculty.biography,
+          specialization: faculty.specialization,
+          specializations: faculty.specializations,
+          qualifications: faculty.qualifications,
+          portraitUrl: faculty.portraitUrl,
+          displayOrder: faculty.displayOrder,
+          publicationStatus: faculty.publicationStatus,
+          publishedAt: faculty.publishedAt,
+          publishedSnapshot,
+        },
         $setOnInsert: {
-          ...faculty,
-          publishedSnapshot: {
-            name: faculty.name,
-            professionalTitle: faculty.professionalTitle,
-            academicTitle: faculty.academicTitle,
-            shortBio: faculty.shortBio,
-            biography: faculty.biography,
-            specialization: faculty.specialization,
-            specializations: faculty.specializations,
-            qualifications: faculty.qualifications,
-            portraitUrl: faculty.portraitUrl,
-            displayOrder: faculty.displayOrder,
-          },
+          name: faculty.name,
+          imageAssetId: faculty.imageAssetId,
+          assignedCourses: faculty.assignedCourses,
+          revision: faculty.revision,
         },
       },
       { upsert: true }
@@ -294,6 +320,21 @@ async function main() {
         },
       },
       { upsert: true }
+    );
+  }
+
+  const ecoTourismSchedule = courseSeeds.find(
+    (course) => course.slug === "professional-foundation-in-eco-tourism"
+  )?.schedule;
+  if (ecoTourismSchedule) {
+    await CourseModel.updateOne(
+      { slug: "professional-foundation-in-eco-tourism" },
+      {
+        $set: {
+          schedule: ecoTourismSchedule,
+          "publishedSnapshot.schedule": ecoTourismSchedule,
+        },
+      }
     );
   }
 

@@ -136,6 +136,13 @@ export interface FacultyMember {
   focusArea: string;
   portraitUrl?: string | null;
   bioNote: string;
+  /** When set to leadership, the profile is featured above academic faculty. */
+  profileKind?: "leadership" | "academic";
+  /** Optional fine-tuning for portrait framing inside the card. */
+  portraitCrop?: {
+    objectPosition?: string;
+    scale?: number;
+  };
 }
 
 export interface FacultySpotlightContent {

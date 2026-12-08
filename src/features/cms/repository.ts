@@ -167,6 +167,28 @@ function mapSnapshotToFacultyMember(
     bioNote: String(
       snap.shortBio || snap.biography || seedMatch?.bioNote || ""
     ),
+    profileKind:
+      snap.profileKind === "leadership" || snap.profileKind === "academic"
+        ? snap.profileKind
+        : seedMatch?.profileKind,
+    portraitCrop:
+      snap.portraitCrop &&
+      typeof snap.portraitCrop === "object" &&
+      !Array.isArray(snap.portraitCrop)
+        ? {
+            objectPosition:
+              typeof (snap.portraitCrop as { objectPosition?: unknown })
+                .objectPosition === "string"
+                ? (snap.portraitCrop as { objectPosition: string })
+                    .objectPosition
+                : undefined,
+            scale:
+              typeof (snap.portraitCrop as { scale?: unknown }).scale ===
+              "number"
+                ? (snap.portraitCrop as { scale: number }).scale
+                : undefined,
+          }
+        : seedMatch?.portraitCrop,
   };
 }
 

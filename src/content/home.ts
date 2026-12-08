@@ -218,11 +218,22 @@ export const homePageContent: HomePageContent = {
     ],
   },
   faculty: {
-    eyebrow: "04 — Academic Faculty",
+    eyebrow: "04 — Leadership & Academic Faculty",
     headline: "Guided by distinguished academic voices.",
     intro:
-      "Our programmes bring together respected Sri Lankan scholars and dedicated lecturers committed to ecological integrity and hospitality excellence.",
+      "Insider Sri Lanka is led from the top by our Chief Executive Officer and supported by respected Sri Lankan scholars and dedicated lecturers committed to ecological integrity and hospitality excellence.",
     members: [
+      {
+        id: "dilan-sandeepa-rajapaksha",
+        name: "Mr. Dilan Sandeepa Rajapaksha",
+        monogram: "DR",
+        roleLabel: "Chief Executive Officer",
+        focusArea: "Insider Sri Lanka",
+        portraitUrl: "/images/faculty/dilan-sandeepa-rajapaksha.jpg",
+        bioNote:
+          "Chief Executive Officer of Insider Sri Lanka, stewarding the institute's hospitality and tourism education vision.",
+        profileKind: "leadership",
+      },
       {
         id: "sarath-kotagama",
         name: "Emeritus Prof. Sarath Kotagama",
@@ -232,6 +243,7 @@ export const homePageContent: HomePageContent = {
         portraitUrl: "/images/faculty/sarath-kotagama.jpg",
         bioNote:
           "Senior academic advisor for environmental studies and eco-tourism.",
+        profileKind: "academic",
       },
       {
         id: "wasantha-liyanage",
@@ -240,7 +252,9 @@ export const homePageContent: HomePageContent = {
         roleLabel: "Academic Faculty",
         focusArea: "Tourism & Hospitality Studies",
         portraitUrl: "/images/faculty/wasantha-liyanage.jpg",
+        portraitCrop: { objectPosition: "50% 16%", scale: 1.65 },
         bioNote: "Academic faculty for tourism and hospitality studies.",
+        profileKind: "academic",
       },
       {
         id: "thashila-yohani",
@@ -250,6 +264,7 @@ export const homePageContent: HomePageContent = {
         focusArea: "Hospitality & Communication",
         portraitUrl: "/images/faculty/thashila-yohani.jpg",
         bioNote: "Lecturer in hospitality and communication.",
+        profileKind: "academic",
       },
     ],
     cmsNote:
