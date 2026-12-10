@@ -48,7 +48,23 @@ async function EnrollmentFormSection({
   );
 }
 
-export default async function EnrollPage({
+export default function EnrollPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ course?: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[50vh]" aria-busy="true" aria-live="polite" />
+      }
+    >
+      <EnrollPageContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function EnrollPageContent({
   searchParams,
 }: {
   searchParams: Promise<{ course?: string }>;

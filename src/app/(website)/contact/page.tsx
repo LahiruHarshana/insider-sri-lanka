@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { MapPin, Phone, MessageCircle, ArrowUpRight } from "lucide-react";
 import { getContactPageContent } from "@/features/cms/repository";
@@ -16,7 +17,19 @@ export const metadata = publicPageMetadata({
   path: "/contact",
 });
 
-export default async function ContactPage() {
+export default function ContactPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[50vh]" aria-busy="true" aria-live="polite" />
+      }
+    >
+      <ContactPageContent />
+    </Suspense>
+  );
+}
+
+async function ContactPageContent() {
   const [content, courses] = await Promise.all([
     getContactPageContent(),
     listPublishedCoursesForPublicForms(),

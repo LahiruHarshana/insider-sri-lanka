@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -28,7 +29,19 @@ export const metadata = publicPageMetadata({
   path: "/courses",
 });
 
-export default async function CoursesPage() {
+export default function CoursesPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[50vh]" aria-busy="true" aria-live="polite" />
+      }
+    >
+      <CoursesPageContent />
+    </Suspense>
+  );
+}
+
+async function CoursesPageContent() {
   const [content, publicBatches] = await Promise.all([
     getCoursesPageContent(),
     listPublicBatches(),

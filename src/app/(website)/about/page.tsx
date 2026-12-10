@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -32,7 +33,19 @@ export const metadata = publicPageMetadata({
   path: "/about",
 });
 
-export default async function AboutPage() {
+export default function AboutPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[50vh]" aria-busy="true" aria-live="polite" />
+      }
+    >
+      <AboutPageContent />
+    </Suspense>
+  );
+}
+
+async function AboutPageContent() {
   const [content, publishedHotels] = await Promise.all([
     getAboutPageContent(),
     listPublishedHotels(),

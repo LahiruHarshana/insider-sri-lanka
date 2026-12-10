@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { io } from "next/cache";
 import { ConfigurationError } from "@/lib/errors/app-error";
 
 interface MongooseCache {
@@ -67,7 +68,11 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     );
   }
 
-  if (cached.conn && mongoose.connection.readyState === 1) {
+  // Mongoose reads the current time while opening a connection. Cache
+  // Components require this to happen after request I/O, inside Suspense.
+  await io();
+
+  if (cached.conn) {
     return cached.conn;
   }
 

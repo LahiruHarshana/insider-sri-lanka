@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Compass, MessageCircle } from "lucide-react";
@@ -112,9 +113,22 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
     >
       <div
         ref={pinRef}
-        className="flex flex-col justify-center gap-8 px-5 pt-8 pb-8 sm:px-8 lg:h-[calc(100svh-6.75rem)] lg:justify-between lg:px-12 lg:pt-8 lg:pb-5"
+        className="relative flex flex-col justify-center gap-8 px-5 pt-8 pb-8 sm:px-8 lg:h-[calc(100svh-6.75rem)] lg:justify-between lg:px-12 lg:pt-8 lg:pb-5"
       >
-        <div className="grid items-center gap-10 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:gap-14">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <Image
+            src="/images/hero/campus-cohort.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-[#140d24]/32" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#140d24]/78 via-[#140d24]/42 to-[#140d24]/18" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#140d24]/55 via-transparent to-[#140d24]/25" />
+        </div>
+        <div className="relative z-10 grid items-center gap-10 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
             <div className="mb-6 flex flex-wrap items-center gap-3">
               <p className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-xs font-medium text-ivory/92">
@@ -185,7 +199,7 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
                     <a
                       href="#courses"
                       data-hero-card
-                      className="group grid grid-cols-[auto_1fr] items-start gap-4 rounded-2xl border border-ivory/10 bg-white/[0.03] px-4 py-4 transition-colors hover:border-gold/40 hover:bg-white/[0.06]"
+                      className="group grid grid-cols-[auto_1fr] items-start gap-4 rounded-2xl border border-white/16 bg-[#140d24]/45 px-4 py-4 shadow-[0_16px_40px_-24px_rgba(0,0,0,0.7)] backdrop-blur-md transition-colors hover:border-gold/45 hover:bg-[#140d24]/60"
                     >
                       <span className="font-geist text-3xl leading-none tracking-tighter text-gold-champagne tabular-nums">
                         {program.number}
@@ -209,7 +223,7 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
           ) : null}
         </div>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="relative z-10 hidden items-center gap-4 lg:flex">
           <div
             data-hero-line
             className="h-px flex-1 origin-left bg-gold/70"

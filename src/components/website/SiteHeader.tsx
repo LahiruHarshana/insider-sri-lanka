@@ -38,7 +38,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
 
   return (
     <>
-      <header className="relative z-20 flex items-center justify-between gap-3 px-4 pt-5 sm:gap-4 sm:px-8 sm:pt-6 lg:px-12 lg:pt-7">
+      <header className="relative z-20 flex items-center justify-between gap-3 px-4 pt-5 sm:gap-4 sm:px-8 sm:pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:px-12 lg:pt-7">
         {/* Brand Logo & Institute Name */}
         <Link
           href="/"
@@ -68,7 +68,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
         {/* Compact Pill Navigation (Desktop lg+) */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-2"
+          className="hidden items-center justify-center gap-2 lg:flex lg:justify-self-center"
         >
           {config.navigation.map((item) => {
             const isActive =
@@ -99,7 +99,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
         </nav>
 
         {/* Enrolment CTA & Mobile Trigger */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-end gap-2.5 lg:justify-self-end">
           <MagneticButton className="hidden lg:inline-block" strength={0.22}>
             <Link
               href={config.headerCta.href}
