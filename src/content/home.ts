@@ -238,7 +238,7 @@ export const homePageContent: HomePageContent = {
         id: "sarath-kotagama",
         name: "Emeritus Prof. Sarath Kotagama",
         monogram: "SK",
-        roleLabel: "Senior Academic Advisor & Scholar",
+        roleLabel: "Senior Academic Advisor",
         focusArea: "Environmental Studies & Eco-Tourism",
         portraitUrl: "/images/faculty/sarath-kotagama.jpg",
         bioNote:
