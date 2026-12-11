@@ -33,10 +33,7 @@ async function HomePageContent() {
           description: DEFAULT_DESCRIPTION,
         })}
       />
-      <HeroSection
-        content={homeContent.hero}
-        programs={homeContent.courses.programs}
-      />
+      <HeroSection content={homeContent.hero} />
       <InstituteIntroSection content={homeContent.introduction} />
       <CourseShowcase content={homeContent.courses} />
       <EcosystemTimeline content={homeContent.ecosystem} />

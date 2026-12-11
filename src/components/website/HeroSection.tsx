@@ -5,7 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowUpRight, Compass, MessageCircle } from "lucide-react";
-import type { CourseProgram, HeroContent } from "@/types/cms";
+import type { HeroContent } from "@/types/cms";
 import { RevealWords } from "@/components/motion/RevealWords";
 import { MagneticButton } from "@/components/motion/MagneticButton";
 
@@ -13,13 +13,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface HeroSectionProps {
   content: HeroContent;
-  programs: CourseProgram[];
 }
 
-export function HeroSection({ content, programs }: HeroSectionProps) {
+export function HeroSection({ content }: HeroSectionProps) {
   const rootRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
-  const featured = programs.slice(0, 4);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -34,9 +32,6 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
         const copy = pin.querySelector<HTMLElement>("[data-hero-copy]");
         const line = pin.querySelector<HTMLElement>("[data-hero-line]");
         const cue = pin.querySelector<HTMLElement>("[data-hero-cue]");
-        const stage = pin.querySelector<HTMLElement>("[data-hero-stage]");
-        const cards = pin.querySelectorAll<HTMLElement>("[data-hero-card]");
-
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: {
@@ -53,14 +48,8 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
         if (copy) {
           timeline.fromTo(copy, { y: 24 }, { y: -12 }, 0);
         }
-        if (stage) {
-          timeline.fromTo(stage, { y: 36 }, { y: 0 }, 0);
-        }
         if (line) {
           timeline.fromTo(line, { scaleX: 0.16 }, { scaleX: 1 }, 0);
-        }
-        if (cards.length > 0) {
-          timeline.fromTo(cards, { y: 28 }, { y: 0, stagger: 0.06 }, 0.04);
         }
         if (cue) {
           timeline.to(cue, { autoAlpha: 0, y: -8, duration: 0.2 }, 0);
@@ -69,34 +58,6 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
         return () => {
           timeline.scrollTrigger?.kill();
           timeline.kill();
-        };
-      }
-    );
-
-    mm.add(
-      "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        const stage = pin.querySelector<HTMLElement>("[data-hero-stage]");
-        if (!stage) return;
-
-        const tween = gsap.fromTo(
-          stage,
-          { y: 18 },
-          {
-            y: 0,
-            ease: "none",
-            scrollTrigger: {
-              trigger: root,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.5,
-            },
-          }
-        );
-
-        return () => {
-          tween.scrollTrigger?.kill();
-          tween.kill();
         };
       }
     );
@@ -182,45 +143,6 @@ export function HeroSection({ content, programs }: HeroSectionProps) {
               </div>
             </div>
           </div>
-
-          {featured.length > 0 ? (
-            <div
-              data-hero-stage
-              className="relative lg:col-span-5 lg:pl-8"
-            >
-              <div
-                data-hero-rule
-                aria-hidden="true"
-                className="absolute top-0 bottom-0 left-0 hidden w-px origin-top bg-gold/80 lg:block"
-              />
-              <ol className="grid gap-3">
-                {featured.map((program) => (
-                  <li key={program.id}>
-                    <a
-                      href="#courses"
-                      data-hero-card
-                      className="group grid grid-cols-[auto_1fr] items-start gap-4 rounded-2xl border border-white/16 bg-[#140d24]/45 px-4 py-4 shadow-[0_16px_40px_-24px_rgba(0,0,0,0.7)] backdrop-blur-md transition-colors hover:border-gold/45 hover:bg-[#140d24]/60"
-                    >
-                      <span className="font-geist text-3xl leading-none tracking-tighter text-gold-champagne tabular-nums">
-                        {program.number}
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-ivory/55">
-                          {program.duration}
-                        </span>
-                        <span className="mt-1 block font-geist text-lg leading-snug text-ivory">
-                          {program.title}
-                        </span>
-                        <span className="mt-2 block text-xs text-gold-champagne">
-                          {program.feeLabel}
-                        </span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ) : null}
         </div>
 
         <div className="relative z-10 hidden items-center gap-4 lg:flex">

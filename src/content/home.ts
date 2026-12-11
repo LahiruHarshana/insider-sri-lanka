@@ -221,17 +221,18 @@ export const homePageContent: HomePageContent = {
     eyebrow: "04 — Leadership & Academic Faculty",
     headline: "Guided by distinguished academic voices.",
     intro:
-      "Insider Sri Lanka is led from the top by our Chief Executive Officer and supported by respected Sri Lankan scholars and dedicated lecturers committed to ecological integrity and hospitality excellence.",
+      "Insider Sri Lanka is led from the top by our Chairman and supported by respected Sri Lankan scholars and dedicated lecturers committed to ecological integrity and hospitality excellence.",
     members: [
       {
         id: "dilan-sandeepa-rajapaksha",
         name: "Mr. Dilan Sandeepa Rajapaksha",
         monogram: "DR",
-        roleLabel: "Chief Executive Officer",
+        roleLabel: "Chairman",
         focusArea: "Insider Sri Lanka",
         portraitUrl: "/images/faculty/dilan-sandeepa-rajapaksha.jpg",
+        portraitCrop: { objectPosition: "50% 18%", scale: 1.45 },
         bioNote:
-          "Chief Executive Officer of Insider Sri Lanka, stewarding the institute's hospitality and tourism education vision.",
+          "Chairman of Insider Sri Lanka, stewarding the institute's hospitality and tourism education vision.",
         profileKind: "leadership",
       },
       {
