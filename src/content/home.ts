@@ -293,6 +293,18 @@ export const homePageContent: HomePageContent = {
           "Hospitality professional with 10+ years of experience in luxury hotel operations, guest relations, and team leadership.",
         profileKind: "academic",
       },
+      {
+        id: "namal-wijesundara",
+        name: "Mr. Namal Wijesundara",
+        monogram: "NW",
+        roleLabel: "Senior Lecturer",
+        focusArea: "Sabaragamuwa University of Sri Lanka",
+        portraitUrl: "/images/faculty/namal-wijesundara.jpg",
+        portraitCrop: { objectPosition: "50% 28%", scale: 1.4 },
+        bioNote:
+          "Senior Lecturer at Sabaragamuwa University of Sri Lanka.",
+        profileKind: "academic",
+      },
     ],
     cmsNote:
       "Faculty portraits are shown with each academic profile.",
