@@ -280,6 +280,19 @@ export const homePageContent: HomePageContent = {
           "Lecturer in human resource management, personal development, professional grooming, and client handling and marketing.",
         profileKind: "academic",
       },
+      {
+        id: "madusha-sanjeewa",
+        name: "Mr. Madusha Sanjeewa",
+        monogram: "MS",
+        roleLabel: "Lecturer",
+        focusArea:
+          "Luxury Hotel Operations | Guest Relations | Team Leadership",
+        portraitUrl: "/images/faculty/madusha-sanjeewa.jpg",
+        portraitCrop: { objectPosition: "50% 18%", scale: 1.85 },
+        bioNote:
+          "Hospitality professional with 10+ years of experience in luxury hotel operations, guest relations, and team leadership.",
+        profileKind: "academic",
+      },
     ],
     cmsNote:
       "Faculty portraits are shown with each academic profile.",
