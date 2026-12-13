@@ -238,9 +238,9 @@ export async function getHomePageContent(): Promise<HomePageContent> {
   if (publishedFaculty.length > 0) {
     const mappedFaculty = withSeedFacultyNotInCms(
       publishedFaculty.map((snap, idx) =>
-        mapSnapshotToFacultyMember(snap, idx, base.faculty.members)
+        mapSnapshotToFacultyMember(snap, idx, homePageContent.faculty.members)
       ),
-      base.faculty.members
+      homePageContent.faculty.members
     );
     next = {
       ...next,
@@ -281,9 +281,13 @@ export async function getAboutPageContent(): Promise<AboutPageContent> {
         ...base.faculty,
         members: withSeedFacultyNotInCms(
           publishedFaculty.map((snap, idx) =>
-            mapSnapshotToFacultyMember(snap, idx, base.faculty.members)
+            mapSnapshotToFacultyMember(
+              snap,
+              idx,
+              homePageContent.faculty.members
+            )
           ),
-          base.faculty.members
+          homePageContent.faculty.members
         ),
       },
     };
