@@ -24,7 +24,7 @@ export const homePageContent: HomePageContent = {
       external: true,
     },
     backgroundMedia: {
-      src: "/images/editorial/hero-highlands.jpg",
+      src: "/images/editorial/hero-highlands.webp",
       alt: "Editorial architectural visual inspired by Sri Lanka's misty hill country hospitality",
       width: 1600,
       height: 900,
@@ -58,7 +58,7 @@ export const homePageContent: HomePageContent = {
       },
     ],
     media: {
-      src: "/images1/hotel-management-cause/503379463_122125758260829722_420002413401692615_n.jpg",
+      src: "/images1/hotel-management-cause/503379463_122125758260829722_420002413401692615_n.webp",
       alt: "Insider Sri Lanka hospitality management cohort and instructors",
       width: 1500,
       height: 1125,
@@ -88,7 +88,7 @@ export const homePageContent: HomePageContent = {
           "Community & conservation-aligned hospitality operations",
         ],
         media: {
-          src: "/images1/eco-managment-cause/DSC02899.jpg",
+          src: "/images1/eco-managment-cause/DSC02899.webp",
           alt: "Eco-Tourism field workshop cohort holding certificates at a forested lodge",
           width: 1500,
           height: 1000,
@@ -115,7 +115,7 @@ export const homePageContent: HomePageContent = {
           "Guest review management and digital conversion discipline",
         ],
         media: {
-          src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.52 PM.jpeg",
+          src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.52 PM.webp",
           alt: "Hospitality front desk and hotel reception operations practical session",
           width: 1280,
           height: 960,
@@ -142,7 +142,7 @@ export const homePageContent: HomePageContent = {
           "Intake dates confirmed by the Enrolment Desk",
         ],
         media: {
-          src: "/images1/hotel-management-cause/503606217_122125758560829722_6932149369640580734_n.jpg",
+          src: "/images1/hotel-management-cause/503606217_122125758560829722_6932149369640580734_n.webp",
           alt: "Hotel management practical training session",
           width: 1500,
           height: 1125,
@@ -169,7 +169,7 @@ export const homePageContent: HomePageContent = {
           "Structured progression across four dedicated proficiency levels",
         ],
         media: {
-          src: "/images1/hotel-management-cause/500515835_122124366302829722_6141593443721380323_n.jpg",
+          src: "/images1/hotel-management-cause/500515835_122124366302829722_6141593443721380323_n.webp",
           alt: "Hospitality lounge communication and guest etiquette training session",
           width: 1500,
           height: 1125,
@@ -229,7 +229,7 @@ export const homePageContent: HomePageContent = {
         monogram: "DR",
         roleLabel: "Chairman",
         focusArea: "Insider Sri Lanka",
-        portraitUrl: "/images/faculty/dilan-sandeepa-rajapaksha.jpg",
+        portraitUrl: "/images/faculty/dilan-sandeepa-rajapaksha.webp",
         portraitCrop: { objectPosition: "50% 18%", scale: 1.45 },
         bioNote:
           "Chairman of Insider Sri Lanka, stewarding the institute's hospitality and tourism education vision.",
@@ -241,7 +241,7 @@ export const homePageContent: HomePageContent = {
         monogram: "SK",
         roleLabel: "Senior Academic Advisor",
         focusArea: "Environmental Studies & Eco-Tourism",
-        portraitUrl: "/images/faculty/sarath-kotagama.jpg",
+        portraitUrl: "/images/faculty/sarath-kotagama.webp",
         bioNote:
           "Senior academic advisor for environmental studies and eco-tourism.",
         profileKind: "academic",
@@ -252,7 +252,7 @@ export const homePageContent: HomePageContent = {
         monogram: "WL",
         roleLabel: "Academic Faculty",
         focusArea: "Tourism & Hospitality Studies",
-        portraitUrl: "/images/faculty/wasantha-liyanage.jpg",
+        portraitUrl: "/images/faculty/wasantha-liyanage.webp",
         portraitCrop: { objectPosition: "50% 16%", scale: 1.65 },
         bioNote: "Academic faculty for tourism and hospitality studies.",
         profileKind: "academic",
@@ -263,7 +263,7 @@ export const homePageContent: HomePageContent = {
         monogram: "TY",
         roleLabel: "Lecturer",
         focusArea: "Hospitality & Communication",
-        portraitUrl: "/images/faculty/thashila-yohani.jpg",
+        portraitUrl: "/images/faculty/thashila-yohani.webp",
         bioNote: "Lecturer in hospitality and communication.",
         profileKind: "academic",
       },
@@ -274,7 +274,7 @@ export const homePageContent: HomePageContent = {
         roleLabel: "Lecturer",
         focusArea:
           "Human Resource Management | Personal Development | Professional Grooming | Client Handling & Marketing",
-        portraitUrl: "/images/faculty/damith-wimalasena.jpg",
+        portraitUrl: "/images/faculty/damith-wimalasena.webp",
         portraitCrop: { objectPosition: "50% 18%", scale: 1.2 },
         bioNote:
           "Lecturer in human resource management, personal development, professional grooming, and client handling and marketing.",
@@ -287,7 +287,7 @@ export const homePageContent: HomePageContent = {
         roleLabel: "Lecturer",
         focusArea:
           "Luxury Hotel Operations | Guest Relations | Team Leadership",
-        portraitUrl: "/images/faculty/madusha-sanjeewa.jpg",
+        portraitUrl: "/images/faculty/madusha-sanjeewa.webp",
         portraitCrop: { objectPosition: "50% 18%", scale: 1.85 },
         bioNote:
           "Hospitality professional with 10+ years of experience in luxury hotel operations, guest relations, and team leadership.",
@@ -299,7 +299,7 @@ export const homePageContent: HomePageContent = {
         monogram: "NW",
         roleLabel: "Senior Lecturer",
         focusArea: "Sabaragamuwa University of Sri Lanka",
-        portraitUrl: "/images/faculty/namal-wijesundara.jpg",
+        portraitUrl: "/images/faculty/namal-wijesundara.webp",
         portraitCrop: { objectPosition: "50% 28%", scale: 1.4 },
         bioNote:
           "Senior Lecturer at Sabaragamuwa University of Sri Lanka.",
@@ -312,7 +312,7 @@ export const homePageContent: HomePageContent = {
         roleLabel: "Lecturer",
         focusArea:
           "Hotel Operations | Guest Relations | Tourism & Events Management | Human Resource Management",
-        portraitUrl: "/images/faculty/anuradha-liyanage.jpg",
+        portraitUrl: "/images/faculty/anuradha-liyanage.webp",
         portraitCrop: { objectPosition: "50% 22%", scale: 1.12 },
         bioNote:
           "Lecturer in hotel operations, guest relations, tourism and events management, and human resource management.",

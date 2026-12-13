@@ -71,7 +71,7 @@ async function AdminLoginContent({ searchParams }: AdminLoginPageProps) {
               </div>
               <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gold/40 bg-ivory p-1.5">
                 <Image
-                  src="/images1/logo crop isl.png"
+                  src="/images1/logo crop isl.webp"
                   alt="Insider Sri Lanka Hotel Management Institute"
                   width={56}
                   height={56}

@@ -226,7 +226,7 @@ async function CoursesPageContent() {
                   {program.id === "eco-tourism" && (
                     <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full border border-gold/50">
                       <Image
-                        src="/images1/eco-managment-cause/Gemini_Generated_Image_819sfh819sfh819s.jpg"
+                        src="/images1/eco-managment-cause/Gemini_Generated_Image_819sfh819sfh819s.webp"
                         alt="Professional Foundation in Eco-Tourism Seal"
                         width={56}
                         height={56}

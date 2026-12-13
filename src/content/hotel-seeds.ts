@@ -23,15 +23,15 @@ export const managedHotelSeeds = [
       "Mountain views",
       "Bandarawela highlands",
     ],
-    heroImageUrl: "/images/hotels/villa-magnolia-garden.jpg",
-    cardImageUrl: "/images/hotels/villa-magnolia-garden.jpg",
+    heroImageUrl: "/images/hotels/villa-magnolia-garden.webp",
+    cardImageUrl: "/images/hotels/villa-magnolia-garden.webp",
     gallery: [
       {
-        url: "/images/hotels/villa-magnolia-garden.jpg",
+        url: "/images/hotels/villa-magnolia-garden.webp",
         alt: "Villa Magnolia garden and villa exterior at golden hour",
       },
       {
-        url: "/images/hotels/villa-magnolia-balcony-sunset.jpg",
+        url: "/images/hotels/villa-magnolia-balcony-sunset.webp",
         alt: "Villa Magnolia balcony overlooking the highland treeline at sunset",
       },
     ],
@@ -61,19 +61,19 @@ export const managedHotelSeeds = [
       "Near Nine Arches Bridge",
       "Ella highland setting",
     ],
-    heroImageUrl: "/images/hotels/lavee-villa-ocean-balcony.jpg",
-    cardImageUrl: "/images/hotels/lavee-villa-hilltop.png",
+    heroImageUrl: "/images/hotels/lavee-villa-ocean-balcony.webp",
+    cardImageUrl: "/images/hotels/lavee-villa-hilltop.webp",
     gallery: [
       {
-        url: "/images/hotels/lavee-villa-ocean-balcony.jpg",
+        url: "/images/hotels/lavee-villa-ocean-balcony.webp",
         alt: "Lavee Villa Ella balcony overlooking forest and coastline",
       },
       {
-        url: "/images/hotels/lavee-villa-hilltop.png",
+        url: "/images/hotels/lavee-villa-hilltop.webp",
         alt: "Lavee Villa Ella hillside architecture above the misty treeline",
       },
       {
-        url: "/images/hotels/lavee-villa-suite.jpg",
+        url: "/images/hotels/lavee-villa-suite.webp",
         alt: "Lavee Villa Ella suite with forest views and balcony whirlpool",
       },
     ],

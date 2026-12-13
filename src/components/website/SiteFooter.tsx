@@ -20,7 +20,7 @@ export function SiteFooter({ config, courses }: SiteFooterProps) {
           >
             <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/40 bg-ivory p-1">
               <Image
-                src="/images1/logo crop isl.png"
+                src="/images1/logo crop isl.webp"
                 alt={config.instituteName}
                 width={44}
                 height={44}

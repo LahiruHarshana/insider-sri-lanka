@@ -47,7 +47,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold/40 bg-ivory p-1 shadow-xs transition-transform duration-300 group-hover:scale-105">
             <Image
-              src="/images1/logo crop isl.png"
+              src="/images1/logo crop isl.webp"
               alt={config.instituteName}
               width={40}
               height={40}

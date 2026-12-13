@@ -4,6 +4,7 @@ import { aboutPageContent } from "@/content/about";
 import { contactPageContent } from "@/content/contact";
 import { buildWhatsAppUrl, siteConfig } from "@/content/site";
 import { toWaMeDigits } from "@/lib/admissions/whatsapp";
+import { asLocalWebp } from "@/lib/media/local-webp";
 import { connectToDatabase, isDatabaseConfigured } from "@/lib/db/connection";
 import { SitePageModel } from "@/models/SitePage";
 import { SiteSettingModel } from "@/models/SiteSetting";
@@ -85,10 +86,11 @@ function mapSnapshotToCourseProgram(
     ? snap.outcomes.map((o) => String(o))
     : seedMatch?.outcomes ?? [];
 
-  const imageUrl =
+  const imageUrl = asLocalWebp(
     typeof snap.imageUrl === "string" && snap.imageUrl.trim().length > 0
       ? snap.imageUrl
-      : seedMatch?.media.src ?? "/images1/IMG_20251011_163119.jpg";
+      : seedMatch?.media.src ?? "/images1/IMG_20251011_163119.webp"
+  );
 
   return {
     id: String(snap.id ?? slug ?? `course-${index + 1}`),
@@ -173,10 +175,11 @@ function mapSnapshotToFacultyMember(
       snap.academicTitle ?? snap.professionalTitle ?? seedMatch?.roleLabel ?? ""
     ),
     focusArea: String(snap.specialization ?? seedMatch?.focusArea ?? ""),
-    portraitUrl:
+    portraitUrl: asLocalWebp(
       typeof snap.portraitUrl === "string" && snap.portraitUrl.trim().length > 0
         ? snap.portraitUrl
-        : seedMatch?.portraitUrl ?? null,
+        : seedMatch?.portraitUrl ?? ""
+    ) || null,
     bioNote: String(
       snap.shortBio || snap.biography || seedMatch?.bioNote || ""
     ),

@@ -11,62 +11,62 @@ interface GalleryItem {
 
 const trainingGalleryItems: GalleryItem[] = [
   {
-    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.44 PM.jpeg",
+    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.44 PM.webp",
     title: "Culinary Kitchen Practicals",
     category: "Food Production",
   },
   {
-    src: "/images1/hotel-management-cause/503502849_122125758674829722_1702584939242948290_n.jpg",
+    src: "/images1/hotel-management-cause/503502849_122125758674829722_1702584939242948290_n.webp",
     title: "Dining & Table Service Etiquette",
     category: "Food & Beverage",
   },
   {
-    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.52 PM.jpeg",
+    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.52 PM.webp",
     title: "Front Office & Reception Operations",
     category: "Guest Relations",
   },
   {
-    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.35 PM.jpeg",
+    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.35 PM.webp",
     title: "Housekeeping & Room Presentation",
     category: "Accommodation Ops",
   },
   {
-    src: "/images1/hotel-management-cause/500015613_122124366338829722_7689081866861285799_n.jpg",
+    src: "/images1/hotel-management-cause/500015613_122124366338829722_7689081866861285799_n.webp",
     title: "Beverage & Bar Operations",
     category: "Hospitality Service",
   },
   {
-    src: "/images1/hotel-management-cause/503634735_122125758428829722_1943811920230512314_n.jpg",
+    src: "/images1/hotel-management-cause/503634735_122125758428829722_1943811920230512314_n.webp",
     title: "Guest Lounge Communication Briefing",
     category: "Service English",
   },
   {
-    src: "/images1/hotel-management-cause/503606217_122125758560829722_6932149369640580734_n.jpg",
+    src: "/images1/hotel-management-cause/503606217_122125758560829722_6932149369640580734_n.webp",
     title: "Hotel Industry Field Exposure",
     category: "Industry Visit",
   },
   {
-    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.31 PM.jpeg",
+    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.31 PM.webp",
     title: "Interactive Classroom Seminar",
     category: "Hospitality Management",
   },
   {
-    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.45 PM.jpeg",
+    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.45 PM.webp",
     title: "Hospitality Student Cohort",
     category: "Campus Training",
   },
   {
-    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.47 PM.jpeg",
+    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.47 PM.webp",
     title: "Faculty & Student Cohort",
     category: "Practical Orientation",
   },
   {
-    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.53 PM.jpeg",
+    src: "/images1/hotel-management-cause/WhatsApp Image 2026-08-08 at 1.09.53 PM.webp",
     title: "Certificate Award Ceremony 2024 — 1st Batch",
     category: "Graduation",
   },
   {
-    src: "/images1/eco-managment-cause/DSC02899.jpg",
+    src: "/images1/eco-managment-cause/DSC02899.webp",
     title: "Eco-Tourism Field Workshop Cohort",
     category: "Eco-Tourism",
   },

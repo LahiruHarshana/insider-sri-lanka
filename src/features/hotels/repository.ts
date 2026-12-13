@@ -1,4 +1,5 @@
 import { connectToDatabase, isDatabaseConfigured } from "@/lib/db/connection";
+import { asLocalWebp } from "@/lib/media/local-webp";
 import { HotelModel } from "@/models/Hotel";
 import type { PublishedHotel } from "@/types/hotels";
 
@@ -24,13 +25,13 @@ function mapSnapshotToPublishedHotel(
     highlights: Array.isArray(snap.highlights)
       ? snap.highlights.map((h) => String(h))
       : [],
-    heroImageUrl: String(snap.heroImageUrl ?? ""),
-    cardImageUrl: String(snap.cardImageUrl ?? snap.heroImageUrl ?? ""),
+    heroImageUrl: asLocalWebp(String(snap.heroImageUrl ?? "")),
+    cardImageUrl: asLocalWebp(String(snap.cardImageUrl ?? snap.heroImageUrl ?? "")),
     gallery: galleryRaw
       .map((item) => {
         if (!item || typeof item !== "object") return null;
         const row = item as Record<string, unknown>;
-        const url = String(row.url ?? "");
+        const url = asLocalWebp(String(row.url ?? ""));
         if (!url) return null;
         return { url, alt: String(row.alt ?? "") };
       })

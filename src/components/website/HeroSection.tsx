@@ -78,7 +78,7 @@ export function HeroSection({ content }: HeroSectionProps) {
       >
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <Image
-            src="/images/hero/campus-cohort.jpg"
+            src="/images/hero/campus-cohort.webp"
             alt=""
             fill
             priority

@@ -89,7 +89,7 @@ export function AdminWorkspaceShell({
             <div className="flex items-center gap-3">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[#d8b875]/45 bg-[#f7f3fa] p-1">
                 <Image
-                  src="/images1/logo crop isl.png"
+                  src="/images1/logo crop isl.webp"
                   alt="Insider Sri Lanka"
                   width={36}
                   height={36}
