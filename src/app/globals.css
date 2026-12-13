@@ -92,6 +92,10 @@ body {
   font-family: var(--font-heading);
 }
 
+.font-display {
+  font-family: var(--font-cormorant), "Times New Roman", serif;
+}
+
 ::selection {
   background-color: #d8b875;
   color: #140d24;

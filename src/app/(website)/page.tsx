@@ -3,7 +3,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getHomePageContent } from "@/features/cms/repository";
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, buildPageJsonLd } from "@/lib/seo/site";
 import { HeroSection } from "@/components/website/HeroSection";
+import { HotelFilmReel } from "@/components/website/HotelFilmReel";
 import { InstituteIntroSection } from "@/components/website/InstituteIntroSection";
+import { cinematicStaysFromHotels } from "@/content/cinematic-stays";
+import { listPublishedHotels } from "@/features/hotels/repository";
 import { CourseShowcase } from "@/components/website/CourseShowcase";
 import { EcosystemTimeline } from "@/components/website/EcosystemTimeline";
 import { FacultySpotlight } from "@/components/website/FacultySpotlight";
@@ -22,7 +25,11 @@ export default function HomePage() {
 }
 
 async function HomePageContent() {
-  const homeContent = await getHomePageContent();
+  const [homeContent, publishedHotels] = await Promise.all([
+    getHomePageContent(),
+    listPublishedHotels(),
+  ]);
+  const stays = cinematicStaysFromHotels(publishedHotels);
 
   return (
     <>
@@ -34,6 +41,7 @@ async function HomePageContent() {
         })}
       />
       <HeroSection content={homeContent.hero} />
+      <HotelFilmReel stays={stays} />
       <InstituteIntroSection content={homeContent.introduction} />
       <CourseShowcase content={homeContent.courses} />
       <EcosystemTimeline content={homeContent.ecosystem} />
