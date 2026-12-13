@@ -267,6 +267,19 @@ export const homePageContent: HomePageContent = {
         bioNote: "Lecturer in hospitality and communication.",
         profileKind: "academic",
       },
+      {
+        id: "damith-wimalasena",
+        name: "Mr. Damith Wimalasena",
+        monogram: "DW",
+        roleLabel: "Lecturer",
+        focusArea:
+          "Human Resource Management | Personal Development | Professional Grooming | Client Handling & Marketing",
+        portraitUrl: "/images/faculty/damith-wimalasena.jpg",
+        portraitCrop: { objectPosition: "50% 18%", scale: 1.2 },
+        bioNote:
+          "Lecturer in human resource management, personal development, professional grooming, and client handling and marketing.",
+        profileKind: "academic",
+      },
     ],
     cmsNote:
       "Faculty portraits are shown with each academic profile.",
