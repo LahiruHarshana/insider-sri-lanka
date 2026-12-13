@@ -305,6 +305,19 @@ export const homePageContent: HomePageContent = {
           "Senior Lecturer at Sabaragamuwa University of Sri Lanka.",
         profileKind: "academic",
       },
+      {
+        id: "anuradha-liyanage",
+        name: "Ms. Anuradha Liyanage",
+        monogram: "AL",
+        roleLabel: "Lecturer",
+        focusArea:
+          "Hotel Operations | Guest Relations | Tourism & Events Management | Human Resource Management",
+        portraitUrl: "/images/faculty/anuradha-liyanage.jpg",
+        portraitCrop: { objectPosition: "50% 22%", scale: 1.12 },
+        bioNote:
+          "Lecturer in hotel operations, guest relations, tourism and events management, and human resource management.",
+        profileKind: "academic",
+      },
     ],
     cmsNote:
       "Faculty portraits are shown with each academic profile.",
