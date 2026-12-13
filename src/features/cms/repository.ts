@@ -135,6 +135,19 @@ function mapSnapshotToCourseProgram(
   };
 }
 
+function withSeedFacultyNotInCms(
+  published: FacultyMember[],
+  seed: FacultyMember[]
+): FacultyMember[] {
+  const publishedNames = new Set(
+    published.map((member) => member.name.trim().toLowerCase())
+  );
+  const missing = seed.filter(
+    (member) => !publishedNames.has(member.name.trim().toLowerCase())
+  );
+  return [...published, ...missing];
+}
+
 function mapSnapshotToFacultyMember(
   snap: Record<string, unknown>,
   index: number,
@@ -223,8 +236,11 @@ export async function getHomePageContent(): Promise<HomePageContent> {
   }
 
   if (publishedFaculty.length > 0) {
-    const mappedFaculty = publishedFaculty.map((snap, idx) =>
-      mapSnapshotToFacultyMember(snap, idx, base.faculty.members)
+    const mappedFaculty = withSeedFacultyNotInCms(
+      publishedFaculty.map((snap, idx) =>
+        mapSnapshotToFacultyMember(snap, idx, base.faculty.members)
+      ),
+      base.faculty.members
     );
     next = {
       ...next,
@@ -263,8 +279,11 @@ export async function getAboutPageContent(): Promise<AboutPageContent> {
       ...base,
       faculty: {
         ...base.faculty,
-        members: publishedFaculty.map((snap, idx) =>
-          mapSnapshotToFacultyMember(snap, idx, base.faculty.members)
+        members: withSeedFacultyNotInCms(
+          publishedFaculty.map((snap, idx) =>
+            mapSnapshotToFacultyMember(snap, idx, base.faculty.members)
+          ),
+          base.faculty.members
         ),
       },
     };
